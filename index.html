@@ -1,9 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
 <title>PHRINUSOMYIS™ Android App</title>
@@ -15,7 +13,6 @@
 <meta name="theme-color" content="#171715">
 <meta name="color-scheme" content="dark">
 <meta name="application-name" content="PHRINUSOMYIS™">
-
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -23,13 +20,6 @@
 <link rel="icon" type="image/png" href="https://www.phrinusomyis.com/phrinusomyis_logo.png">
 
 <style>
-
-/* =====================================================
-   PHRINUSOMYIS™ ANDROID APPLICATION
-   ANDROID PHONE AND ANDROID TABLET PRESENTATION
-   NO DESKTOP VIEWER
-   ===================================================== */
-
 :root {
   --background: #171715;
   --surface: #25241f;
@@ -42,10 +32,8 @@
   --radius: 22px;
   --small-radius: 17px;
   --shadow: 0 14px 34px rgba(0,0,0,.28);
-
   --heading-font: "Aptos Display","Segoe UI",Arial,sans-serif;
   --body-font: "Aptos","Segoe UI",Arial,sans-serif;
-
   --content-width: 560px;
   --page-gap: 14px;
 }
@@ -74,15 +62,12 @@ body {
     env(safe-area-inset-top)
     0
     env(safe-area-inset-bottom);
-
   overflow-x: hidden;
   background: var(--background);
   color: var(--ivory);
-
   font-family: var(--body-font);
   font-size: 16px;
   line-height: 1.55;
-
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -106,40 +91,36 @@ summary:focus-visible {
   outline-offset: 4px;
 }
 
+/* ALL IMAGES: DISPLAY THE COMPLETE IMAGE */
 img {
   display: block;
+  width: 100%;
   max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
 }
 
-/* =====================================================
-   MAIN APPLICATION SHELL
-   ===================================================== */
-
+/* ANDROID APPLICATION SHELL */
 .app-view {
   width: 100%;
   max-width: var(--content-width);
   margin: 0 auto;
-
   padding-top: 10px;
   padding-right: max(12px,env(safe-area-inset-right));
   padding-bottom: max(30px,env(safe-area-inset-bottom));
   padding-left: max(12px,env(safe-area-inset-left));
-
   display: grid;
   gap: var(--page-gap);
 }
 
-/* =====================================================
-   CARDS
-   ===================================================== */
-
+/* CARDS */
 .app-card,
 .app-statement {
   width: 100%;
   min-width: 0;
   margin: 0;
   overflow: hidden;
-
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
@@ -152,18 +133,11 @@ img {
 
 .app-card-dark {
   background:
-    radial-gradient(
-      circle at 90% 0,
-      rgba(197,163,107,.10),
-      transparent 42%
-    ),
+    radial-gradient(circle at 90% 0,rgba(197,163,107,.10),transparent 42%),
     var(--surface);
 }
 
-/* =====================================================
-   TYPOGRAPHY
-   ===================================================== */
-
+/* TYPOGRAPHY */
 .section-label,
 .eyebrow {
   margin: 0 0 9px;
@@ -203,30 +177,23 @@ img {
   background: var(--bronze);
 }
 
-/* =====================================================
-   BUTTONS
-   ===================================================== */
-
+/* BUTTONS */
 .app-button {
   min-height: 48px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
   margin-top: 18px;
   padding: 12px 19px;
-
   border: 1px solid var(--gold);
   border-radius: 999px;
   background: var(--gold);
   color: var(--background);
-
   font-size: 11px;
   font-weight: 850;
   line-height: 1;
   letter-spacing: 1.2px;
   text-transform: uppercase;
-
   cursor: pointer;
   touch-action: manipulation;
 }
@@ -236,13 +203,10 @@ img {
   background: var(--bronze);
 }
 
-/* =====================================================
-   HERO
-   ===================================================== */
-
+/* HERO */
 .app-hero {
   position: relative;
-  min-height: 620px;
+  min-height: 0;
   padding: 0;
   isolation: isolate;
 }
@@ -253,8 +217,9 @@ img {
   z-index: -2;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 62% center;
+  object-fit: contain;
+  object-position: center top;
+  background: var(--background);
 }
 
 .app-hero::before {
@@ -262,15 +227,14 @@ img {
   position: absolute;
   inset: 0;
   z-index: -1;
-
-  background:
-    linear-gradient(
-      to top,
-      rgba(23,23,21,.99) 3%,
-      rgba(23,23,21,.83) 34%,
-      rgba(23,23,21,.50) 68%,
-      rgba(23,23,21,.18)
-    );
+  background: linear-gradient(
+    to top,
+    rgba(23,23,21,.99) 3%,
+    rgba(23,23,21,.83) 34%,
+    rgba(23,23,21,.50) 68%,
+    rgba(23,23,21,.18)
+  );
+  pointer-events: none;
 }
 
 .hero-content {
@@ -283,10 +247,12 @@ img {
 
 .hero-logo {
   width: 145px;
+  height: auto;
   margin: 0 0 17px;
   padding: 7px;
   border-radius: 10px;
   background: var(--ivory);
+  object-fit: contain;
 }
 
 .hero-kicker {
@@ -319,10 +285,7 @@ img {
   line-height: 1.55;
 }
 
-/* =====================================================
-   QUICK ACTIONS
-   ===================================================== */
-
+/* QUICK ACTIONS */
 .quick-actions {
   display: grid;
   grid-template-columns: repeat(4,minmax(0,1fr));
@@ -332,22 +295,18 @@ img {
 .quick-action {
   min-width: 0;
   min-height: 88px;
-
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 7px;
-
   padding: 10px 5px;
   border: 1px solid var(--line);
   border-radius: var(--small-radius);
-
   background: linear-gradient(145deg,#2c2b26,#1d1d1a);
   color: var(--gold);
   cursor: pointer;
   touch-action: manipulation;
-
   box-shadow: 0 9px 22px rgba(0,0,0,.19);
 }
 
@@ -380,18 +339,13 @@ img {
   text-overflow: ellipsis;
 }
 
-/* =====================================================
-   ORGANISATION
-   ===================================================== */
-
+/* ORGANISATION */
 .identity-panel {
   margin-top: 16px;
   padding: 18px;
-
   border: 1px solid var(--line);
   border-left: 3px solid var(--gold);
   border-radius: var(--small-radius);
-
   background: var(--background);
 }
 
@@ -411,14 +365,10 @@ img {
   letter-spacing: 1.8px;
 }
 
-/* =====================================================
-   STATEMENT
-   ===================================================== */
-
+/* STATEMENT */
 .app-statement {
   padding: 27px 20px;
   text-align: center;
-
   background: linear-gradient(135deg,#25241f,#302e28);
 }
 
@@ -438,23 +388,17 @@ img {
   line-height: 1.12;
 }
 
-/* =====================================================
-   HORIZONTAL SPORTS AND NEWS RAILS
-   ===================================================== */
-
+/* HORIZONTAL SPORTS AND NEWS RAILS */
 .app-rail {
   display: flex;
   gap: 11px;
   margin-top: 20px;
   padding: 2px 2px 9px;
-
   overflow-x: auto;
   overflow-y: hidden;
-
   scroll-snap-type: x mandatory;
   scroll-padding-inline: 2px;
   overscroll-behavior-x: contain;
-
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   touch-action: pan-x pan-y;
@@ -468,24 +412,21 @@ img {
   flex: 0 0 88%;
   min-width: 0;
   overflow: hidden;
-
   border: 1px solid var(--line);
   border-radius: 18px;
   background: var(--background);
-
   scroll-snap-align: center;
   scroll-snap-stop: always;
   touch-action: pan-x pan-y;
 }
 
+/* RAIL IMAGES: NATURAL HEIGHT, NO CROPPING */
 .app-slide img {
   width: 100%;
-  height: min(112vw,540px);
-  object-fit: cover;
-}
-
-.sports-rail .app-slide img {
-  height: min(132vw,680px);
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+  background: var(--background);
 }
 
 .app-caption {
@@ -493,11 +434,9 @@ img {
   display: flex;
   align-items: center;
   justify-content: center;
-
   padding: 9px 13px;
   background: var(--background);
   color: var(--gold);
-
   font-size: 13px;
   font-weight: 850;
   line-height: 1.25;
@@ -506,10 +445,7 @@ img {
   text-transform: uppercase;
 }
 
-/* =====================================================
-   FORMATS
-   ===================================================== */
-
+/* FORMATS */
 .formats-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -545,29 +481,19 @@ img {
   line-height: 1.6;
 }
 
-/* =====================================================
-   VIKQUATHEL
-   ===================================================== */
-
+/* VIKQUATHEL */
 .vikquathel-card {
   background:
-    linear-gradient(
-      90deg,
-      rgba(23,23,21,.96),
-      rgba(23,23,21,.68)
-    ),
-    url("https://www.phrinusomyis.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=1200&q=80")
-    center/cover;
+    linear-gradient(90deg,rgba(23,23,21,.96),rgba(23,23,21,.68)),
+    url("https://www.phrinusomyis.com/PHRINUSOMYIS-SPORTS001.jpg")
+    center/contain no-repeat;
 }
 
 .vikquathel-card .section-heading {
   font-size: clamp(39px,12vw,55px);
 }
 
-/* =====================================================
-   TWO-PANEL SLIDESHOWS
-   ===================================================== */
-
+/* TWO-PANEL SLIDESHOWS */
 .dual-presentation {
   display: grid;
   grid-template-columns: 1fr;
@@ -583,44 +509,46 @@ img {
   background: var(--background);
 }
 
+/* SLIDESHOW: COMPLETE IMAGE, NATURAL ASPECT RATIO */
 .slideshow-panel {
   position: relative;
   width: 100%;
-  height: min(118vw,570px);
+  height: auto;
+  min-height: 0;
   overflow: hidden;
   background: var(--background);
-
   touch-action: pan-y;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+  aspect-ratio: auto;
 }
 
 .slideshow-panel img {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  inset: auto;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  object-position: center;
+  background: var(--background);
   opacity: 0;
-  transform: scale(1.015);
-
-  transition:
-    opacity .65s ease,
-    transform 1.2s ease;
-
+  transform: none;
+  transition: opacity .65s ease;
   pointer-events: none;
 }
 
-.slideshow-panel img.is-active {
-  opacity: 1;
-  transform: scale(1);
+.slideshow-panel img:not(.is-active) {
+  display: none;
 }
 
-/* =====================================================
-   MAGAZINE CAPTIONS
-   ===================================================== */
+.slideshow-panel img.is-active {
+  display: block;
+  opacity: 1;
+  transform: none;
+}
 
+/* MAGAZINE CAPTIONS */
 .magazine-caption {
   min-height: 104px;
   display: flex;
@@ -649,10 +577,7 @@ img {
   font-style: italic;
 }
 
-/* =====================================================
-   FAQ
-   ===================================================== */
-
+/* FAQ */
 .faq-list {
   margin-top: 18px;
 }
@@ -672,7 +597,6 @@ img {
   justify-content: space-between;
   gap: 14px;
   padding: 14px 15px;
-
   cursor: pointer;
   list-style: none;
   font-size: 16px;
@@ -703,10 +627,7 @@ img {
   line-height: 1.6;
 }
 
-/* =====================================================
-   GOOGLE TRANSLATE
-   ===================================================== */
-
+/* GOOGLE TRANSLATE */
 #google_translate_element {
   position: fixed !important;
   top: -10000px !important;
@@ -733,10 +654,7 @@ body.translated-rtl {
   margin-top: 0 !important;
 }
 
-/* =====================================================
-   RTL
-   ===================================================== */
-
+/* RTL */
 html[dir="rtl"] body {
   direction: rtl;
   text-align: right;
@@ -747,12 +665,8 @@ html[dir="rtl"] .eyebrow {
   text-align: right;
 }
 
-/* =====================================================
-   SMALL ANDROID PHONES
-   ===================================================== */
-
+/* SMALL ANDROID PHONES */
 @media (max-width: 350px) {
-
   .quick-actions {
     grid-template-columns: repeat(2,minmax(0,1fr));
   }
@@ -761,7 +675,6 @@ html[dir="rtl"] .eyebrow {
     min-height: 74px;
   }
 
-  .app-hero,
   .hero-content {
     min-height: 580px;
   }
@@ -773,16 +686,10 @@ html[dir="rtl"] .eyebrow {
   .app-slide {
     flex-basis: 94%;
   }
-
 }
 
-/* =====================================================
-   ANDROID PHONE LANDSCAPE / LARGE PHONE
-   ===================================================== */
-
+/* ANDROID PHONES */
 @media (min-width: 351px) and (max-width: 560px) {
-
-  .app-hero,
   .hero-content {
     min-height: 620px;
   }
@@ -790,15 +697,10 @@ html[dir="rtl"] .eyebrow {
   .app-slide {
     flex-basis: 88%;
   }
-
 }
 
-/* =====================================================
-   ANDROID TABLET
-   ===================================================== */
-
+/* ANDROID TABLETS */
 @media (min-width: 561px) {
-
   :root {
     --content-width: 760px;
     --page-gap: 17px;
@@ -811,10 +713,6 @@ html[dir="rtl"] .eyebrow {
 
   .app-card {
     padding: 23px;
-  }
-
-  .app-hero {
-    min-height: 650px;
   }
 
   .hero-content {
@@ -835,22 +733,13 @@ html[dir="rtl"] .eyebrow {
     gap: 14px;
   }
 
-  .slideshow-panel {
-    height: clamp(300px,55vw,470px);
-  }
-
   .magazine-caption {
     min-height: 120px;
   }
-
 }
 
-/* =====================================================
-   LARGE ANDROID TABLETS
-   ===================================================== */
-
+/* LARGER ANDROID TABLETS */
 @media (min-width: 768px) {
-
   :root {
     --content-width: 960px;
   }
@@ -862,10 +751,6 @@ html[dir="rtl"] .eyebrow {
 
   .app-card {
     padding: 28px;
-  }
-
-  .app-hero {
-    min-height: 690px;
   }
 
   .hero-content {
@@ -895,24 +780,12 @@ html[dir="rtl"] .eyebrow {
     gap: 18px;
   }
 
-  .slideshow-panel {
-    height: clamp(340px,48vw,520px);
-  }
-
   .app-slide {
     flex-basis: 48%;
   }
 
   .sports-rail .app-slide {
     flex-basis: 54%;
-  }
-
-  .app-slide img {
-    height: 450px;
-  }
-
-  .sports-rail .app-slide img {
-    height: 490px;
   }
 
   .formats-grid {
@@ -922,21 +795,12 @@ html[dir="rtl"] .eyebrow {
   .identity-statement {
     font-size: 31px;
   }
-
 }
 
-/* =====================================================
-   LARGE ANDROID TABLETS / LANDSCAPE
-   ===================================================== */
-
+/* WIDE TABLET LAYOUT: STILL THE SAME APP VIEW */
 @media (min-width: 1000px) {
-
   :root {
     --content-width: 1080px;
-  }
-
-  .app-hero {
-    min-height: 720px;
   }
 
   .hero-content {
@@ -944,43 +808,25 @@ html[dir="rtl"] .eyebrow {
     padding: 52px;
   }
 
-  .slideshow-panel {
-    height: 480px;
-  }
-
   .app-slide {
     flex-basis: 42%;
   }
-
 }
 
-/* =====================================================
-   SHORT LANDSCAPE SCREENS
-   ===================================================== */
-
+/* LANDSCAPE ANDROID SCREENS */
 @media (orientation: landscape) and (max-height: 500px) {
-
-  .app-hero,
   .hero-content {
     min-height: 480px;
-  }
-
-  .hero-content {
     padding: 20px;
   }
 
   .hero-logo {
     width: 105px;
   }
-
 }
 
-/* =====================================================
-   REDUCED MOTION
-   ===================================================== */
-
+/* REDUCED MOTION */
 @media (prefers-reduced-motion: reduce) {
-
   *,
   *::before,
   *::after {
@@ -989,9 +835,7 @@ html[dir="rtl"] .eyebrow {
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
   }
-
 }
-
 </style>
 </head>
 
@@ -1002,12 +846,11 @@ html[dir="rtl"] .eyebrow {
 <main class="app-view">
 
 <!-- HERO -->
-
 <section class="app-card app-hero">
 
   <img
     class="hero-background"
-    src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1200&q=80"
+    src="https://www.phrinusomyis.com/PHRINUSOMYIS-SPORTS0010.jpg"
     alt=""
     loading="eager"
     fetchpriority="high"
@@ -1044,11 +887,9 @@ html[dir="rtl"] .eyebrow {
     </button>
 
   </div>
-
 </section>
 
 <!-- QUICK ACTIONS -->
-
 <section class="quick-actions" aria-label="Content shortcuts">
 
   <button class="quick-action" type="button" data-scroll-target="sports">
@@ -1090,7 +931,6 @@ html[dir="rtl"] .eyebrow {
 </section>
 
 <!-- ORGANISATION -->
-
 <section class="app-card" id="organisation">
 
   <p class="section-label">The Organisation</p>
@@ -1127,7 +967,6 @@ html[dir="rtl"] .eyebrow {
 </section>
 
 <!-- WORLD OF SPORT -->
-
 <section class="app-card app-card-dark" id="sports">
 
   <p class="section-label">The World of Sport</p>
@@ -1192,14 +1031,12 @@ html[dir="rtl"] .eyebrow {
 </section>
 
 <!-- STATEMENT -->
-
 <section class="app-statement">
   <p>PHRINUSOMYIS™</p>
   <h2>THE RULES ARE NO LONGER THE SAME.</h2>
 </section>
 
 <!-- ZEAVIQ SPORTS -->
-
 <section class="app-card app-card-dark">
 
   <p class="section-label">A PHRINUSOMYIS™ Concept</p>
@@ -1230,7 +1067,6 @@ html[dir="rtl"] .eyebrow {
 </section>
 
 <!-- ORIGINAL FORMATS -->
-
 <section class="app-card app-card-dark">
 
   <p class="section-label">Original Sporting Formats</p>
@@ -1277,7 +1113,6 @@ html[dir="rtl"] .eyebrow {
 </section>
 
 <!-- VIKQUATHEL -->
-
 <section class="app-card vikquathel-card">
 
   <p class="section-label">Within ZEAVIQ SPORTS™</p>
@@ -1300,7 +1135,6 @@ html[dir="rtl"] .eyebrow {
 </section>
 
 <!-- COMPETITIONS -->
-
 <section class="app-card" id="competitions">
 
   <p class="section-label">The Competitive Stage</p>
@@ -1370,7 +1204,6 @@ html[dir="rtl"] .eyebrow {
 </section>
 
 <!-- NEWS -->
-
 <section class="app-card app-card-dark" id="news">
 
   <p class="section-label">Official Communications</p>
@@ -1418,7 +1251,6 @@ html[dir="rtl"] .eyebrow {
 </section>
 
 <!-- MAGAZINE -->
-
 <section class="app-card" id="magazine">
 
   <p class="section-label">Editorial Publication</p>
@@ -1437,7 +1269,6 @@ html[dir="rtl"] .eyebrow {
   <div class="dual-presentation">
 
     <!-- EDITIONS 01–05 -->
-
     <article class="media-card">
 
       <div
@@ -1472,7 +1303,6 @@ html[dir="rtl"] .eyebrow {
     </article>
 
     <!-- EDITIONS 06–10 -->
-
     <article class="media-card">
 
       <div
@@ -1511,7 +1341,6 @@ html[dir="rtl"] .eyebrow {
 </section>
 
 <!-- PERFUME -->
-
 <section class="app-card" id="perfume">
 
   <p class="section-label">PHRINUSOMYIS™ Luxury</p>
@@ -1578,7 +1407,6 @@ html[dir="rtl"] .eyebrow {
 </section>
 
 <!-- FAQ -->
-
 <section class="app-card" id="faq">
 
   <p class="section-label">Information</p>
@@ -1640,476 +1468,273 @@ html[dir="rtl"] .eyebrow {
 
 <script>
 (function () {
-
   "use strict";
 
-  /* ===================================================
-     ANDROID PHONE / TABLET PRESENTATION
-
-     This page is designed for Android application
-     WebViews. The layout responds to the available
-     screen width so phones and tablets receive
-     their appropriate presentation.
-
-     It does not create a desktop website viewer.
-     =================================================== */
-
+  /* ANDROID PHONE AND TABLET PRESENTATION */
   const root = document.documentElement;
-
   const phoneQuery = window.matchMedia("(max-width: 560px)");
-  const tabletQuery = window.matchMedia("(min-width: 561px)");
 
   function updateDeviceClass() {
-
-    root.classList.remove(
-      "device-phone",
-      "device-tablet"
-    );
-
-    if (phoneQuery.matches) {
-      root.classList.add("device-phone");
-    } else {
-      root.classList.add("device-tablet");
-    }
-
+    root.classList.remove("device-phone", "device-tablet");
+    root.classList.add(phoneQuery.matches ? "device-phone" : "device-tablet");
   }
 
   updateDeviceClass();
 
-  [phoneQuery, tabletQuery].forEach(function (query) {
-
-    if (query.addEventListener) {
-      query.addEventListener("change", updateDeviceClass);
-    } else {
-      query.addListener(updateDeviceClass);
-    }
-
-  });
-
-  /* ===================================================
-     REDUCED MOTION
-     =================================================== */
-
-  const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  );
-
-  /* ===================================================
-     CONTENT SHORTCUTS
-     =================================================== */
-
-  document.querySelectorAll("[data-scroll-target]").forEach(
-    function (control) {
-
-      control.addEventListener("click", function () {
-
-        const target = document.getElementById(
-          control.dataset.scrollTarget
-        );
-
-        if (!target) return;
-
-        target.scrollIntoView({
-          behavior: reducedMotion.matches ? "auto" : "smooth",
-          block: "start"
-        });
-
-      });
-
-    }
-  );
-
-  /* ===================================================
-     INTERNAL LINKS
-
-     Keep navigation within the Android app WebView
-     when the host application supports this behavior.
-     =================================================== */
-
-  document.querySelectorAll('a[data-app-link="internal"]').forEach(
-    function (link) {
-
-      link.addEventListener("click", function () {
-
-        const destination = link.href;
-
-        if (!destination) return;
-
-        try {
-          sessionStorage.setItem(
-            "phrinusomyis_last_internal_page",
-            destination
-          );
-        } catch (error) {
-          /* Storage is optional. Navigation still works. */
-        }
-
-      });
-
-    }
-  );
-
-  /* ===================================================
-     SLIDESHOW ENGINE
-
-     Tap: next slide
-     Swipe left: next slide
-     Swipe right: previous slide
-
-     No zoom controls.
-     No additional visible interface.
-     =================================================== */
-
-  const slideshowInstances = [];
-
-  document.querySelectorAll("[data-slideshow]").forEach(
-    function (panel) {
-
-      const images = Array.from(
-        panel.querySelectorAll("img")
-      );
-
-      if (images.length < 2) return;
-
-      let currentIndex = images.findIndex(function (image) {
-        return image.classList.contains("is-active");
-      });
-
-      if (currentIndex < 0) currentIndex = 0;
-
-      const interval = Math.max(
-        3000,
-        Number(panel.dataset.interval) || 6500
-      );
-
-      let timer = null;
-      let startX = 0;
-      let startY = 0;
-      let pointerActive = false;
-      let moved = false;
-      let isIntersecting = false;
-      let isPaused = false;
-
-      /* CAPTIONS */
-
-      function updateCaption() {
-
-        const image = images[currentIndex];
-
-        const captionId = panel.dataset.caption;
-
-        if (!captionId) return;
-
-        const caption = document.getElementById(captionId);
-
-        if (!caption) return;
-
-        if (panel.hasAttribute("data-magazine")) {
-
-          const edition = caption.querySelector(".magazine-number");
-          const title = caption.querySelector(".magazine-title");
-          const statement = caption.querySelector(".magazine-statement");
-
-          if (edition) {
-            edition.textContent = image.dataset.edition || "";
-          }
-
-          if (title) {
-            title.textContent = image.dataset.label || "";
-          }
-
-          if (statement) {
-            statement.textContent = image.dataset.statement || "";
-          }
-
-          return;
-        }
-
-        caption.textContent = image.dataset.label || "";
-
-      }
-
-      /* DISPLAY SLIDE */
-
-      function showSlide(index) {
-
-        currentIndex = (
-          index + images.length
-        ) % images.length;
-
-        images.forEach(function (image, imageIndex) {
-
-          image.classList.toggle(
-            "is-active",
-            imageIndex === currentIndex
-          );
-
-        });
-
-        updateCaption();
-
-      }
-
-      function nextSlide() {
-        showSlide(currentIndex + 1);
-      }
-
-      function previousSlide() {
-        showSlide(currentIndex - 1);
-      }
-
-      /* AUTOPLAY */
-
-      function stopAutoplay() {
-
-        if (timer !== null) {
-          window.clearInterval(timer);
-          timer = null;
-        }
-
-      }
-
-      function canAutoplay() {
-
-        return (
-          !document.hidden &&
-          !reducedMotion.matches &&
-          isIntersecting &&
-          !isPaused
-        );
-
-      }
-
-      function refreshAutoplay() {
-
-        stopAutoplay();
-
-        if (!canAutoplay()) return;
-
-        timer = window.setInterval(
-          nextSlide,
-          interval
-        );
-
-      }
-
-      /* POINTER START */
-
-      panel.addEventListener("pointerdown", function (event) {
-
-        if (event.pointerType === "mouse" && event.button !== 0) {
-          return;
-        }
-
-        startX = event.clientX;
-        startY = event.clientY;
-
-        pointerActive = true;
-        moved = false;
-
-        stopAutoplay();
-
-      }, { passive: true });
-
-      /* POINTER MOVEMENT */
-
-      panel.addEventListener("pointermove", function (event) {
-
-        if (!pointerActive) return;
-
-        const dx = Math.abs(event.clientX - startX);
-        const dy = Math.abs(event.clientY - startY);
-
-        if (dx > 10 || dy > 10) {
-          moved = true;
-        }
-
-      }, { passive: true });
-
-      /* POINTER RELEASE */
-
-      panel.addEventListener("pointerup", function (event) {
-
-        if (!pointerActive) return;
-
-        pointerActive = false;
-
-        const dx = event.clientX - startX;
-        const dy = event.clientY - startY;
-
-        const horizontalSwipe =
-          Math.abs(dx) > 45 &&
-          Math.abs(dx) > Math.abs(dy);
-
-        if (horizontalSwipe) {
-
-          if (dx < 0) {
-            nextSlide();
-          } else {
-            previousSlide();
-          }
-
-        } else if (!moved) {
-
-          nextSlide();
-
-        }
-
-        refreshAutoplay();
-
-      }, { passive: true });
-
-      /* CANCELLED TOUCH / POINTER */
-
-      function cancelPointer() {
-
-        if (!pointerActive) return;
-
-        pointerActive = false;
-        refreshAutoplay();
-
-      }
-
-      panel.addEventListener(
-        "pointercancel",
-        cancelPointer,
-        { passive: true }
-      );
-
-      panel.addEventListener(
-        "lostpointercapture",
-        cancelPointer,
-        { passive: true }
-      );
-
-      /* KEYBOARD ACCESSIBILITY */
-
-      panel.addEventListener("keydown", function (event) {
-
-        if (event.key === "ArrowRight") {
-          event.preventDefault();
-          nextSlide();
-          refreshAutoplay();
-        }
-
-        if (event.key === "ArrowLeft") {
-          event.preventDefault();
-          previousSlide();
-          refreshAutoplay();
-        }
-
-        if (event.key === "Enter" || event.key === " ") {
-
-          event.preventDefault();
-          nextSlide();
-          refreshAutoplay();
-
-        }
-
-      });
-
-      /* INITIAL STATE */
-
-      showSlide(currentIndex);
-
-      slideshowInstances.push({
-
-        refresh: refreshAutoplay,
-
-        setIntersecting: function (visible) {
-          isIntersecting = visible;
-          refreshAutoplay();
-        },
-
-        pause: function (paused) {
-          isPaused = paused;
-          refreshAutoplay();
-        }
-
-      });
-
-      refreshAutoplay();
-
-    }
-  );
-
-  /* ===================================================
-     PAGE VISIBILITY
-
-     Stop slideshow timers when the app is hidden.
-     =================================================== */
-
-  document.addEventListener("visibilitychange", function () {
-
-    slideshowInstances.forEach(function (instance) {
-      instance.refresh();
-    });
-
-  });
-
-  /* ===================================================
-     PAUSE SLIDESHOWS OUTSIDE THE VIEWPORT
-
-     Reduces unnecessary battery use.
-     =================================================== */
-
-  if ("IntersectionObserver" in window) {
-
-    const observers = new Map();
-
-    const observer = new IntersectionObserver(
-      function (entries) {
-
-        entries.forEach(function (entry) {
-
-          const instance = observers.get(entry.target);
-
-          if (!instance) return;
-
-          instance.setIntersecting(
-            entry.isIntersecting &&
-            entry.intersectionRatio > 0.05
-          );
-
-        });
-
-      },
-      {
-        threshold: [0, 0.05, 0.25]
-      }
-    );
-
-    document.querySelectorAll("[data-slideshow]").forEach(
-      function (panel, index) {
-
-        const instance = slideshowInstances[index];
-
-        if (!instance) return;
-
-        observers.set(panel, instance);
-        observer.observe(panel);
-
-      }
-    );
-
+  if (phoneQuery.addEventListener) {
+    phoneQuery.addEventListener("change", updateDeviceClass);
   } else {
-
-    slideshowInstances.forEach(function (instance) {
-      instance.setIntersecting(true);
-    });
-
+    phoneQuery.addListener(updateDeviceClass);
   }
 
-  /* ===================================================
-     REDUCED MOTION CHANGES
-     =================================================== */
+  /* REDUCED MOTION */
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  function handleMotionChange() {
+  /* CONTENT SHORTCUTS */
+  document.querySelectorAll("[data-scroll-target]").forEach(function (control) {
+    control.addEventListener("click", function () {
+      const target = document.getElementById(control.dataset.scrollTarget);
+      if (!target) return;
 
-    slideshowInstances.forEach(function (instance) {
-      instance.refresh();
+      target.scrollIntoView({
+        behavior: reducedMotion.matches ? "auto" : "smooth",
+        block: "start"
+      });
+    });
+  });
+
+  /* INTERNAL LINKS */
+  document.querySelectorAll('a[data-app-link="internal"]').forEach(function (link) {
+    link.addEventListener("click", function () {
+      const destination = link.href;
+      if (!destination) return;
+
+      try {
+        sessionStorage.setItem("phrinusomyis_last_internal_page", destination);
+      } catch (error) {
+        /* Storage is optional. */
+      }
+    });
+  });
+
+  /* SLIDESHOW ENGINE */
+  const slideshowInstances = [];
+
+  document.querySelectorAll("[data-slideshow]").forEach(function (panel) {
+    const images = Array.from(panel.querySelectorAll("img"));
+    if (images.length < 2) return;
+
+    let currentIndex = images.findIndex(function (image) {
+      return image.classList.contains("is-active");
     });
 
+    if (currentIndex < 0) currentIndex = 0;
+
+    const interval = Math.max(3000, Number(panel.dataset.interval) || 6500);
+
+    let timer = null;
+    let startX = 0;
+    let startY = 0;
+    let pointerActive = false;
+    let moved = false;
+    let isIntersecting = false;
+    let isPaused = false;
+
+    function updateCaption() {
+      const image = images[currentIndex];
+      const captionId = panel.dataset.caption;
+      if (!captionId) return;
+
+      const caption = document.getElementById(captionId);
+      if (!caption) return;
+
+      if (panel.hasAttribute("data-magazine")) {
+        const edition = caption.querySelector(".magazine-number");
+        const title = caption.querySelector(".magazine-title");
+        const statement = caption.querySelector(".magazine-statement");
+
+        if (edition) edition.textContent = image.dataset.edition || "";
+        if (title) title.textContent = image.dataset.label || "";
+        if (statement) statement.textContent = image.dataset.statement || "";
+        return;
+      }
+
+      caption.textContent = image.dataset.label || "";
+    }
+
+    function showSlide(index) {
+      currentIndex = (index + images.length) % images.length;
+
+      images.forEach(function (image, imageIndex) {
+        const active = imageIndex === currentIndex;
+        image.classList.toggle("is-active", active);
+        image.setAttribute("aria-hidden", active ? "false" : "true");
+      });
+
+      updateCaption();
+    }
+
+    function nextSlide() {
+      showSlide(currentIndex + 1);
+    }
+
+    function previousSlide() {
+      showSlide(currentIndex - 1);
+    }
+
+    function stopAutoplay() {
+      if (timer !== null) {
+        window.clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    function canAutoplay() {
+      return (
+        !document.hidden &&
+        !reducedMotion.matches &&
+        isIntersecting &&
+        !isPaused
+      );
+    }
+
+    function refreshAutoplay() {
+      stopAutoplay();
+      if (!canAutoplay()) return;
+      timer = window.setInterval(nextSlide, interval);
+    }
+
+    panel.addEventListener("pointerdown", function (event) {
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+
+      startX = event.clientX;
+      startY = event.clientY;
+      pointerActive = true;
+      moved = false;
+      stopAutoplay();
+    }, { passive: true });
+
+    panel.addEventListener("pointermove", function (event) {
+      if (!pointerActive) return;
+
+      const dx = Math.abs(event.clientX - startX);
+      const dy = Math.abs(event.clientY - startY);
+
+      if (dx > 10 || dy > 10) moved = true;
+    }, { passive: true });
+
+    panel.addEventListener("pointerup", function (event) {
+      if (!pointerActive) return;
+
+      pointerActive = false;
+
+      const dx = event.clientX - startX;
+      const dy = event.clientY - startY;
+      const horizontalSwipe = Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy);
+
+      if (horizontalSwipe) {
+        if (dx < 0) {
+          nextSlide();
+        } else {
+          previousSlide();
+        }
+      } else if (!moved) {
+        nextSlide();
+      }
+
+      refreshAutoplay();
+    }, { passive: true });
+
+    function cancelPointer() {
+      if (!pointerActive) return;
+      pointerActive = false;
+      refreshAutoplay();
+    }
+
+    panel.addEventListener("pointercancel", cancelPointer, { passive: true });
+    panel.addEventListener("lostpointercapture", cancelPointer, { passive: true });
+
+    panel.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        nextSlide();
+        refreshAutoplay();
+      }
+
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        previousSlide();
+        refreshAutoplay();
+      }
+
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        nextSlide();
+        refreshAutoplay();
+      }
+    });
+
+    showSlide(currentIndex);
+
+    const instance = {
+      refresh: refreshAutoplay,
+      setIntersecting: function (visible) {
+        isIntersecting = visible;
+        refreshAutoplay();
+      },
+      pause: function (paused) {
+        isPaused = paused;
+        refreshAutoplay();
+      }
+    };
+
+    slideshowInstances.push({
+      panel: panel,
+      instance: instance
+    });
+
+    refreshAutoplay();
+  });
+
+  /* PAUSE WHEN THE APP IS HIDDEN */
+  document.addEventListener("visibilitychange", function () {
+    slideshowInstances.forEach(function (entry) {
+      entry.instance.refresh();
+    });
+  });
+
+  /* PAUSE SLIDESHOWS OUTSIDE THE VIEWPORT */
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        const record = slideshowInstances.find(function (item) {
+          return item.panel === entry.target;
+        });
+
+        if (!record) return;
+
+        record.instance.setIntersecting(
+          entry.isIntersecting && entry.intersectionRatio > 0.05
+        );
+      });
+    }, {
+      threshold: [0, 0.05, 0.25]
+    });
+
+    slideshowInstances.forEach(function (entry) {
+      observer.observe(entry.panel);
+    });
+  } else {
+    slideshowInstances.forEach(function (entry) {
+      entry.instance.setIntersecting(true);
+    });
+  }
+
+  /* REDUCED MOTION CHANGES */
+  function handleMotionChange() {
+    slideshowInstances.forEach(function (entry) {
+      entry.instance.refresh();
+    });
   }
 
   if (reducedMotion.addEventListener) {
@@ -2118,19 +1743,8 @@ html[dir="rtl"] .eyebrow {
     reducedMotion.addListener(handleMotionChange);
   }
 
-  /* ===================================================
-     LANGUAGE SYNCHRONISATION
-
-     Priority:
-     1. URL ?lang=
-     2. Saved language cookie
-     3. English
-     =================================================== */
-
-  const parameters = new URLSearchParams(
-    window.location.search
-  );
-
+  /* LANGUAGE SYNCHRONISATION */
+  const parameters = new URLSearchParams(window.location.search);
   const DEFAULT_LANGUAGE = "en";
   const LANGUAGE_COOKIE = "phrinusomyis_lang";
 
@@ -2143,19 +1757,13 @@ html[dir="rtl"] .eyebrow {
     "id","vi","th","pl","sv","fi","da"
   ]);
 
-  const RTL_LANGUAGES = new Set([
-    "ar","fa","he","ur"
-  ]);
+  const RTL_LANGUAGES = new Set(["ar","fa","he","ur"]);
 
   function readCookie(name) {
-
     const prefix = name + "=";
-
-    const entry = document.cookie.split("; ").find(
-      function (item) {
-        return item.indexOf(prefix) === 0;
-      }
-    );
+    const entry = document.cookie.split("; ").find(function (item) {
+      return item.indexOf(prefix) === 0;
+    });
 
     if (!entry) return "";
 
@@ -2164,29 +1772,20 @@ html[dir="rtl"] .eyebrow {
     } catch (error) {
       return "";
     }
-
   }
 
   function normaliseLanguage(language) {
-
-    const value = String(language || "")
-      .trim()
-      .toLowerCase();
+    const value = String(language || "").trim().toLowerCase();
 
     if (!SUPPORTED_LANGUAGES.has(value)) {
       return DEFAULT_LANGUAGE;
     }
 
-    if (value === "zh") {
-      return "zh-CN";
-    }
-
+    if (value === "zh") return "zh-CN";
     return value;
-
   }
 
   function saveLanguage(language) {
-
     document.cookie =
       LANGUAGE_COOKIE + "=" +
       encodeURIComponent(language) +
@@ -2195,7 +1794,6 @@ html[dir="rtl"] .eyebrow {
       "; Max-Age=31536000" +
       "; SameSite=Lax" +
       "; Secure";
-
   }
 
   const URL_LANGUAGE = parameters.get("lang");
@@ -2205,60 +1803,36 @@ html[dir="rtl"] .eyebrow {
     URL_LANGUAGE || storedLanguage || DEFAULT_LANGUAGE
   );
 
-  if (URL_LANGUAGE) {
-    saveLanguage(requestedLanguage);
-  }
+  if (URL_LANGUAGE) saveLanguage(requestedLanguage);
 
-  const baseLanguage = requestedLanguage
-    .toLowerCase()
-    .split("-")[0];
+  const baseLanguage = requestedLanguage.toLowerCase().split("-")[0];
 
   document.documentElement.lang = requestedLanguage;
-
   document.documentElement.dir =
     RTL_LANGUAGES.has(baseLanguage) ? "rtl" : "ltr";
 
-  /* ===================================================
-     GOOGLE TRANSLATE
-     =================================================== */
-
+  /* GOOGLE TRANSLATE */
   function getGoogleLanguageSelect() {
-
-    return document.querySelector(
-      "#google_translate_element select.goog-te-combo"
-    );
-
+    return document.querySelector("#google_translate_element select.goog-te-combo");
   }
 
   function applyGoogleLanguage() {
-
-    if (requestedLanguage === DEFAULT_LANGUAGE) {
-      return true;
-    }
+    if (requestedLanguage === DEFAULT_LANGUAGE) return true;
 
     const select = getGoogleLanguageSelect();
-
     if (!select) return false;
 
     select.value = requestedLanguage;
+    if (select.value !== requestedLanguage) return false;
 
-    if (select.value !== requestedLanguage) {
-      return false;
-    }
-
-    select.dispatchEvent(
-      new Event("change", { bubbles: true })
-    );
-
+    select.dispatchEvent(new Event("change", { bubbles: true }));
     return true;
-
   }
 
   let translateAttempts = 0;
   let translateTimer = null;
 
   function waitForGoogleTranslate() {
-
     if (translateTimer !== null) {
       window.clearInterval(translateTimer);
     }
@@ -2266,22 +1840,16 @@ html[dir="rtl"] .eyebrow {
     translateAttempts = 0;
 
     translateTimer = window.setInterval(function () {
-
       translateAttempts++;
 
       if (applyGoogleLanguage() || translateAttempts >= 40) {
-
         window.clearInterval(translateTimer);
         translateTimer = null;
-
       }
-
     }, 500);
-
   }
 
   window.googleTranslateElementInit = function () {
-
     if (
       !window.google ||
       !window.google.translate ||
@@ -2290,19 +1858,15 @@ html[dir="rtl"] .eyebrow {
       return;
     }
 
-    new window.google.translate.TranslateElement(
-      {
-        pageLanguage: DEFAULT_LANGUAGE,
-        includedLanguages: INCLUDED_LANGUAGES,
-        autoDisplay: false
-      },
-      "google_translate_element"
-    );
+    new window.google.translate.TranslateElement({
+      pageLanguage: DEFAULT_LANGUAGE,
+      includedLanguages: INCLUDED_LANGUAGES,
+      autoDisplay: false
+    }, "google_translate_element");
 
     if (requestedLanguage !== DEFAULT_LANGUAGE) {
       waitForGoogleTranslate();
     }
-
   };
 
 })();
