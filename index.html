@@ -1,21 +1,15 @@
+
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
 
 <meta charset="UTF-8">
 
-<meta
-  name="viewport"
-  content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"
->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
 <title>PHRINUSOMYIS™ App</title>
 
-<meta
-  name="robots"
-  content="noindex, nofollow, noarchive, nosnippet, noimageindex"
->
-
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="bingbot" content="noindex, nofollow">
 
@@ -23,17 +17,14 @@
 <meta name="color-scheme" content="dark">
 <meta name="application-name" content="PHRINUSOMYIS™">
 
-<link
-  rel="icon"
-  type="image/png"
-  href="https://phrinusomyis.com/phrinusomyis_logo.png"
->
+<link rel="icon" type="image/png" href="https://phrinusomyis.com/phrinusomyis_logo.png">
 
 <style>
 
-/* ======================================================
-   PHRINUSOMYIS ANDROID APP WEBVIEW
-   ====================================================== */
+/* =====================================================
+   PHRINUSOMYIS™ ANDROID APPLICATION
+   RESPONSIVE PHONE / TABLET PRESENTATION
+   ===================================================== */
 
 :root {
   --background: #171715;
@@ -43,22 +34,16 @@
   --gold: #c5a36b;
   --bronze: #a9824d;
   --muted: #bcb5a9;
-  --line: rgba(197, 163, 107, 0.24);
+  --line: rgba(197,163,107,.24);
   --radius: 22px;
   --small-radius: 17px;
-  --shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+  --shadow: 0 14px 34px rgba(0,0,0,.28);
 
-  --heading-font:
-    "Aptos Display",
-    "Segoe UI",
-    Arial,
-    sans-serif;
+  --heading-font: "Aptos Display","Segoe UI",Arial,sans-serif;
+  --body-font: "Aptos","Segoe UI",Arial,sans-serif;
 
-  --body-font:
-    "Aptos",
-    "Segoe UI",
-    Arial,
-    sans-serif;
+  --content-width: 560px;
+  --page-gap: 14px;
 }
 
 * {
@@ -71,25 +56,22 @@ html {
   background: var(--background);
   color-scheme: dark;
   scroll-behavior: smooth;
-  overscroll-behavior-y: none;
+  scroll-padding-top: 14px;
+  overscroll-behavior-y: contain;
 }
 
 body {
   position: relative;
-
   width: 100%;
   min-width: 0;
-  min-height: 100%;
-
-  margin: 0 !important;
-
+  min-height: 100vh;
+  margin: 0;
   padding:
     env(safe-area-inset-top)
     0
-    env(safe-area-inset-bottom) !important;
+    env(safe-area-inset-bottom);
 
   overflow-x: hidden;
-
   background: var(--background);
   color: var(--ivory);
 
@@ -112,55 +94,51 @@ button {
   -webkit-tap-highlight-color: transparent;
 }
 
+button:focus-visible,
+a:focus-visible,
+[tabindex="0"]:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
 img {
   display: block;
-  width: 100%;
   max-width: 100%;
 }
 
-/* ======================================================
-   APP CONTENT SHELL
-   ====================================================== */
+/* =====================================================
+   MAIN APPLICATION SHELL
+   ===================================================== */
 
 .app-view {
   width: 100%;
-  max-width: 560px;
-
+  max-width: var(--content-width);
   margin: 0 auto;
 
   padding-top: 10px;
-
-  padding-right:
-    max(12px, env(safe-area-inset-right));
-
-  padding-bottom:
-    max(30px, env(safe-area-inset-bottom));
-
-  padding-left:
-    max(12px, env(safe-area-inset-left));
+  padding-right: max(12px,env(safe-area-inset-right));
+  padding-bottom: max(30px,env(safe-area-inset-bottom));
+  padding-left: max(12px,env(safe-area-inset-left));
 
   display: grid;
-  gap: 14px;
+  gap: var(--page-gap);
 }
 
-/* ======================================================
-   APP CARDS
-   ====================================================== */
+/* =====================================================
+   CARDS
+   ===================================================== */
 
 .app-card,
 .app-statement {
   width: 100%;
   min-width: 0;
-
   margin: 0;
-
   overflow: hidden;
 
   border: 1px solid var(--line);
   border-radius: var(--radius);
-
   background: var(--surface);
-
   box-shadow: var(--shadow);
 }
 
@@ -172,46 +150,33 @@ img {
   background:
     radial-gradient(
       circle at 90% 0,
-      rgba(197, 163, 107, 0.10),
+      rgba(197,163,107,.10),
       transparent 42%
     ),
     var(--surface);
 }
 
-/* ======================================================
-   TEXT
-   ====================================================== */
+/* =====================================================
+   TYPOGRAPHY
+   ===================================================== */
 
 .section-label,
 .eyebrow {
   margin: 0 0 9px;
-
   color: var(--gold);
-
   font-size: 10px;
   font-weight: 850;
   line-height: 1.35;
-
   letter-spacing: 2.2px;
   text-transform: uppercase;
 }
 
 .section-heading {
   max-width: none;
-
   margin: 0;
-
   color: var(--ivory);
-
   font-family: var(--heading-font);
-
-  font-size:
-    clamp(
-      28px,
-      8.5vw,
-      42px
-    );
-
+  font-size: clamp(28px,8.5vw,42px);
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: -1px;
@@ -220,11 +185,8 @@ img {
 .section-intro,
 .app-copy {
   max-width: none;
-
   margin: 14px 0 0;
-
   color: var(--muted);
-
   font-size: 15px;
   line-height: 1.65;
 }
@@ -232,40 +194,32 @@ img {
 .gold-line {
   width: 52px;
   height: 3px;
-
   margin: 18px 0;
-
   border-radius: 999px;
-
   background: var(--bronze);
 }
 
-/* ======================================================
+/* =====================================================
    BUTTONS
-   ====================================================== */
+   ===================================================== */
 
 .app-button {
   min-height: 48px;
-
   display: inline-flex;
-
   align-items: center;
   justify-content: center;
 
   margin-top: 18px;
-
   padding: 12px 19px;
 
   border: 1px solid var(--gold);
   border-radius: 999px;
-
   background: var(--gold);
   color: var(--background);
 
   font-size: 11px;
   font-weight: 850;
   line-height: 1;
-
   letter-spacing: 1.2px;
   text-transform: uppercase;
 
@@ -274,109 +228,78 @@ img {
 }
 
 .app-button:active {
-  transform: scale(0.97);
+  transform: scale(.97);
   background: var(--bronze);
 }
 
-/* ======================================================
+/* =====================================================
    HERO
-   ONE LOGO ONLY
-   ====================================================== */
+   ===================================================== */
 
 .app-hero {
   position: relative;
-
   min-height: 620px;
-
   padding: 0;
-
   isolation: isolate;
 }
 
 .hero-background {
   position: absolute;
-
   inset: 0;
-
   z-index: -2;
-
   width: 100%;
   height: 100%;
-
   object-fit: cover;
   object-position: 62% center;
 }
 
 .app-hero::before {
   content: "";
-
   position: absolute;
   inset: 0;
-
   z-index: -1;
 
   background:
     linear-gradient(
       to top,
-      rgba(23, 23, 21, 0.99) 3%,
-      rgba(23, 23, 21, 0.83) 34%,
-      rgba(23, 23, 21, 0.50) 68%,
-      rgba(23, 23, 21, 0.18)
+      rgba(23,23,21,.99) 3%,
+      rgba(23,23,21,.83) 34%,
+      rgba(23,23,21,.50) 68%,
+      rgba(23,23,21,.18)
     );
 }
 
 .hero-content {
   min-height: 620px;
-
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-
   padding: 28px 20px 24px;
 }
 
-/*
-  This is the only logo rendered on the page.
-*/
-
 .hero-logo {
   width: 145px;
-
   margin: 0 0 17px;
-
   padding: 7px;
-
   border-radius: 10px;
-
   background: var(--ivory);
 }
 
 .hero-kicker {
   margin: 0 0 10px;
-
   color: var(--gold);
-
   font-size: 10px;
   font-weight: 850;
-
   letter-spacing: 2.3px;
   text-transform: uppercase;
 }
 
 .app-hero h1 {
   margin: 0;
-
   font-family: var(--heading-font);
-
-  font-size:
-    clamp(
-      38px,
-      11vw,
-      55px
-    );
-
+  font-size: clamp(38px,11vw,55px);
   font-weight: 850;
-  line-height: 0.98;
+  line-height: .98;
   letter-spacing: -1.8px;
 }
 
@@ -387,23 +310,18 @@ img {
 
 .hero-description {
   margin: 17px 0 0;
-
   color: #ddd6ca;
-
   font-size: 14px;
   line-height: 1.55;
 }
 
-/* ======================================================
-   CONTENT SHORTCUTS
-   ====================================================== */
+/* =====================================================
+   QUICK ACTIONS
+   ===================================================== */
 
 .quick-actions {
   display: grid;
-
-  grid-template-columns:
-    repeat(4, minmax(0, 1fr));
-
+  grid-template-columns: repeat(4,minmax(0,1fr));
   gap: 8px;
 }
 
@@ -413,44 +331,30 @@ img {
 
   display: flex;
   flex-direction: column;
-
   align-items: center;
   justify-content: center;
-
   gap: 7px;
 
   padding: 10px 5px;
-
   border: 1px solid var(--line);
   border-radius: var(--small-radius);
 
-  background:
-    linear-gradient(
-      145deg,
-      #2c2b26,
-      #1d1d1a
-    );
-
+  background: linear-gradient(145deg,#2c2b26,#1d1d1a);
   color: var(--gold);
-
   cursor: pointer;
-
   touch-action: manipulation;
 
-  box-shadow:
-    0 9px 22px
-    rgba(0, 0, 0, 0.19);
+  box-shadow: 0 9px 22px rgba(0,0,0,.19);
 }
 
 .quick-action:active {
-  transform: scale(0.96);
+  transform: scale(.96);
   background: #353229;
 }
 
 .quick-action-icon {
   width: 27px;
   height: 27px;
-
   display: flex;
   align-items: center;
   justify-content: center;
@@ -459,35 +363,29 @@ img {
 .quick-action-icon svg {
   width: 25px;
   height: 25px;
-
   fill: currentColor;
 }
 
 .quick-action-name {
   overflow: hidden;
-
   color: var(--ivory);
-
   font-size: 10px;
   font-weight: 750;
   line-height: 1.15;
-
   text-align: center;
   text-overflow: ellipsis;
 }
 
-/* ======================================================
+/* =====================================================
    ORGANISATION
-   ====================================================== */
+   ===================================================== */
 
 .identity-panel {
   margin-top: 16px;
-
   padding: 18px;
 
   border: 1px solid var(--line);
   border-left: 3px solid var(--gold);
-
   border-radius: var(--small-radius);
 
   background: var(--background);
@@ -495,9 +393,7 @@ img {
 
 .identity-statement {
   margin: 0;
-
   font-family: var(--heading-font);
-
   font-size: 25px;
   font-weight: 700;
   line-height: 1.22;
@@ -505,36 +401,26 @@ img {
 
 .identity-tagline {
   margin: 18px 0 0;
-
   color: var(--gold);
-
   font-size: 10px;
   font-weight: 850;
   letter-spacing: 1.8px;
 }
 
-/* ======================================================
+/* =====================================================
    STATEMENT
-   ====================================================== */
+   ===================================================== */
 
 .app-statement {
   padding: 27px 20px;
-
   text-align: center;
 
-  background:
-    linear-gradient(
-      135deg,
-      #25241f,
-      #302e28
-    );
+  background: linear-gradient(135deg,#25241f,#302e28);
 }
 
 .app-statement p {
   margin: 0 0 8px;
-
   color: var(--gold);
-
   font-size: 10px;
   font-weight: 850;
   letter-spacing: 2.4px;
@@ -542,25 +428,20 @@ img {
 
 .app-statement h2 {
   margin: 0;
-
   font-family: var(--heading-font);
-
   font-size: 27px;
   font-weight: 800;
   line-height: 1.12;
 }
 
-/* ======================================================
-   SWIPE RAILS
-   ====================================================== */
+/* =====================================================
+   HORIZONTAL SPORTS AND NEWS RAILS
+   ===================================================== */
 
 .app-rail {
   display: flex;
-
   gap: 11px;
-
   margin-top: 20px;
-
   padding: 2px 2px 9px;
 
   overflow-x: auto;
@@ -568,13 +449,10 @@ img {
 
   scroll-snap-type: x mandatory;
   scroll-padding-inline: 2px;
-
   overscroll-behavior-x: contain;
 
   -webkit-overflow-scrolling: touch;
-
   scrollbar-width: none;
-
   touch-action: pan-x pan-y;
 }
 
@@ -584,200 +462,150 @@ img {
 
 .app-slide {
   flex: 0 0 88%;
-
   min-width: 0;
-
   overflow: hidden;
 
   border: 1px solid var(--line);
   border-radius: 18px;
-
   background: var(--background);
 
   scroll-snap-align: center;
   scroll-snap-stop: always;
-
   touch-action: pan-x pan-y;
 }
 
 .app-slide img {
   width: 100%;
-
-  height:
-    min(
-      112vw,
-      540px
-    );
-
+  height: min(112vw,540px);
   object-fit: cover;
 }
 
 .sports-rail .app-slide img {
-  height:
-    min(
-      132vw,
-      680px
-    );
+  height: min(132vw,680px);
 }
 
 .app-caption {
   min-height: 56px;
-
   display: flex;
-
   align-items: center;
   justify-content: center;
 
   padding: 9px 13px;
-
   background: var(--background);
   color: var(--gold);
 
   font-size: 13px;
   font-weight: 850;
   line-height: 1.25;
-
   letter-spacing: 1.3px;
   text-align: center;
   text-transform: uppercase;
 }
 
-/* ======================================================
+/* =====================================================
    FORMATS
-   ====================================================== */
+   ===================================================== */
 
 .formats-grid {
   display: grid;
-
   grid-template-columns: 1fr;
-
   gap: 10px;
-
   margin-top: 18px;
 }
 
 .format-card {
   padding: 18px;
-
   border: 1px solid var(--line);
   border-radius: var(--small-radius);
-
   background: var(--background);
 }
 
 .format-number {
   margin-bottom: 8px;
-
   color: var(--bronze);
-
   font-size: 27px;
   font-weight: 800;
 }
 
 .format-card h3 {
   margin: 0 0 7px;
-
   font-family: var(--heading-font);
-
   font-size: 21px;
   font-weight: 750;
 }
 
 .format-card p {
   margin: 0;
-
   color: var(--muted);
-
   font-size: 14px;
   line-height: 1.6;
 }
 
-/* ======================================================
+/* =====================================================
    VIKQUATHEL
-   ====================================================== */
+   ===================================================== */
 
 .vikquathel-card {
   background:
     linear-gradient(
       90deg,
-      rgba(23, 23, 21, 0.96),
-      rgba(23, 23, 21, 0.68)
+      rgba(23,23,21,.96),
+      rgba(23,23,21,.68)
     ),
-    url(
-      "https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=1200&q=80"
-    )
-    center / cover;
+    url("https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=1200&q=80")
+    center/cover;
 }
 
 .vikquathel-card .section-heading {
-  font-size:
-    clamp(
-      39px,
-      12vw,
-      55px
-    );
+  font-size: clamp(39px,12vw,55px);
 }
 
-/* ======================================================
-   TWO-PANEL SLIDESHOW GROUPS
-   ====================================================== */
+/* =====================================================
+   TWO-PANEL SLIDESHOWS
+   ===================================================== */
 
 .dual-presentation {
   display: grid;
-
   grid-template-columns: 1fr;
-
   gap: 12px;
-
   margin-top: 20px;
 }
 
 .media-card {
   min-width: 0;
-
   overflow: hidden;
-
   border: 1px solid var(--line);
   border-radius: 18px;
-
   background: var(--background);
 }
 
 .slideshow-panel {
   position: relative;
-
   width: 100%;
-
-  height:
-    min(
-      118vw,
-      570px
-    );
-
+  height: min(118vw,570px);
   overflow: hidden;
-
   background: var(--background);
 
   touch-action: pan-y;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .slideshow-panel img {
   position: absolute;
-
   inset: 0;
-
   width: 100%;
   height: 100%;
-
   object-fit: cover;
 
   opacity: 0;
-
   transform: scale(1.015);
 
   transition:
-    opacity 0.65s ease,
+    opacity .65s ease,
     transform 1.2s ease;
+
+  pointer-events: none;
 }
 
 .slideshow-panel img.is-active {
@@ -785,26 +613,21 @@ img {
   transform: scale(1);
 }
 
-/* ======================================================
+/* =====================================================
    MAGAZINE CAPTIONS
-   ====================================================== */
+   ===================================================== */
 
 .magazine-caption {
   min-height: 104px;
-
   display: flex;
   flex-direction: column;
-
   justify-content: center;
-
   gap: 4px;
-
   padding: 15px 17px;
 }
 
 .magazine-number {
   color: var(--bronze);
-
   font-size: 9px;
   font-weight: 850;
   letter-spacing: 2px;
@@ -812,21 +635,19 @@ img {
 
 .magazine-title {
   color: var(--gold);
-
   font-size: 18px;
   font-weight: 850;
 }
 
 .magazine-statement {
   color: var(--muted);
-
   font-size: 13px;
   font-style: italic;
 }
 
-/* ======================================================
+/* =====================================================
    FAQ
-   ====================================================== */
+   ===================================================== */
 
 .faq-list {
   margin-top: 18px;
@@ -834,34 +655,24 @@ img {
 
 .faq-item {
   margin-bottom: 9px;
-
   overflow: hidden;
-
   border: 1px solid var(--line);
   border-radius: 15px;
-
   background: var(--background);
 }
 
 .faq-item summary {
   min-height: 56px;
-
   display: flex;
-
   align-items: center;
   justify-content: space-between;
-
   gap: 14px;
-
   padding: 14px 15px;
 
   cursor: pointer;
-
   list-style: none;
-
   font-size: 16px;
   font-weight: 750;
-
   touch-action: manipulation;
 }
 
@@ -871,11 +682,8 @@ img {
 
 .faq-item summary::after {
   content: "+";
-
   flex: 0 0 auto;
-
   color: var(--gold);
-
   font-size: 22px;
 }
 
@@ -885,33 +693,25 @@ img {
 
 .faq-item p {
   margin: 0;
-
   padding: 0 15px 16px;
-
   color: var(--muted);
-
   font-size: 14px;
   line-height: 1.6;
 }
 
-/* ======================================================
-   HEADLESS GOOGLE TRANSLATE
-   ====================================================== */
+/* =====================================================
+   GOOGLE TRANSLATE
+   ===================================================== */
 
 #google_translate_element {
   position: fixed !important;
-
   top: -10000px !important;
   left: -10000px !important;
-
   width: 1px !important;
   height: 1px !important;
-
   overflow: hidden !important;
-
   opacity: 0 !important;
   visibility: hidden !important;
-
   pointer-events: none !important;
 }
 
@@ -929,9 +729,9 @@ body.translated-rtl {
   margin-top: 0 !important;
 }
 
-/* ======================================================
+/* =====================================================
    RTL
-   ====================================================== */
+   ===================================================== */
 
 html[dir="rtl"] body {
   direction: rtl;
@@ -943,15 +743,14 @@ html[dir="rtl"] .eyebrow {
   text-align: right;
 }
 
-/* ======================================================
-   SMALL ANDROID SCREENS
-   ====================================================== */
+/* =====================================================
+   SMALL PHONES
+   ===================================================== */
 
 @media (max-width: 350px) {
 
   .quick-actions {
-    grid-template-columns:
-      repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2,minmax(0,1fr));
   }
 
   .quick-action {
@@ -963,25 +762,201 @@ html[dir="rtl"] .eyebrow {
     min-height: 580px;
   }
 
-}
+  .app-card {
+    padding: 15px;
+  }
 
-/*
-  Keep the view mobile-sized even if the private URL
-  is opened on a desktop computer.
-*/
-
-@media (min-width: 561px) {
-
-  body {
-    width: 560px !important;
-    margin-inline: auto !important;
+  .app-slide {
+    flex-basis: 94%;
   }
 
 }
 
-/* ======================================================
+/* =====================================================
+   LARGE PHONES / SMALL TABLETS
+   ===================================================== */
+
+@media (min-width: 561px) {
+
+  :root {
+    --content-width: 760px;
+    --page-gap: 17px;
+  }
+
+  .app-view {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .app-card {
+    padding: 23px;
+  }
+
+  .app-hero {
+    min-height: 650px;
+  }
+
+  .hero-content {
+    min-height: 650px;
+    padding: 36px;
+  }
+
+  .app-slide {
+    flex-basis: 65%;
+  }
+
+  .formats-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .dual-presentation {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 14px;
+  }
+
+  .slideshow-panel {
+    height: clamp(300px,55vw,470px);
+  }
+
+  .magazine-caption {
+    min-height: 120px;
+  }
+
+}
+
+/* =====================================================
+   TABLET PRESENTATION
+   ===================================================== */
+
+@media (min-width: 768px) {
+
+  :root {
+    --content-width: 960px;
+  }
+
+  .app-view {
+    padding: 18px 26px 40px;
+    gap: 18px;
+  }
+
+  .app-card {
+    padding: 28px;
+  }
+
+  .app-hero {
+    min-height: 690px;
+  }
+
+  .hero-content {
+    min-height: 690px;
+    padding: 44px;
+  }
+
+  .hero-logo {
+    width: 160px;
+  }
+
+  .app-hero h1 {
+    max-width: 750px;
+    font-size: clamp(52px,7vw,76px);
+  }
+
+  .hero-description {
+    max-width: 620px;
+    font-size: 16px;
+  }
+
+  .section-heading {
+    font-size: 42px;
+  }
+
+  .dual-presentation {
+    gap: 18px;
+  }
+
+  .slideshow-panel {
+    height: clamp(340px,48vw,520px);
+  }
+
+  .app-slide {
+    flex-basis: 48%;
+  }
+
+  .sports-rail .app-slide {
+    flex-basis: 54%;
+  }
+
+  .app-slide img {
+    height: 450px;
+  }
+
+  .sports-rail .app-slide img {
+    height: 490px;
+  }
+
+  .formats-grid {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+
+  .identity-statement {
+    font-size: 31px;
+  }
+
+}
+
+/* =====================================================
+   LARGE TABLETS / LANDSCAPE
+   ===================================================== */
+
+@media (min-width: 1000px) {
+
+  :root {
+    --content-width: 1080px;
+  }
+
+  .app-hero {
+    min-height: 720px;
+  }
+
+  .hero-content {
+    min-height: 720px;
+    padding: 52px;
+  }
+
+  .slideshow-panel {
+    height: 480px;
+  }
+
+  .app-slide {
+    flex-basis: 42%;
+  }
+
+}
+
+/* =====================================================
+   SHORT LANDSCAPE SCREENS
+   ===================================================== */
+
+@media (orientation: landscape) and (max-height: 500px) {
+
+  .app-hero,
+  .hero-content {
+    min-height: 480px;
+  }
+
+  .hero-content {
+    padding: 20px;
+  }
+
+  .hero-logo {
+    width: 105px;
+  }
+
+}
+
+/* =====================================================
    REDUCED MOTION
-   ====================================================== */
+   ===================================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -989,35 +964,23 @@ html[dir="rtl"] .eyebrow {
   *::before,
   *::after {
     scroll-behavior: auto !important;
-
-    animation-duration: 0.01ms !important;
+    animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
-
-    transition-duration: 0.01ms !important;
+    transition-duration: .01ms !important;
   }
 
 }
 
 </style>
-
 </head>
 
 <body>
 
-<!-- Hidden translation engine. No visible dropdown. -->
-<div
-  id="google_translate_element"
-  aria-hidden="true"
-></div>
-
+<div id="google_translate_element" aria-hidden="true"></div>
 
 <main class="app-view">
 
-
-<!-- ======================================================
-     HERO
-     THIS IS THE ONLY LOGO ON THE PAGE
-     ====================================================== -->
+<!-- HERO -->
 
 <section class="app-card app-hero">
 
@@ -1055,11 +1018,7 @@ html[dir="rtl"] .eyebrow {
       to the international stage.
     </p>
 
-    <button
-      class="app-button"
-      type="button"
-      data-scroll-target="sports"
-    >
+    <button class="app-button" type="button" data-scroll-target="sports">
       Explore Sports
     </button>
 
@@ -1067,126 +1026,53 @@ html[dir="rtl"] .eyebrow {
 
 </section>
 
+<!-- QUICK ACTIONS -->
 
-<!-- ======================================================
-     HOME CONTENT SHORTCUTS
-     These are not a second app menu.
-     These move within the Home content.
-     ====================================================== -->
+<section class="quick-actions" aria-label="Content shortcuts">
 
-<section
-  class="quick-actions"
-  aria-label="Content shortcuts"
->
-
-
-  <button
-    class="quick-action"
-    type="button"
-    data-scroll-target="sports"
-  >
-
+  <button class="quick-action" type="button" data-scroll-target="sports">
     <span class="quick-action-icon" aria-hidden="true">
-
       <svg viewBox="0 0 24 24">
-
         <path d="M7 4h10v3h3v3c0 3-2.1 5.4-5 5.9V18h3v2H6v-2h3v-2.1C6.1 15.4 4 13 4 10V7h3V4Zm2 2v4a3 3 0 0 0 6 0V6H9ZM6 9v1c0 1.6.9 3 2.3 3.6A5 5 0 0 1 7 10V9H6Zm11 0v1a5 5 0 0 1-1.3 3.6A3.9 3.9 0 0 0 18 10V9h-1Z"/>
-
       </svg>
-
     </span>
-
-    <span class="quick-action-name">
-      Sports
-    </span>
-
+    <span class="quick-action-name">Sports</span>
   </button>
 
-
-  <button
-    class="quick-action"
-    type="button"
-    data-scroll-target="competitions"
-  >
-
+  <button class="quick-action" type="button" data-scroll-target="competitions">
     <span class="quick-action-icon" aria-hidden="true">
-
       <svg viewBox="0 0 24 24">
-
         <path d="M12 2 3 6v6c0 5.2 3.8 9.7 9 10 5.2-.3 9-4.8 9-10V6l-9-4Zm0 3.1L18 7.8V12c0 3.6-2.4 6.7-6 7.7-3.6-1-6-4.1-6-7.7V7.8l6-2.7Z"/>
-
       </svg>
-
     </span>
-
-    <span class="quick-action-name">
-      Competitions
-    </span>
-
+    <span class="quick-action-name">Competitions</span>
   </button>
 
-
-  <button
-    class="quick-action"
-    type="button"
-    data-scroll-target="news"
-  >
-
+  <button class="quick-action" type="button" data-scroll-target="news">
     <span class="quick-action-icon" aria-hidden="true">
-
       <svg viewBox="0 0 24 24">
-
         <path d="M4 3h13a2 2 0 0 1 2 2v1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a3 3 0 0 1-3-3V5a2 2 0 0 1 2-2Zm0 2v13a1 1 0 0 0 1 1h12V5H4Zm15 3v11h1V8h-1ZM6 7h8v2H6V7Zm0 4h8v2H6v-2Zm0 4h5v2H6v-2Z"/>
-
       </svg>
-
     </span>
-
-    <span class="quick-action-name">
-      News
-    </span>
-
+    <span class="quick-action-name">News</span>
   </button>
 
-
-  <button
-    class="quick-action"
-    type="button"
-    data-scroll-target="magazine"
-  >
-
+  <button class="quick-action" type="button" data-scroll-target="magazine">
     <span class="quick-action-icon" aria-hidden="true">
-
       <svg viewBox="0 0 24 24">
-
         <path d="M3 4.5A3.5 3.5 0 0 1 6.5 1H11a2 2 0 0 1 2 2v16.2c-.7-.8-1.7-1.2-3-1.2H6.5A3.5 3.5 0 0 0 3 21.5v-17Zm18 0v17A3.5 3.5 0 0 0 17.5 18H14V3a2 2 0 0 1 2-2h1.5A3.5 3.5 0 0 1 21 4.5Z"/>
-
       </svg>
-
     </span>
-
-    <span class="quick-action-name">
-      Magazine
-    </span>
-
+    <span class="quick-action-name">Magazine</span>
   </button>
-
 
 </section>
 
+<!-- ORGANISATION -->
 
-<!-- ======================================================
-     ORGANISATION
-     ====================================================== -->
+<section class="app-card" id="organisation">
 
-<section
-  class="app-card"
-  id="organisation"
->
-
-  <p class="section-label">
-    The Organisation
-  </p>
+  <p class="section-label">The Organisation</p>
 
   <h2 class="section-heading">
     A distinct position in international sport.
@@ -1208,42 +1094,24 @@ html[dir="rtl"] .eyebrow {
   </p>
 
   <div class="identity-panel">
-
-    <p class="eyebrow">
-      PHRINUSOMYIS™
-    </p>
-
+    <p class="eyebrow">PHRINUSOMYIS™</p>
     <p class="identity-statement">
       Original sporting formats.
       Distinct competitions.
       A different stage for sport.
     </p>
-
-    <p class="identity-tagline">
-      COMMANDING THE WORLD STAGE™
-    </p>
-
+    <p class="identity-tagline">COMMANDING THE WORLD STAGE™</p>
   </div>
 
 </section>
 
+<!-- WORLD OF SPORT -->
 
-<!-- ======================================================
-     WORLD OF SPORT
-     ====================================================== -->
+<section class="app-card app-card-dark" id="sports">
 
-<section
-  class="app-card app-card-dark"
-  id="sports"
->
+  <p class="section-label">The World of Sport</p>
 
-  <p class="section-label">
-    The World of Sport
-  </p>
-
-  <h2 class="section-heading">
-    Sport takes centre stage.
-  </h2>
+  <h2 class="section-heading">Sport takes centre stage.</h2>
 
   <p class="section-intro">
     Across the world, sport brings together extraordinary
@@ -1251,135 +1119,49 @@ html[dir="rtl"] .eyebrow {
     that define generations.
   </p>
 
-
-  <div
-    class="app-rail sports-rail"
-    data-app-rail
-  >
-
+  <div class="app-rail sports-rail" data-app-rail>
 
     <article class="app-slide">
-
-      <img
-        src="/PHRINUSOMYIS-SPORTS0010.jpg"
-        alt="Sports the light"
-        loading="eager"
-      >
-
-      <div class="app-caption">
-        Sports the Light
-      </div>
-
+      <img src="/PHRINUSOMYIS-SPORTS0010.jpg" alt="Sports the light" loading="lazy">
+      <div class="app-caption">Sports the Light</div>
     </article>
-
 
     <article class="app-slide">
-
-      <img
-        src="/PHRINUSOMYIS-SPORTS0011.jpg"
-        alt="Resilience"
-        loading="lazy"
-      >
-
-      <div class="app-caption">
-        Resilience
-      </div>
-
+      <img src="/PHRINUSOMYIS-SPORTS0011.jpg" alt="Resilience" loading="lazy">
+      <div class="app-caption">Resilience</div>
     </article>
-
 
     <article class="app-slide">
-
-      <img
-        src="/PHRINUSOMYIS-SPORTS0012.jpg"
-        alt="Excellence"
-        loading="lazy"
-      >
-
-      <div class="app-caption">
-        Excellence
-      </div>
-
+      <img src="/PHRINUSOMYIS-SPORTS0012.jpg" alt="Excellence" loading="lazy">
+      <div class="app-caption">Excellence</div>
     </article>
-
 
     <article class="app-slide">
-
-      <img
-        src="/PHRINUSOMYIS-SPORTS0013.jpg"
-        alt="Glory"
-        loading="lazy"
-      >
-
-      <div class="app-caption">
-        Glory
-      </div>
-
+      <img src="/PHRINUSOMYIS-SPORTS0013.jpg" alt="Glory" loading="lazy">
+      <div class="app-caption">Glory</div>
     </article>
-
 
     <article class="app-slide">
-
-      <img
-        src="/PHRINUSOMYIS-SPORTS0014.jpg"
-        alt="Records"
-        loading="lazy"
-      >
-
-      <div class="app-caption">
-        Records
-      </div>
-
+      <img src="/PHRINUSOMYIS-SPORTS0014.jpg" alt="Records" loading="lazy">
+      <div class="app-caption">Records</div>
     </article>
-
 
     <article class="app-slide">
-
-      <img
-        src="/PHRINUSOMYIS-SPORTS0015.jpg"
-        alt="Greatness"
-        loading="lazy"
-      >
-
-      <div class="app-caption">
-        Greatness
-      </div>
-
+      <img src="/PHRINUSOMYIS-SPORTS0015.jpg" alt="Greatness" loading="lazy">
+      <div class="app-caption">Greatness</div>
     </article>
-
 
     <article class="app-slide">
-
-      <img
-        src="/PHRINUSOMYIS-SPORTS0016.jpg"
-        alt="Speed"
-        loading="lazy"
-      >
-
-      <div class="app-caption">
-        Speed
-      </div>
-
+      <img src="/PHRINUSOMYIS-SPORTS0016.jpg" alt="Speed" loading="lazy">
+      <div class="app-caption">Speed</div>
     </article>
-
 
     <article class="app-slide">
-
-      <img
-        src="/PHRINUSOMYIS-SPORTS0017.jpg"
-        alt="Legacy"
-        loading="lazy"
-      >
-
-      <div class="app-caption">
-        Legacy
-      </div>
-
+      <img src="/PHRINUSOMYIS-SPORTS0017.jpg" alt="Legacy" loading="lazy">
+      <div class="app-caption">Legacy</div>
     </article>
-
 
   </div>
-
 
   <p class="section-intro">
     Sport reflects human ambition, extraordinary performance
@@ -1388,37 +1170,20 @@ html[dir="rtl"] .eyebrow {
 
 </section>
 
-
-<!-- ======================================================
-     STATEMENT
-     ====================================================== -->
+<!-- STATEMENT -->
 
 <section class="app-statement">
-
-  <p>
-    PHRINUSOMYIS™
-  </p>
-
-  <h2>
-    THE RULES ARE NO LONGER THE SAME.
-  </h2>
-
+  <p>PHRINUSOMYIS™</p>
+  <h2>THE RULES ARE NO LONGER THE SAME.</h2>
 </section>
 
-
-<!-- ======================================================
-     ZEAVIQ SPORTS
-     ====================================================== -->
+<!-- ZEAVIQ SPORTS -->
 
 <section class="app-card app-card-dark">
 
-  <p class="section-label">
-    A PHRINUSOMYIS™ Concept
-  </p>
+  <p class="section-label">A PHRINUSOMYIS™ Concept</p>
 
-  <h2 class="section-heading">
-    ZEAVIQ SPORTS™
-  </h2>
+  <h2 class="section-heading">ZEAVIQ SPORTS™</h2>
 
   <div class="gold-line"></div>
 
@@ -1437,30 +1202,19 @@ html[dir="rtl"] .eyebrow {
     of sport.
   </p>
 
-  <button
-    class="app-button"
-    type="button"
-    data-scroll-target="competitions"
-  >
+  <button class="app-button" type="button" data-scroll-target="competitions">
     Explore Competitions
   </button>
 
 </section>
 
-
-<!-- ======================================================
-     ORIGINAL FORMATS
-     ====================================================== -->
+<!-- ORIGINAL FORMATS -->
 
 <section class="app-card app-card-dark">
 
-  <p class="section-label">
-    Original Sporting Formats
-  </p>
+  <p class="section-label">Original Sporting Formats</p>
 
-  <h2 class="section-heading">
-    Beyond conventional competition.
-  </h2>
+  <h2 class="section-heading">Beyond conventional competition.</h2>
 
   <p class="section-intro">
     Original sporting formats bring distinctive identities,
@@ -1468,82 +1222,46 @@ html[dir="rtl"] .eyebrow {
     sporting stage.
   </p>
 
-
   <div class="formats-grid">
 
-
     <article class="format-card">
-
-      <div class="format-number">
-        01
-      </div>
-
-      <h3>
-        Original Formats
-      </h3>
-
+      <div class="format-number">01</div>
+      <h3>Original Formats</h3>
       <p>
         Distinctive sporting identities,
         competitive experiences and original formats.
       </p>
-
     </article>
 
-
     <article class="format-card">
-
-      <div class="format-number">
-        02
-      </div>
-
-      <h3>
-        Competition Administration
-      </h3>
-
+      <div class="format-number">02</div>
+      <h3>Competition Administration</h3>
       <p>
         Sporting competitions under the ownership
         and administration of PHRINUSOMYIS™.
       </p>
-
     </article>
 
-
     <article class="format-card">
-
-      <div class="format-number">
-        03
-      </div>
-
-      <h3>
-        ZEAVIQ SPORTS™
-      </h3>
-
+      <div class="format-number">03</div>
+      <h3>ZEAVIQ SPORTS™</h3>
       <p>
         A distinctive sporting identity within
         the PHRINUSOMYIS™ world of competition.
       </p>
-
     </article>
-
 
   </div>
 
 </section>
 
-
-<!-- ======================================================
-     VIKQUATHEL
-     ====================================================== -->
+<!-- VIKQUATHEL -->
 
 <section class="app-card vikquathel-card">
 
-  <p class="section-label">
-    Within ZEAVIQ SPORTS™
-  </p>
+  <p class="section-label">Within ZEAVIQ SPORTS™</p>
 
-  <h2 class="section-heading">
-    VIKQUATHEL™
-  </h2>
+  <h2 class="section-heading">VIKQUATHEL™</h2>
 
   <div class="gold-line"></div>
 
@@ -1554,42 +1272,26 @@ html[dir="rtl"] .eyebrow {
     reaches its greatest intensity.
   </p>
 
-  <button
-    class="app-button"
-    type="button"
-    data-scroll-target="competitions"
-  >
+  <button class="app-button" type="button" data-scroll-target="competitions">
     Discover the Competition
   </button>
 
 </section>
 
+<!-- COMPETITIONS -->
 
-<!-- ======================================================
-     COMPETITIONS
-     ====================================================== -->
+<section class="app-card" id="competitions">
 
-<section
-  class="app-card"
-  id="competitions"
->
+  <p class="section-label">The Competitive Stage</p>
 
-  <p class="section-label">
-    The Competitive Stage
-  </p>
-
-  <h2 class="section-heading">
-    One contest. One winner.
-  </h2>
+  <h2 class="section-heading">One contest. One winner.</h2>
 
   <p class="section-intro">
     Each competition carries a distinct identity,
     character and place on the world stage.
   </p>
 
-
   <div class="dual-presentation">
-
 
     <article class="media-card">
 
@@ -1598,52 +1300,24 @@ html[dir="rtl"] .eyebrow {
         data-slideshow
         data-caption="competition-caption-one"
         data-interval="6200"
+        role="group"
+        aria-label="Competition slideshow"
+        tabindex="0"
       >
 
-        <img
-          class="is-active"
-          src="/PHRINUSOMYIS-SPORTS001.jpg"
-          alt="Competition"
-          data-label="COMPETITION"
-        >
-
-        <img
-          src="/PHRINUSOMYIS-SPORTS002.jpg"
-          alt="Athleticism"
-          data-label="ATHLETICISM"
-        >
-
-        <img
-          src="/PHRINUSOMYIS-SPORTS003.jpg"
-          alt="Endurance"
-          data-label="ENDURANCE"
-        >
-
-        <img
-          src="/PHRINUSOMYIS-SPORTS004.jpg"
-          alt="Victory"
-          data-label="VICTORY"
-        >
-
-        <img
-          src="/PHRINUSOMYIS-SPORTS005.jpg"
-          alt="Championship"
-          data-label="CHAMPIONSHIP"
-        >
+        <img class="is-active" src="/PHRINUSOMYIS-SPORTS001.jpg" alt="Competition" data-label="COMPETITION" loading="lazy">
+        <img src="/PHRINUSOMYIS-SPORTS002.jpg" alt="Athleticism" data-label="ATHLETICISM" loading="lazy">
+        <img src="/PHRINUSOMYIS-SPORTS003.jpg" alt="Endurance" data-label="ENDURANCE" loading="lazy">
+        <img src="/PHRINUSOMYIS-SPORTS004.jpg" alt="Victory" data-label="VICTORY" loading="lazy">
+        <img src="/PHRINUSOMYIS-SPORTS005.jpg" alt="Championship" data-label="CHAMPIONSHIP" loading="lazy">
 
       </div>
 
-
-      <div
-        class="app-caption"
-        id="competition-caption-one"
-        aria-live="polite"
-      >
+      <div class="app-caption" id="competition-caption-one">
         Competition
       </div>
 
     </article>
-
 
     <article class="media-card">
 
@@ -1652,225 +1326,96 @@ html[dir="rtl"] .eyebrow {
         data-slideshow
         data-caption="competition-caption-two"
         data-interval="7200"
+        role="group"
+        aria-label="Performance slideshow"
+        tabindex="0"
       >
 
-        <img
-          class="is-active"
-          src="/PHRINUSOMYIS-SPORTS006.jpg"
-          alt="Performance"
-          data-label="PERFORMANCE"
-        >
-
-        <img
-          src="/PHRINUSOMYIS-SPORTS007.jpg"
-          alt="Discipline"
-          data-label="DISCIPLINE"
-        >
-
-        <img
-          src="/PHRINUSOMYIS-SPORTS008.jpg"
-          alt="Precision"
-          data-label="PRECISION"
-        >
-
-        <img
-          src="/PHRINUSOMYIS-SPORTS009.jpg"
-          alt="Strength"
-          data-label="STRENGTH"
-        >
+        <img class="is-active" src="/PHRINUSOMYIS-SPORTS006.jpg" alt="Performance" data-label="PERFORMANCE" loading="lazy">
+        <img src="/PHRINUSOMYIS-SPORTS007.jpg" alt="Discipline" data-label="DISCIPLINE" loading="lazy">
+        <img src="/PHRINUSOMYIS-SPORTS008.jpg" alt="Precision" data-label="PRECISION" loading="lazy">
+        <img src="/PHRINUSOMYIS-SPORTS009.jpg" alt="Strength" data-label="STRENGTH" loading="lazy">
 
       </div>
 
-
-      <div
-        class="app-caption"
-        id="competition-caption-two"
-        aria-live="polite"
-      >
+      <div class="app-caption" id="competition-caption-two">
         Performance
       </div>
 
     </article>
 
-
   </div>
 
 </section>
 
+<!-- NEWS -->
 
-<!-- ======================================================
-     NEWS
-     ====================================================== -->
+<section class="app-card app-card-dark" id="news">
 
-<section
-  class="app-card app-card-dark"
-  id="news"
->
+  <p class="section-label">Official Communications</p>
 
-  <p class="section-label">
-    Official Communications
-  </p>
-
-  <h2 class="section-heading">
-    News
-  </h2>
+  <h2 class="section-heading">News</h2>
 
   <p class="section-intro">
     Official announcements, organisational statements
     and press communications from PHRINUSOMYIS™.
   </p>
 
-  <a
-    href="https://phrinusomyis.com/news/"
-    class="app-button"
-    data-app-link="internal"
-  >
+  <a href="https://phrinusomyis.com/news/" class="app-button" data-app-link="internal">
     Enter News
   </a>
 
+  <div class="app-rail" data-app-rail>
 
-  <div
-    class="app-rail"
-    data-app-rail
-  >
-
-
-    <a
-      class="app-slide"
-      href="https://phrinusomyis.com/news/"
-      data-app-link="internal"
-    >
-
-      <img
-        src="/PHRINUSOMYIS-NEWSWIRE01.jpg"
-        alt="News announcements"
-        loading="lazy"
-      >
-
-      <div class="app-caption">
-        Announcements
-      </div>
-
+    <a class="app-slide" href="https://phrinusomyis.com/news/" data-app-link="internal">
+      <img src="/PHRINUSOMYIS-NEWSWIRE01.jpg" alt="News announcements" loading="lazy">
+      <div class="app-caption">Announcements</div>
     </a>
 
-
-    <a
-      class="app-slide"
-      href="https://phrinusomyis.com/news/"
-      data-app-link="internal"
-    >
-
-      <img
-        src="/PHRINUSOMYIS-NEWSWIRE02.jpg"
-        alt="News statements"
-        loading="lazy"
-      >
-
-      <div class="app-caption">
-        Statements
-      </div>
-
+    <a class="app-slide" href="https://phrinusomyis.com/news/" data-app-link="internal">
+      <img src="/PHRINUSOMYIS-NEWSWIRE02.jpg" alt="News statements" loading="lazy">
+      <div class="app-caption">Statements</div>
     </a>
 
-
-    <a
-      class="app-slide"
-      href="https://phrinusomyis.com/news/"
-      data-app-link="internal"
-    >
-
-      <img
-        src="/PHRINUSOMYIS-NEWSWIRE03.jpg"
-        alt="Press releases"
-        loading="lazy"
-      >
-
-      <div class="app-caption">
-        Press Releases
-      </div>
-
+    <a class="app-slide" href="https://phrinusomyis.com/news/" data-app-link="internal">
+      <img src="/PHRINUSOMYIS-NEWSWIRE03.jpg" alt="Press releases" loading="lazy">
+      <div class="app-caption">Press Releases</div>
     </a>
 
-
-    <a
-      class="app-slide"
-      href="https://phrinusomyis.com/news/"
-      data-app-link="internal"
-    >
-
-      <img
-        src="/PHRINUSOMYIS-NEWSWIRE04.jpg"
-        alt="News updates"
-        loading="lazy"
-      >
-
-      <div class="app-caption">
-        Updates
-      </div>
-
+    <a class="app-slide" href="https://phrinusomyis.com/news/" data-app-link="internal">
+      <img src="/PHRINUSOMYIS-NEWSWIRE04.jpg" alt="News updates" loading="lazy">
+      <div class="app-caption">Updates</div>
     </a>
 
-
-    <a
-      class="app-slide"
-      href="https://phrinusomyis.com/news/"
-      data-app-link="internal"
-    >
-
-      <img
-        src="/PHRINUSOMYIS-NEWSWIRE05.jpg"
-        alt="News communiques"
-        loading="lazy"
-      >
-
-      <div class="app-caption">
-        Communiqués
-      </div>
-
+    <a class="app-slide" href="https://phrinusomyis.com/news/" data-app-link="internal">
+      <img src="/PHRINUSOMYIS-NEWSWIRE05.jpg" alt="News communiques" loading="lazy">
+      <div class="app-caption">Communiqués</div>
     </a>
-
 
   </div>
 
 </section>
 
+<!-- MAGAZINE -->
 
-<!-- ======================================================
-     MAGAZINE
-     ALL TEN EDITION 001 TITLES
-     ====================================================== -->
+<section class="app-card" id="magazine">
 
-<section
-  class="app-card"
-  id="magazine"
->
+  <p class="section-label">Editorial Publication</p>
 
-  <p class="section-label">
-    Editorial Publication
-  </p>
-
-  <h2 class="section-heading">
-    PHRINUSOMYIS™ Magazine
-  </h2>
+  <h2 class="section-heading">PHRINUSOMYIS™ Magazine</h2>
 
   <p class="section-intro">
     Sporting perspectives, features, stories,
     photography and selected editorial coverage.
   </p>
 
-  <a
-    href="https://phrinusomyis.com/magazine/news"
-    class="app-button"
-    data-app-link="internal"
-  >
+  <a href="https://phrinusomyis.com/magazine/news" class="app-button" data-app-link="internal">
     Enter Magazine
   </a>
 
-
   <div class="dual-presentation">
 
-
-    <!-- EDITIONS 01 TO 05 -->
+    <!-- EDITIONS 01–05 -->
 
     <article class="media-card">
 
@@ -1880,76 +1425,32 @@ html[dir="rtl"] .eyebrow {
         data-magazine
         data-caption="magazine-caption-one"
         data-interval="6500"
+        role="group"
+        aria-label="Magazine editions one to five"
+        tabindex="0"
       >
 
-        <img
-          class="is-active"
-          src="/PHRINUSOMYIS-THE-EDGEWISE-Edition001.jpg"
-          alt="The Edgewise Edition 001"
-          data-edition="EDITION 01"
-          data-label="THE EDGEWISE"
-          data-statement="The story beyond what we see."
-        >
+        <img class="is-active" src="/PHRINUSOMYIS-THE-EDGEWISE-Edition001.jpg" alt="The Edgewise Edition 001" data-edition="EDITION 01" data-label="THE EDGEWISE" data-statement="The story beyond what we see." loading="lazy">
 
-        <img
-          src="/PHRINUSOMYIS-THE-BIG-STORY-Edition001.jpg"
-          alt="The Big Story Edition 001"
-          data-edition="EDITION 02"
-          data-label="THE BIG STORY"
-          data-statement="Some moments change the course of history."
-        >
+        <img src="/PHRINUSOMYIS-THE-BIG-STORY-Edition001.jpg" alt="The Big Story Edition 001" data-edition="EDITION 02" data-label="THE BIG STORY" data-statement="Some moments change the course of history." loading="lazy">
 
-        <img
-          src="/PHRINUSOMYIS-THE-APEX-Edition001.jpg"
-          alt="The Apex Edition 001"
-          data-edition="EDITION 03"
-          data-label="THE APEX"
-          data-statement="The height is only the beginning."
-        >
+        <img src="/PHRINUSOMYIS-THE-APEX-Edition001.jpg" alt="The Apex Edition 001" data-edition="EDITION 03" data-label="THE APEX" data-statement="The height is only the beginning." loading="lazy">
 
-        <img
-          src="/PHRINUSOMYIS-THE-CHRONICLE-Edition001.jpg"
-          alt="The Chronicle Edition 001"
-          data-edition="EDITION 04"
-          data-label="THE CHRONICLE"
-          data-statement="Not everything belongs to the present."
-        >
+        <img src="/PHRINUSOMYIS-THE-CHRONICLE-Edition001.jpg" alt="The Chronicle Edition 001" data-edition="EDITION 04" data-label="THE CHRONICLE" data-statement="Not everything belongs to the present." loading="lazy">
 
-        <img
-          src="/PHRINUSOMYIS-LIFELINE-Edition001.jpg"
-          alt="Lifeline Edition 001"
-          data-edition="EDITION 05"
-          data-label="LIFELINE"
-          data-statement="Behind every survival, there is a story."
-        >
+        <img src="/PHRINUSOMYIS-LIFELINE-Edition001.jpg" alt="Lifeline Edition 001" data-edition="EDITION 05" data-label="LIFELINE" data-statement="Behind every survival, there is a story." loading="lazy">
 
       </div>
 
-
-      <div
-        class="magazine-caption"
-        id="magazine-caption-one"
-        aria-live="polite"
-      >
-
-        <span class="magazine-number">
-          EDITION 01
-        </span>
-
-        <span class="magazine-title">
-          THE EDGEWISE
-        </span>
-
-        <span class="magazine-statement">
-          The story beyond what we see.
-        </span>
-
+      <div class="magazine-caption" id="magazine-caption-one" aria-live="off">
+        <span class="magazine-number">EDITION 01</span>
+        <span class="magazine-title">THE EDGEWISE</span>
+        <span class="magazine-statement">The story beyond what we see.</span>
       </div>
 
     </article>
 
-
-    <!-- EDITIONS 06 TO 10 -->
+    <!-- EDITIONS 06–10 -->
 
     <article class="media-card">
 
@@ -1959,113 +1460,53 @@ html[dir="rtl"] .eyebrow {
         data-magazine
         data-caption="magazine-caption-two"
         data-interval="7800"
+        role="group"
+        aria-label="Magazine editions six to ten"
+        tabindex="0"
       >
 
-        <img
-          class="is-active"
-          src="/PHRINUSOMYIS-THE-WORLD-PULSE-Edition001.jpg"
-          alt="The World Pulse Edition 001"
-          data-edition="EDITION 06"
-          data-label="THE WORLD PULSE"
-          data-statement="The world has more than one heartbeat."
-        >
+        <img class="is-active" src="/PHRINUSOMYIS-THE-WORLD-PULSE-Edition001.jpg" alt="The World Pulse Edition 001" data-edition="EDITION 06" data-label="THE WORLD PULSE" data-statement="The world has more than one heartbeat." loading="lazy">
 
-        <img
-          src="/PHRINUSOMYIS-THE-MOMINANTS-Edition001.jpg"
-          alt="The Mominants Edition 001"
-          data-edition="EDITION 07"
-          data-label="THE MOMINANTS™"
-          data-statement="Some leave footprints. Others change the ground."
-        >
+        <img src="/PHRINUSOMYIS-THE-MOMINANTS-Edition001.jpg" alt="The Mominants Edition 001" data-edition="EDITION 07" data-label="THE MOMINANTS™" data-statement="Some leave footprints. Others change the ground." loading="lazy">
 
-        <img
-          src="/PHRINUSOMYIS-THE-SNOW-JOURNEY-Edition001.jpg"
-          alt="The Snow Journey Edition 001"
-          data-edition="EDITION 08"
-          data-label="THE SNOW JOURNEY"
-          data-statement="Every journey has an untold side."
-        >
+        <img src="/PHRINUSOMYIS-THE-SNOW-JOURNEY-Edition001.jpg" alt="The Snow Journey Edition 001" data-edition="EDITION 08" data-label="THE SNOW JOURNEY" data-statement="Every journey has an untold side." loading="lazy">
 
-        <img
-          src="/PHRINUSOMYIS-THE-POWERSHIFT-Edition001.jpg"
-          alt="The Powershift Edition 001"
-          data-edition="EDITION 09"
-          data-label="THE POWERSHIFT"
-          data-statement="Every shift has a beginning."
-        >
+        <img src="/PHRINUSOMYIS-THE-POWERSHIFT-Edition001.jpg" alt="The Powershift Edition 001" data-edition="EDITION 09" data-label="THE POWERSHIFT" data-statement="Every shift has a beginning." loading="lazy">
 
-        <img
-          src="/PHRINUSOMYIS-THE-TAKEOVER-Edition001.jpg"
-          alt="The Takeover Edition 001"
-          data-edition="EDITION 10"
-          data-label="THE TAKEOVER"
-          data-statement="Every new era has a defining moment."
-        >
+        <img src="/PHRINUSOMYIS-THE-TAKEOVER-Edition001.jpg" alt="The Takeover Edition 001" data-edition="EDITION 10" data-label="THE TAKEOVER" data-statement="Every new era has a defining moment." loading="lazy">
 
       </div>
 
-
-      <div
-        class="magazine-caption"
-        id="magazine-caption-two"
-        aria-live="polite"
-      >
-
-        <span class="magazine-number">
-          EDITION 06
-        </span>
-
-        <span class="magazine-title">
-          THE WORLD PULSE
-        </span>
-
-        <span class="magazine-statement">
-          The world has more than one heartbeat.
-        </span>
-
+      <div class="magazine-caption" id="magazine-caption-two" aria-live="off">
+        <span class="magazine-number">EDITION 06</span>
+        <span class="magazine-title">THE WORLD PULSE</span>
+        <span class="magazine-statement">The world has more than one heartbeat.</span>
       </div>
 
     </article>
-
 
   </div>
 
 </section>
 
+<!-- PERFUME -->
 
-<!-- ======================================================
-     PERFUME
-     ====================================================== -->
+<section class="app-card" id="perfume">
 
-<section
-  class="app-card"
-  id="perfume"
->
+  <p class="section-label">PHRINUSOMYIS™ Luxury</p>
 
-  <p class="section-label">
-    PHRINUSOMYIS™ Luxury
-  </p>
-
-  <h2 class="section-heading">
-    The Perfume Collection.
-  </h2>
+  <h2 class="section-heading">The Perfume Collection.</h2>
 
   <p class="section-intro">
     Discover the perfume collection presented
     through PHRINUSOMYIS™ Luxury.
   </p>
 
-  <a
-    href="https://phrinusomyis.com/perfume"
-    class="app-button"
-    data-app-link="internal"
-  >
+  <a href="https://phrinusomyis.com/perfume" class="app-button" data-app-link="internal">
     Explore Luxury
   </a>
 
-
   <div class="dual-presentation">
-
 
     <article class="media-card">
 
@@ -2074,40 +1515,20 @@ html[dir="rtl"] .eyebrow {
         data-slideshow
         data-caption="perfume-caption-one"
         data-interval="7000"
+        role="group"
+        aria-label="Perfume presentation"
+        tabindex="0"
       >
 
-        <img
-          class="is-active"
-          src="/PHRINUSOMYIS-PERFUME001.jpg"
-          alt="Fragrance"
-          data-label="FRAGRANCE"
-        >
-
-        <img
-          src="/PHRINUSOMYIS-PERFUME002.jpg"
-          alt="Essence"
-          data-label="ESSENCE"
-        >
-
-        <img
-          src="/PHRINUSOMYIS-PERFUME003.jpg"
-          alt="Perfumery"
-          data-label="PERFUMERY"
-        >
+        <img class="is-active" src="/PHRINUSOMYIS-PERFUME001.jpg" alt="Fragrance" data-label="FRAGRANCE" loading="lazy">
+        <img src="/PHRINUSOMYIS-PERFUME002.jpg" alt="Essence" data-label="ESSENCE" loading="lazy">
+        <img src="/PHRINUSOMYIS-PERFUME003.jpg" alt="Perfumery" data-label="PERFUMERY" loading="lazy">
 
       </div>
 
-
-      <div
-        class="app-caption"
-        id="perfume-caption-one"
-        aria-live="polite"
-      >
-        Fragrance
-      </div>
+      <div class="app-caption" id="perfume-caption-one">Fragrance</div>
 
     </article>
-
 
     <article class="media-card">
 
@@ -2116,771 +1537,607 @@ html[dir="rtl"] .eyebrow {
         data-slideshow
         data-caption="perfume-caption-two"
         data-interval="8500"
+        role="group"
+        aria-label="Luxury perfume presentation"
+        tabindex="0"
       >
 
-        <img
-          class="is-active"
-          src="/PHRINUSOMYIS-PERFUME004.jpg"
-          alt="Elegance"
-          data-label="ELEGANCE"
-        >
-
-        <img
-          src="/PHRINUSOMYIS-PERFUME005.jpg"
-          alt="Signature"
-          data-label="SIGNATURE"
-        >
-
-        <img
-          src="/PHRINUSOMYIS-PERFUME006.jpg"
-          alt="Opulence"
-          data-label="OPULENCE"
-        >
+        <img class="is-active" src="/PHRINUSOMYIS-PERFUME004.jpg" alt="Elegance" data-label="ELEGANCE" loading="lazy">
+        <img src="/PHRINUSOMYIS-PERFUME005.jpg" alt="Signature" data-label="SIGNATURE" loading="lazy">
+        <img src="/PHRINUSOMYIS-PERFUME006.jpg" alt="Opulence" data-label="OPULENCE" loading="lazy">
 
       </div>
 
-
-      <div
-        class="app-caption"
-        id="perfume-caption-two"
-        aria-live="polite"
-      >
-        Elegance
-      </div>
+      <div class="app-caption" id="perfume-caption-two">Elegance</div>
 
     </article>
-
 
   </div>
 
 </section>
 
+<!-- FAQ -->
 
-<!-- ======================================================
-     FAQ
-     ====================================================== -->
+<section class="app-card" id="faq">
 
-<section
-  class="app-card"
-  id="faq"
->
+  <p class="section-label">Information</p>
 
-  <p class="section-label">
-    Information
-  </p>
-
-  <h2 class="section-heading">
-    Frequently Asked Questions.
-  </h2>
-
+  <h2 class="section-heading">Frequently Asked Questions.</h2>
 
   <div class="faq-list">
 
-
     <details class="faq-item">
-
-      <summary>
-        What is PHRINUSOMYIS™?
-      </summary>
-
+      <summary>What is PHRINUSOMYIS™?</summary>
       <p>
         PHRINUSOMYIS™ is an international sports organisation
         that develops, owns and administers sporting competitions
         and original sports properties worldwide.
       </p>
-
     </details>
 
-
     <details class="faq-item">
-
-      <summary>
-        What is ZEAVIQ SPORTS™?
-      </summary>
-
+      <summary>What is ZEAVIQ SPORTS™?</summary>
       <p>
         ZEAVIQ SPORTS™ is a sporting division of PHRINUSOMYIS™,
         encompassing original competitive properties,
         sporting formats and organised live competitions.
       </p>
-
     </details>
 
-
     <details class="faq-item">
-
-      <summary>
-        What is VIKQUATHEL™?
-      </summary>
-
+      <summary>What is VIKQUATHEL™?</summary>
       <p>
         VIKQUATHEL™ is a competitive sporting property within
         ZEAVIQ SPORTS™, developed and administered by
         PHRINUSOMYIS™.
       </p>
-
     </details>
 
-
     <details class="faq-item">
-
-      <summary>
-        Where can I find official announcements?
-      </summary>
-
+      <summary>Where can I find official announcements?</summary>
       <p>
         Official announcements, statements and press releases
         are available through PHRINUSOMYIS™ News.
       </p>
-
     </details>
 
-
     <details class="faq-item">
-
-      <summary>
-        Which titles are in Magazine Edition 001?
-      </summary>
-
+      <summary>Which titles are in Magazine Edition 001?</summary>
       <p>
         The ten titles are THE EDGEWISE, THE BIG STORY,
         THE APEX, THE CHRONICLE, LIFELINE, THE WORLD PULSE,
         THE MOMINANTS™, THE SNOW JOURNEY, THE POWERSHIFT
         and THE TAKEOVER.
       </p>
-
     </details>
-
 
   </div>
 
 </section>
 
-
 </main>
-
 
 <script>
 (function () {
+
   "use strict";
 
+  /* ===================================================
+     RESPONSIVE DEVICE CLASSIFICATION
 
-  /* =====================================================
-     IDENTIFY ANDROID APP VIEW
-     ===================================================== */
+     Screen width determines presentation.
+     No Android model or manufacturer detection.
+     =================================================== */
 
-  const parameters =
-    new URLSearchParams(
-      window.location.search
+  const root = document.documentElement;
+
+  const phoneQuery = window.matchMedia("(max-width: 560px)");
+  const tabletQuery = window.matchMedia("(min-width: 561px) and (max-width: 1100px)");
+  const largeQuery = window.matchMedia("(min-width: 1101px)");
+
+  function updateDeviceClass() {
+
+    root.classList.remove(
+      "device-phone",
+      "device-tablet",
+      "device-large"
     );
 
-
-  if (
-    parameters.get("app") === "android" ||
-    /Android/i.test(
-      navigator.userAgent
-    )
-  ) {
-
-    document.documentElement.classList.add(
-      "android-app-view"
-    );
+    if (phoneQuery.matches) {
+      root.classList.add("device-phone");
+    } else if (tabletQuery.matches) {
+      root.classList.add("device-tablet");
+    } else if (largeQuery.matches) {
+      root.classList.add("device-large");
+    }
 
   }
 
+  updateDeviceClass();
 
-  /* =====================================================
+  [phoneQuery, tabletQuery, largeQuery].forEach(function (query) {
+    if (query.addEventListener) {
+      query.addEventListener("change", updateDeviceClass);
+    } else {
+      query.addListener(updateDeviceClass);
+    }
+  });
+
+  /* ===================================================
      REDUCED MOTION
-     ===================================================== */
+     =================================================== */
 
-  const reducedMotion =
-    window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  );
 
-
-  /* =====================================================
+  /* ===================================================
      CONTENT SHORTCUTS
-     ===================================================== */
+     =================================================== */
 
-  document
-    .querySelectorAll(
-      "[data-scroll-target]"
-    )
-    .forEach(
-      function (control) {
+  document.querySelectorAll("[data-scroll-target]").forEach(
+    function (control) {
 
-        control.addEventListener(
-          "click",
-          function () {
+      control.addEventListener("click", function () {
 
-            const target =
-              document.getElementById(
-                control.dataset.scrollTarget
-              );
-
-
-            if (!target) {
-              return;
-            }
-
-
-            target.scrollIntoView({
-              behavior:
-                reducedMotion
-                  ? "auto"
-                  : "smooth",
-
-              block:
-                "start"
-            });
-
-          }
+        const target = document.getElementById(
+          control.dataset.scrollTarget
         );
 
-      }
-    );
+        if (!target) return;
 
+        target.scrollIntoView({
+          behavior: reducedMotion.matches ? "auto" : "smooth",
+          block: "start"
+        });
 
-  /* =====================================================
-     SLIDESHOW CONTROLLER
-
-     Tap = next
-     Swipe left = next
-     Swipe right = previous
-     ===================================================== */
-
-  document
-    .querySelectorAll(
-      "[data-slideshow]"
-    )
-    .forEach(
-      function (panel) {
-
-        const images =
-          Array.from(
-            panel.querySelectorAll(
-              "img"
-            )
-          );
-
-
-        if (
-          images.length < 2
-        ) {
-          return;
-        }
-
-
-        let currentIndex =
-          images.findIndex(
-            function (image) {
-
-              return image
-                .classList
-                .contains(
-                  "is-active"
-                );
-
-            }
-          );
-
-
-        if (
-          currentIndex < 0
-        ) {
-
-          currentIndex =
-            0;
-
-        }
-
-
-        const interval =
-          Number(
-            panel.dataset.interval
-          ) || 6500;
-
-
-        let timer =
-          null;
-
-
-        let startX =
-          0;
-
-
-        let startY =
-          0;
-
-
-        let moved =
-          false;
-
-
-        function updateCaption() {
-
-          const currentImage =
-            images[currentIndex];
-
-
-          const captionId =
-            panel.dataset.caption;
-
-
-          if (
-            !captionId
-          ) {
-            return;
-          }
-
-
-          const caption =
-            document.getElementById(
-              captionId
-            );
-
-
-          if (
-            !caption
-          ) {
-            return;
-          }
-
-
-          /*
-            MAGAZINE CAPTION
-          */
-
-          if (
-            panel.hasAttribute(
-              "data-magazine"
-            )
-          ) {
-
-            const edition =
-              caption.querySelector(
-                ".magazine-number"
-              );
-
-
-            const title =
-              caption.querySelector(
-                ".magazine-title"
-              );
-
-
-            const statement =
-              caption.querySelector(
-                ".magazine-statement"
-              );
-
-
-            if (
-              edition
-            ) {
-
-              edition.textContent =
-                currentImage
-                  .dataset
-                  .edition || "";
-
-            }
-
-
-            if (
-              title
-            ) {
-
-              title.textContent =
-                currentImage
-                  .dataset
-                  .label || "";
-
-            }
-
-
-            if (
-              statement
-            ) {
-
-              statement.textContent =
-                currentImage
-                  .dataset
-                  .statement || "";
-
-            }
-
-
-            return;
-
-          }
-
-
-          /*
-            STANDARD CAPTION
-          */
-
-          caption.textContent =
-            currentImage
-              .dataset
-              .label || "";
-
-        }
-
-
-        function showSlide(
-          requestedIndex
-        ) {
-
-          currentIndex =
-            (
-              requestedIndex +
-              images.length
-            ) % images.length;
-
-
-          images.forEach(
-            function (
-              image,
-              imageIndex
-            ) {
-
-              image.classList.toggle(
-                "is-active",
-                imageIndex ===
-                  currentIndex
-              );
-
-            }
-          );
-
-
-          updateCaption();
-
-        }
-
-
-        function nextSlide() {
-
-          showSlide(
-            currentIndex + 1
-          );
-
-        }
-
-
-        function previousSlide() {
-
-          showSlide(
-            currentIndex - 1
-          );
-
-        }
-
-
-        function stopAutoplay() {
-
-          if (
-            timer
-          ) {
-
-            clearInterval(
-              timer
-            );
-
-
-            timer =
-              null;
-
-          }
-
-        }
-
-
-        function startAutoplay() {
-
-          stopAutoplay();
-
-
-          if (
-            reducedMotion ||
-            document.hidden
-          ) {
-
-            return;
-
-          }
-
-
-          timer =
-            window.setInterval(
-              nextSlide,
-              interval
-            );
-
-        }
-
-
-        panel.addEventListener(
-          "pointerdown",
-          function (event) {
-
-            startX =
-              event.clientX;
-
-
-            startY =
-              event.clientY;
-
-
-            moved =
-              false;
-
-
-            stopAutoplay();
-
-          },
-          {
-            passive: true
-          }
-        );
-
-
-        panel.addEventListener(
-          "pointermove",
-          function (event) {
-
-            const horizontalMovement =
-              Math.abs(
-                event.clientX -
-                startX
-              );
-
-
-            const verticalMovement =
-              Math.abs(
-                event.clientY -
-                startY
-              );
-
-
-            if (
-              horizontalMovement > 10 ||
-              verticalMovement > 10
-            ) {
-
-              moved =
-                true;
-
-            }
-
-          },
-          {
-            passive: true
-          }
-        );
-
-
-        panel.addEventListener(
-          "pointerup",
-          function (event) {
-
-            const differenceX =
-              event.clientX -
-              startX;
-
-
-            const differenceY =
-              event.clientY -
-              startY;
-
-
-            const horizontalSwipe =
-              Math.abs(
-                differenceX
-              ) > 45 &&
-              Math.abs(
-                differenceX
-              ) >
-              Math.abs(
-                differenceY
-              );
-
-
-            if (
-              horizontalSwipe
-            ) {
-
-              if (
-                differenceX < 0
-              ) {
-
-                nextSlide();
-
-              } else {
-
-                previousSlide();
-
-              }
-
-            } else if (
-              !moved
-            ) {
-
-              nextSlide();
-
-            }
-
-
-            startAutoplay();
-
-          },
-          {
-            passive: true
-          }
-        );
-
-
-        showSlide(
-          currentIndex
-        );
-
-
-        startAutoplay();
-
-      }
-    );
-
-
-  /* =====================================================
-     PAGE VISIBILITY
-     ===================================================== */
-
-  document.addEventListener(
-    "visibilitychange",
-    function () {
-
-      /*
-        The page reload is not required.
-        The slideshow intervals check visibility
-        when their next interaction occurs.
-      */
-
-      if (
-        !document.hidden
-      ) {
-
-        document
-          .querySelectorAll(
-            "[data-slideshow]"
-          )
-          .forEach(
-            function (panel) {
-
-              const activeImage =
-                panel.querySelector(
-                  "img.is-active"
-                );
-
-
-              if (
-                activeImage
-              ) {
-
-                activeImage
-                  .classList
-                  .add(
-                    "is-active"
-                  );
-
-              }
-
-            }
-          );
-
-      }
+      });
 
     }
   );
 
+  /* ===================================================
+     SLIDESHOW ENGINE
 
-  /* =====================================================
-     HEADLESS LANGUAGE SYNCHRONISATION
+     Tap: next slide
+     Swipe left: next slide
+     Swipe right: previous slide
 
-     Priority:
-     1. ?lang=
-     2. phrinusomyis_lang cookie
-     3. English
-     ===================================================== */
+     No zoom controls.
+     No additional visible interface.
+     =================================================== */
 
-  const DEFAULT_LANGUAGE =
-    "en";
+  const slideshowInstances = [];
 
+  document.querySelectorAll("[data-slideshow]").forEach(
+    function (panel) {
 
-  const LANGUAGE_COOKIE =
-    "phrinusomyis_lang";
+      const images = Array.from(
+        panel.querySelectorAll("img")
+      );
 
+      if (images.length < 2) return;
 
-  const RTL_LANGUAGES =
-    new Set([
-      "ar",
-      "fa",
-      "he",
-      "ur"
-    ]);
+      let currentIndex = images.findIndex(function (image) {
+        return image.classList.contains("is-active");
+      });
 
+      if (currentIndex < 0) currentIndex = 0;
 
-  const INCLUDED_LANGUAGES =
-    "fr,es,de,ar,zh-CN,ru,pt,ja,ko,it,nl,tr,hi,id,vi,th,pl,sv,fi,da";
+      const interval = Math.max(
+        3000,
+        Number(panel.dataset.interval) || 6500
+      );
 
+      let timer = null;
+      let startX = 0;
+      let startY = 0;
+      let pointerActive = false;
+      let moved = false;
+      let isVisible = true;
+      let isIntersecting = true;
+      let isPaused = false;
 
-  function readCookie(
-    cookieName
-  ) {
+      /* CAPTIONS */
 
-    const cookie =
-      document.cookie
-        .split("; ")
-        .find(
-          function (entry) {
+      function updateCaption() {
 
-            return entry.indexOf(
-              cookieName + "="
-            ) === 0;
+        const image = images[currentIndex];
 
+        const captionId = panel.dataset.caption;
+
+        if (!captionId) return;
+
+        const caption = document.getElementById(captionId);
+
+        if (!caption) return;
+
+        if (panel.hasAttribute("data-magazine")) {
+
+          const edition = caption.querySelector(".magazine-number");
+          const title = caption.querySelector(".magazine-title");
+          const statement = caption.querySelector(".magazine-statement");
+
+          if (edition) {
+            edition.textContent = image.dataset.edition || "";
           }
+
+          if (title) {
+            title.textContent = image.dataset.label || "";
+          }
+
+          if (statement) {
+            statement.textContent = image.dataset.statement || "";
+          }
+
+          return;
+        }
+
+        caption.textContent = image.dataset.label || "";
+
+      }
+
+      /* DISPLAY SLIDE */
+
+      function showSlide(index) {
+
+        currentIndex = (
+          index + images.length
+        ) % images.length;
+
+        images.forEach(function (image, imageIndex) {
+
+          image.classList.toggle(
+            "is-active",
+            imageIndex === currentIndex
+          );
+
+        });
+
+        updateCaption();
+
+      }
+
+      function nextSlide() {
+        showSlide(currentIndex + 1);
+      }
+
+      function previousSlide() {
+        showSlide(currentIndex - 1);
+      }
+
+      /* AUTOPLAY */
+
+      function stopAutoplay() {
+
+        if (timer !== null) {
+          window.clearInterval(timer);
+          timer = null;
+        }
+
+      }
+
+      function canAutoplay() {
+
+        return (
+          !document.hidden &&
+          !reducedMotion.matches &&
+          isVisible &&
+          isIntersecting &&
+          !isPaused
         );
 
+      }
 
-    if (
-      !cookie
-    ) {
+      function refreshAutoplay() {
 
-      return "";
+        stopAutoplay();
+
+        if (!canAutoplay()) return;
+
+        timer = window.setInterval(
+          nextSlide,
+          interval
+        );
+
+      }
+
+      /* POINTER START */
+
+      panel.addEventListener("pointerdown", function (event) {
+
+        if (event.pointerType === "mouse" && event.button !== 0) {
+          return;
+        }
+
+        startX = event.clientX;
+        startY = event.clientY;
+
+        pointerActive = true;
+        moved = false;
+
+        stopAutoplay();
+
+      }, { passive: true });
+
+      /* POINTER MOVEMENT */
+
+      panel.addEventListener("pointermove", function (event) {
+
+        if (!pointerActive) return;
+
+        const dx = Math.abs(event.clientX - startX);
+        const dy = Math.abs(event.clientY - startY);
+
+        if (dx > 10 || dy > 10) {
+          moved = true;
+        }
+
+      }, { passive: true });
+
+      /* POINTER RELEASE */
+
+      panel.addEventListener("pointerup", function (event) {
+
+        if (!pointerActive) return;
+
+        pointerActive = false;
+
+        const dx = event.clientX - startX;
+        const dy = event.clientY - startY;
+
+        const horizontalSwipe =
+          Math.abs(dx) > 45 &&
+          Math.abs(dx) > Math.abs(dy);
+
+        if (horizontalSwipe) {
+
+          if (dx < 0) {
+            nextSlide();
+          } else {
+            previousSlide();
+          }
+
+        } else if (!moved) {
+
+          nextSlide();
+
+        }
+
+        refreshAutoplay();
+
+      }, { passive: true });
+
+      /* CANCELLED TOUCH / POINTER */
+
+      function cancelPointer() {
+
+        if (!pointerActive) return;
+
+        pointerActive = false;
+        refreshAutoplay();
+
+      }
+
+      panel.addEventListener(
+        "pointercancel",
+        cancelPointer,
+        { passive: true }
+      );
+
+      panel.addEventListener(
+        "lostpointercapture",
+        cancelPointer,
+        { passive: true }
+      );
+
+      /* KEYBOARD ACCESSIBILITY */
+
+      panel.addEventListener("keydown", function (event) {
+
+        if (event.key === "ArrowRight") {
+          event.preventDefault();
+          nextSlide();
+          refreshAutoplay();
+        }
+
+        if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          previousSlide();
+          refreshAutoplay();
+        }
+
+        if (event.key === "Enter" || event.key === " ") {
+
+          event.preventDefault();
+          nextSlide();
+          refreshAutoplay();
+
+        }
+
+      });
+
+      /* INITIAL STATE */
+
+      showSlide(currentIndex);
+
+      slideshowInstances.push({
+
+        refresh: refreshAutoplay,
+
+        setVisible: function (visible) {
+          isVisible = visible;
+          refreshAutoplay();
+        },
+
+        setIntersecting: function (visible) {
+          isIntersecting = visible;
+          refreshAutoplay();
+        },
+
+        pause: function (paused) {
+          isPaused = paused;
+          refreshAutoplay();
+        }
+
+      });
+
+      refreshAutoplay();
 
     }
+  );
 
+  /* ===================================================
+     PAGE VISIBILITY
 
-    return decodeURIComponent(
-      cookie.substring(
-        cookieName.length + 1
-      )
+     Stop all slideshow timers when the app is hidden.
+     =================================================== */
+
+  document.addEventListener("visibilitychange", function () {
+
+    slideshowInstances.forEach(function (instance) {
+      instance.refresh();
+    });
+
+  });
+
+  /* ===================================================
+     PAUSE SLIDESHOWS OUTSIDE VIEWPORT
+
+     Reduces battery consumption and unnecessary work.
+     =================================================== */
+
+  if ("IntersectionObserver" in window) {
+
+    const observers = new Map();
+
+    const observer = new IntersectionObserver(
+      function (entries) {
+
+        entries.forEach(function (entry) {
+
+          const instance = observers.get(entry.target);
+
+          if (!instance) return;
+
+          instance.setIntersecting(
+            entry.isIntersecting &&
+            entry.intersectionRatio > 0.05
+          );
+
+        });
+
+      },
+      {
+        threshold: [0, 0.05, 0.25]
+      }
+    );
+
+    document.querySelectorAll("[data-slideshow]").forEach(
+      function (panel, index) {
+
+        const instance = slideshowInstances[index];
+
+        if (!instance) return;
+
+        observers.set(panel, instance);
+        observer.observe(panel);
+
+      }
     );
 
   }
 
+  /* ===================================================
+     REDUCED MOTION CHANGES
+     =================================================== */
 
-  function saveLanguage(
-    language
-  ) {
+  function handleMotionChange() {
+
+    slideshowInstances.forEach(function (instance) {
+      instance.refresh();
+    });
+
+  }
+
+  if (reducedMotion.addEventListener) {
+    reducedMotion.addEventListener("change", handleMotionChange);
+  } else {
+    reducedMotion.addListener(handleMotionChange);
+  }
+
+  /* ===================================================
+     LANGUAGE SYNCHRONISATION
+
+     Priority:
+     1. URL ?lang=
+     2. Saved language cookie
+     3. English
+     =================================================== */
+
+  const parameters = new URLSearchParams(
+    window.location.search
+  );
+
+  const DEFAULT_LANGUAGE = "en";
+  const LANGUAGE_COOKIE = "phrinusomyis_lang";
+
+  const INCLUDED_LANGUAGES =
+    "fr,es,de,ar,zh-CN,ru,pt,ja,ko,it,nl,tr,hi,id,vi,th,pl,sv,fi,da";
+
+  const SUPPORTED_LANGUAGES = new Set([
+    "en","fr","es","de","ar","zh","zh-cn",
+    "ru","pt","ja","ko","it","nl","tr","hi",
+    "id","vi","th","pl","sv","fi","da"
+  ]);
+
+  const RTL_LANGUAGES = new Set([
+    "ar","fa","he","ur"
+  ]);
+
+  function readCookie(name) {
+
+    const prefix = name + "=";
+
+    const entry = document.cookie.split("; ").find(
+      function (item) {
+        return item.indexOf(prefix) === 0;
+      }
+    );
+
+    if (!entry) return "";
+
+    try {
+      return decodeURIComponent(entry.substring(prefix.length));
+    } catch (error) {
+      return "";
+    }
+
+  }
+
+  function normaliseLanguage(language) {
+
+    const value = String(language || "")
+      .trim()
+      .toLowerCase();
+
+    if (!SUPPORTED_LANGUAGES.has(value)) {
+      return DEFAULT_LANGUAGE;
+    }
+
+    if (value === "zh") {
+      return "zh-CN";
+    }
+
+    return value;
+
+  }
+
+  function saveLanguage(language) {
 
     document.cookie =
-      LANGUAGE_COOKIE +
-      "=" +
-      encodeURIComponent(
-        language
-      ) +
+      LANGUAGE_COOKIE + "=" +
+      encodeURIComponent(language) +
       "; Path=/" +
       "; Domain=.phrinusomyis.com" +
       "; Max-Age=31536000" +
@@ -2889,53 +2146,30 @@ html[dir="rtl"] .eyebrow {
 
   }
 
+  const URL_LANGUAGE = parameters.get("lang");
 
-  const URL_LANGUAGE =
-    parameters.get(
-      "lang"
-    );
+  const storedLanguage = readCookie(LANGUAGE_COOKIE);
 
+  const requestedLanguage = normaliseLanguage(
+    URL_LANGUAGE || storedLanguage || DEFAULT_LANGUAGE
+  );
 
-  const requestedLanguage =
-    URL_LANGUAGE ||
-    readCookie(
-      LANGUAGE_COOKIE
-    ) ||
-    DEFAULT_LANGUAGE;
-
-
-  if (
-    URL_LANGUAGE
-  ) {
-
-    saveLanguage(
-      requestedLanguage
-    );
-
+  if (URL_LANGUAGE) {
+    saveLanguage(requestedLanguage);
   }
 
+  const baseLanguage = requestedLanguage
+    .toLowerCase()
+    .split("-")[0];
 
-  const baseLanguage =
-    requestedLanguage
-      .toLowerCase()
-      .split("-")[0];
-
-
-  document.documentElement.lang =
-    requestedLanguage;
-
+  document.documentElement.lang = requestedLanguage;
 
   document.documentElement.dir =
-    RTL_LANGUAGES.has(
-      baseLanguage
-    )
-      ? "rtl"
-      : "ltr";
+    RTL_LANGUAGES.has(baseLanguage) ? "rtl" : "ltr";
 
-
-  /* =====================================================
+  /* ===================================================
      GOOGLE TRANSLATE
-     ===================================================== */
+     =================================================== */
 
   function getGoogleLanguageSelect() {
 
@@ -2945,136 +2179,88 @@ html[dir="rtl"] .eyebrow {
 
   }
 
-
   function applyGoogleLanguage() {
 
-    const select =
-      getGoogleLanguageSelect();
-
-
-    if (
-      !select
-    ) {
-
-      return false;
-
+    if (requestedLanguage === DEFAULT_LANGUAGE) {
+      return true;
     }
 
+    const select = getGoogleLanguageSelect();
 
-    select.value =
-      requestedLanguage;
+    if (!select) return false;
 
+    select.value = requestedLanguage;
+
+    if (select.value !== requestedLanguage) {
+      return false;
+    }
 
     select.dispatchEvent(
-      new Event(
-        "change",
-        {
-          bubbles: true
-        }
-      )
+      new Event("change", { bubbles: true })
     );
-
 
     return true;
 
   }
 
+  let translateAttempts = 0;
+  let translateTimer = null;
 
   function waitForGoogleTranslate() {
 
-    let attempts =
-      0;
+    if (translateTimer !== null) {
+      window.clearInterval(translateTimer);
+    }
 
+    translateAttempts = 0;
 
-    const waitTimer =
-      window.setInterval(
-        function () {
+    translateTimer = window.setInterval(function () {
 
-          attempts +=
-            1;
+      translateAttempts++;
 
+      if (applyGoogleLanguage() || translateAttempts >= 40) {
 
-          if (
-            applyGoogleLanguage()
-          ) {
+        window.clearInterval(translateTimer);
+        translateTimer = null;
 
-            clearInterval(
-              waitTimer
-            );
+      }
 
-
-            return;
-
-          }
-
-
-          if (
-            attempts >= 40
-          ) {
-
-            clearInterval(
-              waitTimer
-            );
-
-          }
-
-        },
-        500
-      );
+    }, 500);
 
   }
 
+  window.googleTranslateElementInit = function () {
 
-  window.googleTranslateElementInit =
-    function () {
+    if (
+      !window.google ||
+      !window.google.translate ||
+      !window.google.translate.TranslateElement
+    ) {
+      return;
+    }
 
-      if (
-        !window.google ||
-        !window.google.translate ||
-        !window.google.translate.TranslateElement
-      ) {
+    new window.google.translate.TranslateElement(
+      {
+        pageLanguage: DEFAULT_LANGUAGE,
+        includedLanguages: INCLUDED_LANGUAGES,
+        autoDisplay: false
+      },
+      "google_translate_element"
+    );
 
-        return;
+    if (requestedLanguage !== DEFAULT_LANGUAGE) {
+      waitForGoogleTranslate();
+    }
 
-      }
-
-
-      new window.google.translate.TranslateElement(
-        {
-          pageLanguage:
-            DEFAULT_LANGUAGE,
-
-          includedLanguages:
-            INCLUDED_LANGUAGES,
-
-          autoDisplay:
-            false
-        },
-        "google_translate_element"
-      );
-
-
-      if (
-        requestedLanguage !==
-        DEFAULT_LANGUAGE
-      ) {
-
-        waitForGoogleTranslate();
-
-      }
-
-    };
-
+  };
 
 })();
 </script>
-
 
 <script
   src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
   async
 ></script>
-
 
 </body>
 </html>
