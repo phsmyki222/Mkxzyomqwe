@@ -2,9 +2,10 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
+
 <meta
   name="viewport"
-  content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"
+  content="width=device-width, initial-scale=1, viewport-fit=cover"
 >
 
 <title>PHRINUSOMYIS™ News</title>
@@ -13,14 +14,42 @@
   name="robots"
   content="noindex, nofollow, noarchive, nosnippet, noimageindex"
 >
-<meta name="googlebot" content="noindex, nofollow">
-<meta name="bingbot" content="noindex, nofollow">
 
-<meta name="theme-color" content="#171715">
-<meta name="color-scheme" content="dark">
-<meta name="application-name" content="PHRINUSOMYIS™">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
+<meta
+  name="googlebot"
+  content="noindex, nofollow"
+>
+
+<meta
+  name="bingbot"
+  content="noindex, nofollow"
+>
+
+<meta
+  name="theme-color"
+  content="#171715"
+>
+
+<meta
+  name="color-scheme"
+  content="dark"
+>
+
+<meta
+  name="application-name"
+  content="PHRINUSOMYIS™"
+>
+
+<meta
+  name="mobile-web-app-capable"
+  content="yes"
+>
+
+<meta
+  name="apple-mobile-web-app-capable"
+  content="yes"
+>
+
 <meta
   name="apple-mobile-web-app-status-bar-style"
   content="black-translucent"
@@ -51,7 +80,9 @@
   --radius: 22px;
   --small-radius: 17px;
 
-  --shadow: 0 14px 34px rgba(0,0,0,.28);
+  --shadow:
+    0 14px 34px
+    rgba(0,0,0,.28);
 
   --heading-font:
     "Aptos Display",
@@ -65,43 +96,29 @@
     Arial,
     sans-serif;
 
+  --content-width: 760px;
   --page-gap: 14px;
 }
-
-/* =====================================================
-   BASE
-===================================================== */
 
 * {
   box-sizing: border-box;
 }
 
 html {
-  width: 100%;
   min-height: 100%;
-
   margin: 0;
-
   background: var(--background);
-
   color-scheme: dark;
-
-  scroll-behavior: smooth;
-  scroll-padding-top: 12px;
-
+  scroll-behaviour: smooth;
+  scroll-padding-top: 14px;
   overscroll-behavior-y: contain;
-
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
 }
 
 body {
   position: relative;
-
   width: 100%;
   min-width: 0;
   min-height: 100vh;
-
   margin: 0;
 
   padding:
@@ -120,6 +137,7 @@ body {
 
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  -webkit-text-size-adjust: 100%;
 
   overscroll-behavior: contain;
 }
@@ -127,13 +145,11 @@ body {
 a {
   color: inherit;
   text-decoration: none;
-
   -webkit-tap-highlight-color: transparent;
 }
 
 button {
   font: inherit;
-
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -144,19 +160,8 @@ a:focus-visible,
   outline-offset: 4px;
 }
 
-img {
-  display: block;
-
-  width: 100%;
-  max-width: 100%;
-  height: auto;
-
-  object-fit: contain;
-  object-position: center;
-}
-
 /* =====================================================
-   PHRINUSOMYIS™ SPECTRUM
+   PHRINUSOMYIS™ BREATHING SPECTRUM
 ===================================================== */
 
 .phrinusomyis-spectrum {
@@ -188,7 +193,6 @@ img {
   background-clip: text;
 
   color: transparent;
-
   -webkit-text-fill-color: transparent;
 
   animation:
@@ -238,50 +242,83 @@ img {
 }
 
 /* =====================================================
-   MOBILE WEBVIEW SHELL
+   IMAGES
+===================================================== */
+
+img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+
+  object-fit: contain;
+  object-position: center;
+}
+
+/* =====================================================
+   ANDROID WEBVIEW SHELL
 ===================================================== */
 
 .app-view {
   width: 100%;
+  max-width: var(--content-width);
 
-  margin: 0;
+  margin: 0 auto;
 
-  padding:
-    10px
-    max(12px,env(safe-area-inset-right))
-    max(30px,env(safe-area-inset-bottom))
-    max(12px,env(safe-area-inset-left));
+  padding-top: 10px;
+
+  padding-right:
+    max(
+      12px,
+      env(safe-area-inset-right)
+    );
+
+  padding-bottom:
+    max(
+      30px,
+      env(safe-area-inset-bottom)
+    );
+
+  padding-left:
+    max(
+      12px,
+      env(safe-area-inset-left)
+    );
 
   display: grid;
-
-  grid-template-columns: minmax(0,1fr);
 
   gap: var(--page-gap);
 }
 
 /* =====================================================
-   APP CARDS
+   CARDS
 ===================================================== */
 
 .app-card,
 .app-statement {
   width: 100%;
   min-width: 0;
-
   margin: 0;
 
   overflow: hidden;
 
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border:
+    1px solid
+    var(--line);
 
-  background: var(--surface);
+  border-radius:
+    var(--radius);
 
-  box-shadow: var(--shadow);
+  background:
+    var(--surface);
+
+  box-shadow:
+    var(--shadow);
 }
 
 .app-card {
-  padding: 18px;
+  padding:
+    18px;
 }
 
 .app-card-dark {
@@ -300,280 +337,574 @@ img {
 
 .section-label,
 .eyebrow {
-  margin: 0 0 9px;
+  margin:
+    0 0 9px;
 
-  color: var(--gold);
+  color:
+    var(--gold);
 
-  font-size: 10px;
-  font-weight: 850;
-  line-height: 1.35;
+  font-size:
+    10px;
 
-  letter-spacing: 2.2px;
+  font-weight:
+    850;
 
-  text-transform: uppercase;
+  line-height:
+    1.35;
+
+  letter-spacing:
+    2.2px;
+
+  text-transform:
+    uppercase;
 }
 
 .section-heading {
-  margin: 0;
+  max-width:
+    none;
 
-  color: var(--ivory);
+  margin:
+    0;
 
-  font-family: var(--heading-font);
+  color:
+    var(--ivory);
 
-  font-size: clamp(28px,8.5vw,39px);
-  font-weight: 800;
-  line-height: 1.08;
+  font-family:
+    var(--heading-font);
 
-  letter-spacing: -1px;
+  font-size:
+    clamp(
+      28px,
+      8.5vw,
+      42px
+    );
 
-  overflow-wrap: anywhere;
+  font-weight:
+    800;
+
+  line-height:
+    1.08;
+
+  letter-spacing:
+    -1px;
 }
 
 .section-intro,
 .app-copy {
-  margin: 14px 0 0;
+  max-width: none;
 
-  color: var(--muted);
+  margin:
+    14px 0 0;
 
-  font-size: 15px;
-  line-height: 1.65;
+  color:
+    var(--muted);
+
+  font-size:
+    15px;
+
+  line-height:
+    1.65;
 }
 
 .gold-line {
-  width: 52px;
-  height: 3px;
+  width:
+    52px;
 
-  margin: 18px 0;
+  height:
+    3px;
 
-  border-radius: 999px;
+  margin:
+    18px 0;
 
-  background: var(--bronze);
+  border-radius:
+    999px;
+
+  background:
+    var(--bronze);
 }
 
 /* =====================================================
-   APP BUTTONS
+   BUTTONS
 ===================================================== */
 
 .app-button {
-  min-height: 50px;
+  min-height:
+    48px;
 
-  display: inline-flex;
+  display:
+    inline-flex;
 
-  align-items: center;
-  justify-content: center;
+  align-items:
+    center;
 
-  gap: 8px;
+  justify-content:
+    center;
 
-  margin-top: 18px;
+  gap:
+    8px;
 
-  padding: 13px 19px;
+  margin-top:
+    18px;
 
-  border: 1px solid var(--gold);
-  border-radius: 999px;
+  padding:
+    12px 19px;
 
-  background: var(--gold);
-  color: var(--background);
+  border:
+    1px solid
+    var(--gold);
 
-  font-size: 11px;
-  font-weight: 850;
-  line-height: 1.15;
+  border-radius:
+    999px;
 
-  letter-spacing: 1.1px;
+  background:
+    var(--gold);
 
-  text-align: center;
-  text-transform: uppercase;
+  color:
+    var(--background);
 
-  cursor: pointer;
+  font-size:
+    11px;
 
-  touch-action: manipulation;
+  font-weight:
+    850;
+
+  line-height:
+    1.15;
+
+  letter-spacing:
+    1.1px;
+
+  text-align:
+    center;
+
+  text-transform:
+    uppercase;
+
+  cursor:
+    pointer;
+
+  touch-action:
+    manipulation;
+}
+
+.app-button-secondary {
+  background:
+    transparent;
+
+  color:
+    var(--gold);
 }
 
 .app-button:active {
-  transform: scale(.97);
+  transform:
+    scale(.97);
 
-  background: var(--bronze);
+  background:
+    var(--bronze);
+}
+
+.app-button-secondary:active {
+  color:
+    var(--background);
 }
 
 /* =====================================================
-   MOBILE NEWS HERO
+   NEWS HERO
 ===================================================== */
 
 .news-hero {
-  position: relative;
+  position:
+    relative;
 
-  min-height: 0;
+  min-height:
+    0;
 
-  padding: 0;
+  padding:
+    0;
 
-  isolation: isolate;
+  isolation:
+    isolate;
 
-  background: var(--surface-deep);
+  background:
+    var(--surface-deep);
 }
 
 .news-hero-background {
-  position: absolute;
+  position:
+    absolute;
 
-  inset: 0;
+  inset:
+    0;
 
-  z-index: -3;
+  z-index:
+    -3;
 
-  width: 100%;
-  height: 100%;
+  width:
+    100%;
 
-  object-fit: cover;
-  object-position: center;
+  height:
+    100%;
 
-  background: var(--background);
+  object-fit:
+    cover;
+
+  object-position:
+    center;
+
+  background:
+    var(--background);
 }
 
 .news-hero::before {
-  content: "";
+  content:
+    "";
 
-  position: absolute;
+  position:
+    absolute;
 
-  inset: 0;
+  inset:
+    0;
 
-  z-index: -2;
+  z-index:
+    -2;
 
-  background: linear-gradient(
-    to top,
-    rgba(23,23,21,1) 3%,
-    rgba(23,23,21,.96) 28%,
-    rgba(23,23,21,.76) 58%,
-    rgba(23,23,21,.38) 100%
-  );
+  background:
+    linear-gradient(
+      to top,
+      rgba(23,23,21,1) 3%,
+      rgba(23,23,21,.94) 27%,
+      rgba(23,23,21,.72) 58%,
+      rgba(23,23,21,.38) 100%
+    );
 
-  pointer-events: none;
+  pointer-events:
+    none;
 }
 
 .news-hero::after {
-  content: "";
+  content:
+    "";
 
-  position: absolute;
+  position:
+    absolute;
 
-  inset: 0;
+  inset:
+    0;
 
-  z-index: -1;
+  z-index:
+    -1;
 
   background:
     radial-gradient(
       circle at 84% 12%,
-      rgba(197,163,107,.20),
-      transparent 36%
+      rgba(197,163,107,.19),
+      transparent 35%
     );
 
-  pointer-events: none;
+  pointer-events:
+    none;
 }
 
 .hero-content {
-  min-height: min(620px,82svh);
+  min-height:
+    580px;
 
-  display: flex;
+  display:
+    flex;
 
-  flex-direction: column;
+  flex-direction:
+    column;
 
-  justify-content: flex-end;
+  justify-content:
+    flex-end;
 
   padding:
-    26px
-    20px
-    23px;
+    28px 20px 24px;
 }
 
 .hero-logo {
-  width: 140px;
-  height: auto;
+  width:
+    145px;
 
-  margin: 0 0 17px;
+  height:
+    auto;
 
-  padding: 7px;
+  margin:
+    0 0 17px;
 
-  border-radius: 10px;
+  padding:
+    7px;
 
-  background: var(--ivory);
+  border-radius:
+    10px;
 
-  object-fit: contain;
+  background:
+    var(--ivory);
+
+  object-fit:
+    contain;
 }
 
 .hero-kicker {
-  margin: 0 0 10px;
+  margin:
+    0 0 10px;
 
-  color: var(--gold);
+  color:
+    var(--gold);
 
-  font-size: 10px;
-  font-weight: 850;
+  font-size:
+    10px;
 
-  letter-spacing: 2.3px;
+  font-weight:
+    850;
 
-  text-transform: uppercase;
+  letter-spacing:
+    2.3px;
+
+  text-transform:
+    uppercase;
 }
 
 .news-hero h1 {
-  margin: 0;
+  margin:
+    0;
 
-  color: var(--ivory);
+  color:
+    var(--ivory);
 
-  font-family: var(--heading-font);
+  font-family:
+    var(--heading-font);
 
-  font-size: clamp(38px,11vw,55px);
-  font-weight: 850;
-  line-height: .98;
+  font-size:
+    clamp(
+      39px,
+      11vw,
+      58px
+    );
 
-  letter-spacing: -1.7px;
+  font-weight:
+    850;
 
-  overflow-wrap: anywhere;
+  line-height:
+    .98;
+
+  letter-spacing:
+    -1.8px;
 }
 
 .news-hero h1 span {
-  display: block;
+  display:
+    block;
 
-  color: var(--gold);
+  color:
+    var(--gold);
 }
 
 .hero-description {
-  margin: 17px 0 0;
+  max-width:
+    620px;
 
-  color: #ddd6ca;
+  margin:
+    17px 0 0;
 
-  font-size: 14px;
-  line-height: 1.58;
+  color:
+    #ddd6ca;
+
+  font-size:
+    14px;
+
+  line-height:
+    1.6;
 }
 
 /* =====================================================
-   NEWS IDENTITY
+   PAGE SHORTCUTS
+===================================================== */
+
+.page-shortcuts {
+  display:
+    grid;
+
+  grid-template-columns:
+    repeat(
+      3,
+      minmax(0,1fr)
+    );
+
+  gap:
+    8px;
+}
+
+.page-shortcut {
+  min-width:
+    0;
+
+  min-height:
+    84px;
+
+  display:
+    flex;
+
+  flex-direction:
+    column;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  gap:
+    7px;
+
+  padding:
+    10px 5px;
+
+  border:
+    1px solid
+    var(--line);
+
+  border-radius:
+    var(--small-radius);
+
+  background:
+    linear-gradient(
+      145deg,
+      #2c2b26,
+      #1d1d1a
+    );
+
+  color:
+    var(--gold);
+
+  cursor:
+    pointer;
+
+  touch-action:
+    manipulation;
+
+  box-shadow:
+    0 9px 22px
+    rgba(0,0,0,.19);
+}
+
+.page-shortcut:active {
+  transform:
+    scale(.96);
+
+  background:
+    #353229;
+}
+
+.page-shortcut-icon {
+  width:
+    27px;
+
+  height:
+    27px;
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+}
+
+.page-shortcut-icon svg {
+  width:
+    25px;
+
+  height:
+    25px;
+
+  fill:
+    currentColor;
+}
+
+.page-shortcut-name {
+  overflow:
+    hidden;
+
+  color:
+    var(--ivory);
+
+  font-size:
+    10px;
+
+  font-weight:
+    750;
+
+  line-height:
+    1.15;
+
+  text-align:
+    center;
+
+  text-overflow:
+    ellipsis;
+}
+
+/* =====================================================
+   INTRODUCTION PANEL
 ===================================================== */
 
 .news-identity-panel {
-  margin-top: 17px;
+  margin-top:
+    17px;
 
-  padding: 18px;
+  padding:
+    18px;
 
-  border: 1px solid var(--line);
-  border-inline-start: 3px solid var(--gold);
-  border-radius: var(--small-radius);
+  border:
+    1px solid
+    var(--line);
 
-  background: var(--background);
+  border-left:
+    3px solid
+    var(--gold);
+
+  border-radius:
+    var(--small-radius);
+
+  background:
+    var(--background);
 }
 
 .news-identity-title {
-  margin: 0;
+  margin:
+    0;
 
-  color: var(--ivory);
+  color:
+    var(--ivory);
 
-  font-family: var(--heading-font);
+  font-family:
+    var(--heading-font);
 
-  font-size: 24px;
-  font-weight: 750;
-  line-height: 1.2;
+  font-size:
+    24px;
+
+  font-weight:
+    750;
+
+  line-height:
+    1.18;
 }
 
 .news-identity-copy {
-  margin: 12px 0 0;
+  margin:
+    12px 0 0;
 
-  color: var(--muted);
+  color:
+    var(--muted);
 
-  font-size: 14px;
-  line-height: 1.65;
+  font-size:
+    14px;
+
+  line-height:
+    1.65;
 }
 
 /* =====================================================
@@ -581,13 +912,22 @@ img {
 ===================================================== */
 
 .featured-story {
-  margin-top: 18px;
+  margin-top:
+    18px;
 
-  padding: 19px;
+  padding:
+    20px;
 
-  border: 1px solid var(--line-strong);
-  border-inline-start: 3px solid var(--gold);
-  border-radius: var(--small-radius);
+  border:
+    1px solid
+    var(--line-strong);
+
+  border-left:
+    3px solid
+    var(--gold);
+
+  border-radius:
+    var(--small-radius);
 
   background:
     linear-gradient(
@@ -598,78 +938,126 @@ img {
 }
 
 .story-meta {
-  display: flex;
+  display:
+    flex;
 
-  flex-wrap: wrap;
+  flex-wrap:
+    wrap;
 
-  align-items: center;
+  align-items:
+    center;
 
-  gap: 7px;
+  gap:
+    7px;
 
-  margin-bottom: 12px;
+  margin-bottom:
+    12px;
 }
 
 .story-badge {
-  min-height: 27px;
+  display:
+    inline-flex;
 
-  display: inline-flex;
+  align-items:
+    center;
 
-  align-items: center;
+  min-height:
+    27px;
 
-  padding: 6px 10px;
+  padding:
+    6px 10px;
 
-  border: 1px solid var(--line);
-  border-radius: 999px;
+  border:
+    1px solid
+    var(--line);
 
-  background: rgba(197,163,107,.09);
-  color: var(--gold);
+  border-radius:
+    999px;
 
-  font-size: 9px;
-  font-weight: 850;
-  line-height: 1;
+  background:
+    rgba(197,163,107,.09);
 
-  letter-spacing: 1.2px;
+  color:
+    var(--gold);
 
-  text-transform: uppercase;
+  font-size:
+    9px;
+
+  font-weight:
+    850;
+
+  line-height:
+    1;
+
+  letter-spacing:
+    1.3px;
+
+  text-transform:
+    uppercase;
 }
 
 .featured-story h3 {
-  margin: 0;
+  margin:
+    0;
 
-  color: var(--ivory);
+  color:
+    var(--ivory);
 
-  font-family: var(--heading-font);
+  font-family:
+    var(--heading-font);
 
-  font-size: 26px;
-  font-weight: 800;
-  line-height: 1.16;
+  font-size:
+    27px;
 
-  overflow-wrap: anywhere;
+  font-weight:
+    800;
+
+  line-height:
+    1.15;
 }
 
 .featured-story p {
-  margin: 14px 0 0;
+  margin:
+    14px 0 0;
 
-  color: var(--muted);
+  color:
+    var(--muted);
 
-  font-size: 14px;
-  line-height: 1.7;
+  font-size:
+    14px;
+
+  line-height:
+    1.7;
 }
 
 .featured-quote {
-  margin: 18px 0 0;
+  margin:
+    18px 0 0;
 
-  padding: 15px;
+  padding:
+    15px;
 
-  border-inline-start: 3px solid var(--gold);
-  border-radius: 12px;
+  border-left:
+    3px solid
+    var(--gold);
 
-  background: rgba(197,163,107,.08);
-  color: var(--gold-light);
+  border-radius:
+    0 12px 12px 0;
 
-  font-size: 15px;
-  font-style: italic;
-  line-height: 1.65;
+  background:
+    rgba(197,163,107,.08);
+
+  color:
+    var(--gold-light);
+
+  font-size:
+    15px;
+
+  font-style:
+    italic;
+
+  line-height:
+    1.65;
 }
 
 /* =====================================================
@@ -677,9 +1065,11 @@ img {
 ===================================================== */
 
 .app-statement {
-  padding: 27px 20px;
+  padding:
+    27px 20px;
 
-  text-align: center;
+  text-align:
+    center;
 
   background:
     linear-gradient(
@@ -690,117 +1080,180 @@ img {
 }
 
 .app-statement p {
-  margin: 0 0 8px;
+  margin:
+    0 0 8px;
 
-  color: var(--gold);
+  color:
+    var(--gold);
 
-  font-size: 10px;
-  font-weight: 850;
-  line-height: 1.3;
+  font-size:
+    10px;
 
-  letter-spacing: 2.4px;
+  font-weight:
+    850;
 
-  text-transform: uppercase;
+  line-height:
+    1.3;
+
+  letter-spacing:
+    2.4px;
+
+  text-transform:
+    uppercase;
 }
 
 .app-statement h2 {
-  margin: 0;
+  margin:
+    0;
 
-  color: var(--ivory);
+  color:
+    var(--ivory);
 
-  font-family: var(--heading-font);
+  font-family:
+    var(--heading-font);
 
-  font-size: 27px;
-  font-weight: 800;
-  line-height: 1.12;
+  font-size:
+    27px;
 
-  overflow-wrap: anywhere;
+  font-weight:
+    800;
+
+  line-height:
+    1.12;
 }
 
 /* =====================================================
-   INFLECTION SPORTS
+   INFLECTION SPORTS EDITIONS
 ===================================================== */
 
 .editions {
-  display: grid;
+  display:
+    grid;
 
-  grid-template-columns: minmax(0,1fr);
+  grid-template-columns:
+    1fr;
 
-  gap: 12px;
+  gap:
+    12px;
 
-  margin-top: 18px;
+  margin-top:
+    18px;
 }
 
 .edition-card {
-  min-width: 0;
+  min-width:
+    0;
 
-  display: flex;
+  display:
+    flex;
 
-  flex-direction: column;
+  flex-direction:
+    column;
 
-  padding: 18px;
+  padding:
+    18px;
 
-  border: 1px solid var(--line);
-  border-radius: var(--small-radius);
+  border:
+    1px solid
+    var(--line);
 
-  background: var(--background);
+  border-radius:
+    var(--small-radius);
+
+  background:
+    var(--background);
 }
 
 .edition-number {
-  margin-bottom: 9px;
+  margin-bottom:
+    9px;
 
-  color: var(--bronze);
+  color:
+    var(--bronze);
 
-  font-size: 10px;
-  font-weight: 850;
-  line-height: 1.35;
+  font-size:
+    10px;
 
-  letter-spacing: 1.7px;
+  font-weight:
+    850;
 
-  text-transform: uppercase;
+  line-height:
+    1.35;
+
+  letter-spacing:
+    1.7px;
+
+  text-transform:
+    uppercase;
 }
 
 .edition-card h3 {
-  margin: 0;
+  margin:
+    0;
 
-  color: var(--ivory);
+  color:
+    var(--ivory);
 
-  font-family: var(--heading-font);
+  font-family:
+    var(--heading-font);
 
-  font-size: 23px;
-  font-weight: 780;
-  line-height: 1.2;
+  font-size:
+    23px;
 
-  overflow-wrap: anywhere;
+  font-weight:
+    780;
+
+  line-height:
+    1.2;
 }
 
 .edition-card p {
-  margin: 13px 0 0;
+  margin:
+    13px 0 0;
 
-  color: var(--muted);
+  color:
+    var(--muted);
 
-  font-size: 14px;
-  line-height: 1.65;
+  font-size:
+    14px;
+
+  line-height:
+    1.65;
 }
 
 .edition-summary {
-  margin-top: 16px !important;
+  margin-top:
+    16px !important;
 
-  padding: 14px;
+  padding:
+    14px;
 
-  border-inline-start: 3px solid var(--gold);
-  border-radius: 12px;
+  border-left:
+    3px solid
+    var(--gold);
 
-  background: var(--surface-soft);
-  color: var(--gold-light) !important;
+  border-radius:
+    0 12px 12px 0;
 
-  font-style: italic;
+  background:
+    var(--surface-soft);
+
+  color:
+    var(--gold-light) !important;
+
+  font-style:
+    italic;
 }
 
 .edition-card .app-button {
-  align-self: flex-start;
+  align-self:
+    flex-start;
 
-  margin-top: 18px;
+  margin-top:
+    auto;
+
+  transform:
+    translateY(0);
 }
 
 /* =====================================================
@@ -808,19 +1261,31 @@ img {
 ===================================================== */
 
 .tv-card {
-  position: relative;
+  position:
+    relative;
 
-  isolation: isolate;
+  isolation:
+    isolate;
 
-  overflow: hidden;
+  overflow:
+    hidden;
 
-  margin-top: 18px;
+  margin-top:
+    18px;
 
-  padding: 20px;
+  padding:
+    20px;
 
-  border: 1px solid var(--line-strong);
-  border-inline-start: 3px solid var(--gold);
-  border-radius: var(--small-radius);
+  border:
+    1px solid
+    var(--line-strong);
+
+  border-left:
+    3px solid
+    var(--gold);
+
+  border-radius:
+    var(--small-radius);
 
   background:
     radial-gradient(
@@ -832,20 +1297,33 @@ img {
 }
 
 .tv-card::before {
-  content: "";
+  content:
+    "";
 
-  position: absolute;
+  position:
+    absolute;
 
-  z-index: -1;
+  z-index:
+    -1;
 
-  width: 220px;
-  height: 220px;
+  width:
+    220px;
 
-  inset-block-start: -115px;
-  inset-inline-end: -90px;
+  height:
+    220px;
 
-  border: 1px solid var(--line);
-  border-radius: 50%;
+  top:
+    -115px;
+
+  right:
+    -90px;
+
+  border:
+    1px solid
+    var(--line);
+
+  border-radius:
+    50%;
 
   box-shadow:
     0 0 0 22px
@@ -853,82 +1331,397 @@ img {
 }
 
 .tv-mark {
-  display: block;
+  display:
+    block;
 
-  margin-bottom: 11px;
+  margin-bottom:
+    11px;
 
-  color: var(--gold);
+  color:
+    var(--gold);
 
-  font-size: 11px;
-  font-weight: 900;
-  line-height: 1.35;
+  font-size:
+    11px;
 
-  letter-spacing: 2px;
+  font-weight:
+    900;
 
-  text-transform: uppercase;
+  line-height:
+    1.35;
+
+  letter-spacing:
+    2px;
+
+  text-transform:
+    uppercase;
 }
 
 .tv-card h3 {
-  margin: 0;
+  max-width:
+    520px;
 
-  color: var(--ivory);
+  margin:
+    0;
 
-  font-family: var(--heading-font);
+  color:
+    var(--ivory);
 
-  font-size: 26px;
-  font-weight: 800;
-  line-height: 1.16;
+  font-family:
+    var(--heading-font);
 
-  overflow-wrap: anywhere;
+  font-size:
+    26px;
+
+  font-weight:
+    800;
+
+  line-height:
+    1.16;
 }
 
 .tv-card p {
-  margin: 14px 0 0;
+  max-width:
+    570px;
 
-  color: var(--muted);
+  margin:
+    14px 0 0;
 
-  font-size: 14px;
-  line-height: 1.7;
+  color:
+    var(--muted);
+
+  font-size:
+    14px;
+
+  line-height:
+    1.7;
 }
 
 .watch-icon {
-  width: 21px;
-  height: 21px;
+  width:
+    21px;
 
-  display: inline-grid;
+  height:
+    21px;
 
-  place-items: center;
+  display:
+    inline-grid;
 
-  border: 1px solid currentColor;
-  border-radius: 50%;
+  place-items:
+    center;
 
-  font-size: 8px;
-  line-height: 1;
+  border:
+    1px solid
+    currentColor;
 
-  padding-inline-start: 1px;
+  border-radius:
+    50%;
+
+  font-size:
+    8px;
+
+  line-height:
+    1;
+
+  padding-left:
+    1px;
 }
 
 /* =====================================================
-   HIDDEN GOOGLE TRANSLATE
+   PUBLICATION LINKS
+===================================================== */
+
+.publication-grid {
+  display:
+    grid;
+
+  grid-template-columns:
+    1fr;
+
+  gap:
+    10px;
+
+  margin-top:
+    18px;
+}
+
+.publication-link {
+  min-height:
+    72px;
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    space-between;
+
+  gap:
+    14px;
+
+  padding:
+    15px 16px;
+
+  border:
+    1px solid
+    var(--line);
+
+  border-radius:
+    var(--small-radius);
+
+  background:
+    var(--background);
+
+  touch-action:
+    manipulation;
+}
+
+.publication-link:active {
+  transform:
+    scale(.985);
+
+  background:
+    var(--surface-soft);
+}
+
+.publication-link-copy {
+  min-width:
+    0;
+
+  display:
+    flex;
+
+  flex-direction:
+    column;
+
+  gap:
+    4px;
+}
+
+.publication-link-title {
+  color:
+    var(--ivory);
+
+  font-size:
+    15px;
+
+  font-weight:
+    780;
+
+  line-height:
+    1.25;
+}
+
+.publication-link-description {
+  color:
+    var(--muted);
+
+  font-size:
+    12px;
+
+  line-height:
+    1.4;
+}
+
+.publication-link-arrow {
+  flex:
+    0 0 auto;
+
+  color:
+    var(--gold);
+
+  font-size:
+    24px;
+
+  line-height:
+    1;
+}
+
+/* =====================================================
+   SHARE NEWS
+===================================================== */
+
+.share-news-card {
+  background:
+    radial-gradient(
+      circle at 92% 8%,
+      rgba(197,163,107,.12),
+      transparent 38%
+    ),
+    var(--surface);
+}
+
+.share-news-message {
+  margin:
+    14px 0 0;
+
+  color:
+    var(--muted);
+
+  font-size:
+    15px;
+
+  line-height:
+    1.65;
+}
+
+.share-news-button {
+  width:
+    100%;
+
+  min-height:
+    52px;
+
+  display:
+    inline-flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  gap:
+    9px;
+
+  margin-top:
+    18px;
+
+  padding:
+    13px 18px;
+
+  border:
+    1px solid
+    var(--gold);
+
+  border-radius:
+    999px;
+
+  background:
+    var(--gold);
+
+  color:
+    var(--background);
+
+  font-size:
+    11px;
+
+  font-weight:
+    850;
+
+  line-height:
+    1.15;
+
+  letter-spacing:
+    1.15px;
+
+  text-align:
+    center;
+
+  text-transform:
+    uppercase;
+
+  cursor:
+    pointer;
+
+  touch-action:
+    manipulation;
+}
+
+.share-news-button:active {
+  transform:
+    scale(.97);
+
+  background:
+    var(--bronze);
+}
+
+.share-icon {
+  width:
+    20px;
+
+  height:
+    20px;
+
+  display:
+    inline-flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  flex:
+    0 0 auto;
+}
+
+.share-icon svg {
+  width:
+    19px;
+
+  height:
+    19px;
+
+  fill:
+    currentColor;
+}
+
+.action-status {
+  min-height:
+    18px;
+
+  display:
+    block;
+
+  margin-top:
+    11px;
+
+  color:
+    var(--gold);
+
+  font-size:
+    11px;
+
+  line-height:
+    1.4;
+}
+
+/* =====================================================
+   GOOGLE TRANSLATE
+
+   The Android app owns the visible language screen.
+   Google Translate remains hidden in this WebView.
 ===================================================== */
 
 #google_translate_element {
-  position: fixed !important;
+  position:
+    fixed !important;
 
-  inset-block-start: -10000px !important;
-  inset-inline-start: -10000px !important;
+  top:
+    -10000px !important;
 
-  width: 1px !important;
-  height: 1px !important;
+  left:
+    -10000px !important;
 
-  overflow: hidden !important;
+  width:
+    1px !important;
 
-  opacity: 0 !important;
-  visibility: hidden !important;
+  height:
+    1px !important;
 
-  pointer-events: none !important;
+  overflow:
+    hidden !important;
 
-  z-index: -1 !important;
+  opacity:
+    0 !important;
+
+  visibility:
+    hidden !important;
+
+  pointer-events:
+    none !important;
 }
 
 .goog-te-banner-frame,
@@ -945,23 +1738,34 @@ iframe.goog-te-balloon-frame,
 .VIpgJd-ZVi9od-ORHb-KE6vqe,
 .VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
 body > .skiptranslate {
-  display: none !important;
+  display:
+    none !important;
 
-  visibility: hidden !important;
-  opacity: 0 !important;
+  visibility:
+    hidden !important;
 
-  pointer-events: none !important;
+  opacity:
+    0 !important;
+
+  pointer-events:
+    none !important;
 }
 
 .goog-text-highlight {
-  background: transparent !important;
-  background-color: transparent !important;
+  background:
+    transparent !important;
 
-  border: 0 !important;
+  background-color:
+    transparent !important;
 
-  box-shadow: none !important;
+  border:
+    0 !important;
 
-  color: inherit !important;
+  box-shadow:
+    none !important;
+
+  color:
+    inherit !important;
 }
 
 html,
@@ -970,217 +1774,265 @@ html.translated-rtl,
 body,
 body.translated-ltr,
 body.translated-rtl {
-  top: 0 !important;
+  top:
+    0 !important;
 
-  margin-top: 0 !important;
-  padding-top: 0 !important;
+  margin-top:
+    0 !important;
 }
 
 /* =====================================================
-   RESPONSIVE RTL
+   RTL
 ===================================================== */
 
 html[dir="rtl"] body {
-  direction: rtl;
-  text-align: right;
+  direction:
+    rtl;
+
+  text-align:
+    right;
 }
 
 html[dir="rtl"] .section-label,
-html[dir="rtl"] .eyebrow,
-html[dir="rtl"] .hero-kicker,
-html[dir="rtl"] .section-heading,
-html[dir="rtl"] .section-intro,
-html[dir="rtl"] .app-copy,
-html[dir="rtl"] .hero-description,
-html[dir="rtl"] .news-identity-title,
-html[dir="rtl"] .news-identity-copy,
+html[dir="rtl"] .eyebrow {
+  text-align:
+    right;
+}
+
 html[dir="rtl"] .featured-story,
-html[dir="rtl"] .edition-card,
-html[dir="rtl"] .tv-card {
-  text-align: right;
+html[dir="rtl"] .edition-summary,
+html[dir="rtl"] .tv-card,
+html[dir="rtl"] .news-identity-panel {
+  border-left:
+    1px solid
+    var(--line);
+
+  border-right:
+    3px solid
+    var(--gold);
 }
 
-html[dir="rtl"] .hero-content {
-  align-items: flex-start;
+html[dir="rtl"] .featured-quote,
+html[dir="rtl"] .edition-summary {
+  border-left:
+    0;
+
+  border-right:
+    3px solid
+    var(--gold);
+
+  border-radius:
+    12px 0 0 12px;
 }
 
-html[dir="rtl"] .hero-logo {
-  margin-right: 0;
-  margin-left: auto;
+html[dir="rtl"] .publication-link-arrow {
+  transform:
+    scaleX(-1);
 }
 
-html[dir="rtl"] .gold-line {
-  margin-right: 0;
-  margin-left: auto;
-}
-
-html[dir="rtl"] .story-meta {
-  justify-content: flex-start;
-}
-
-html[dir="rtl"] .edition-card .app-button {
-  align-self: flex-start;
-}
-
-html[dir="rtl"] .watch-icon {
-  padding-right: 1px;
-  padding-left: 0;
-
-  transform: scaleX(-1);
-}
-
-html[dir="rtl"] .tv-card::before {
-  inset-inline-end: -90px;
-}
-
-/*
-  Arabic and other RTL scripts often need slightly
-  more line height to prevent marks from touching.
-*/
-html[dir="rtl"] body {
-  line-height: 1.68;
-}
-
-html[dir="rtl"] .news-hero h1 {
-  line-height: 1.1;
-  letter-spacing: 0;
-}
-
-html[dir="rtl"] .section-heading {
-  line-height: 1.18;
-  letter-spacing: 0;
-}
-
-html[dir="rtl"] .featured-story h3,
-html[dir="rtl"] .edition-card h3,
-html[dir="rtl"] .tv-card h3 {
-  line-height: 1.3;
-  letter-spacing: 0;
-}
-
-html[dir="rtl"] .hero-kicker,
-html[dir="rtl"] .section-label,
-html[dir="rtl"] .eyebrow,
-html[dir="rtl"] .story-badge,
-html[dir="rtl"] .edition-number,
-html[dir="rtl"] .tv-mark {
-  letter-spacing: .8px;
+html[dir="rtl"] .share-news-message,
+html[dir="rtl"] .action-status {
+  text-align:
+    right;
 }
 
 /* =====================================================
-   VERY SMALL MOBILE SCREENS
+   SMALL ANDROID PHONES
 ===================================================== */
 
 @media (max-width: 350px) {
+  .app-card {
+    padding:
+      15px;
+  }
+
+  .hero-content {
+    min-height:
+      540px;
+
+    padding:
+      23px 17px 20px;
+  }
+
+  .hero-logo {
+    width:
+      125px;
+  }
+
+  .news-hero h1 {
+    font-size:
+      37px;
+  }
+
+  .page-shortcuts {
+    grid-template-columns:
+      1fr;
+  }
+
+  .page-shortcut {
+    min-height:
+      64px;
+
+    flex-direction:
+      row;
+
+    justify-content:
+      flex-start;
+
+    padding:
+      12px 16px;
+  }
+
+  .page-shortcut-name {
+    font-size:
+      11px;
+
+    text-align:
+      left;
+  }
+}
+
+/* =====================================================
+   STANDARD ANDROID PHONES
+===================================================== */
+
+@media (min-width: 351px) and (max-width: 560px) {
+  .hero-content {
+    min-height:
+      590px;
+  }
+}
+
+/* =====================================================
+   ANDROID TABLETS
+===================================================== */
+
+@media (min-width: 561px) {
   :root {
-    --page-gap: 11px;
+    --page-gap:
+      17px;
   }
 
   .app-view {
+    padding-top:
+      16px;
+
     padding-right:
       max(
-        9px,
+        20px,
         env(safe-area-inset-right)
+      );
+
+    padding-bottom:
+      max(
+        36px,
+        env(safe-area-inset-bottom)
       );
 
     padding-left:
       max(
-        9px,
+        20px,
         env(safe-area-inset-left)
       );
   }
 
   .app-card {
-    padding: 15px;
+    padding:
+      24px;
   }
 
   .hero-content {
-    min-height: min(560px,82svh);
+    min-height:
+      650px;
 
     padding:
-      22px
-      16px
-      20px;
+      38px 34px 32px;
   }
 
   .hero-logo {
-    width: 118px;
-
-    margin-bottom: 13px;
+    width:
+      160px;
   }
 
   .news-hero h1 {
-    font-size: 36px;
+    max-width:
+      650px;
+
+    font-size:
+      62px;
   }
 
   .hero-description {
-    font-size: 13px;
+    font-size:
+      16px;
   }
 
   .section-heading {
-    font-size: 27px;
+    font-size:
+      42px;
   }
 
-  .featured-story,
-  .edition-card,
-  .tv-card,
-  .news-identity-panel {
-    padding: 15px;
+  .editions {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0,1fr)
+      );
   }
 
-  .featured-story h3,
-  .tv-card h3 {
-    font-size: 23px;
+  .publication-grid {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0,1fr)
+      );
   }
 
-  .edition-card h3 {
-    font-size: 21px;
-  }
+  .share-news-button {
+    width:
+      auto;
 
-  .app-button {
-    width: 100%;
-
-    padding-right: 14px;
-    padding-left: 14px;
-  }
-
-  html[dir="rtl"] .app-button {
-    width: 100%;
+    min-width:
+      190px;
   }
 }
 
 /* =====================================================
-   MOBILE LANDSCAPE
+   LANDSCAPE ANDROID DEVICES
 ===================================================== */
 
 @media (orientation: landscape) and (max-height: 600px) {
   .hero-content {
-    min-height: 470px;
+    min-height:
+      470px;
 
     padding:
-      21px
-      19px;
+      23px;
   }
 
   .hero-logo {
-    width: 104px;
+    width:
+      110px;
 
-    margin-bottom: 11px;
+    margin-bottom:
+      12px;
   }
 
   .news-hero h1 {
-    max-width: 580px;
+    max-width:
+      610px;
 
     font-size:
       clamp(
-        38px,
+        39px,
         7vw,
-        52px
+        56px
       );
   }
 
   .hero-description {
-    max-width: 590px;
+    max-width:
+      600px;
   }
 }
 
@@ -1192,12 +2044,17 @@ html[dir="rtl"] .tv-mark {
   *,
   *::before,
   *::after {
-    scroll-behavior: auto !important;
+    scroll-behaviour:
+      auto !important;
 
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
+    animation-duration:
+      .01ms !important;
 
-    transition-duration: .01ms !important;
+    animation-iteration-count:
+      1 !important;
+
+    transition-duration:
+      .01ms !important;
   }
 }
 </style>
@@ -1205,7 +2062,10 @@ html[dir="rtl"] .tv-mark {
 
 <body>
 
-<!-- Hidden translation engine. -->
+<!--
+  Google Translate is intentionally hidden.
+  The visible language menu belongs to the Android app.
+-->
 <div
   id="google_translate_element"
   aria-hidden="true"
@@ -1233,7 +2093,7 @@ html[dir="rtl"] .tv-mark {
       class="hero-logo"
       src="https://www.phrinusomyis.com/phrinusomyis_logo.png"
       alt="PHRINUSOMYIS"
-      width="140"
+      width="145"
       loading="eager"
     >
 
@@ -1266,7 +2126,81 @@ html[dir="rtl"] .tv-mark {
 </section>
 
 <!-- =====================================================
-     LATEST NEWS
+     NEWS PAGE SHORTCUTS
+====================================================== -->
+
+<section
+  class="page-shortcuts"
+  aria-label="News page shortcuts"
+>
+
+  <button
+    class="page-shortcut"
+    type="button"
+    data-scroll-target="featured-story"
+  >
+
+    <span
+      class="page-shortcut-icon"
+      aria-hidden="true"
+    >
+      <svg viewBox="0 0 24 24">
+        <path d="m12 2 3.1 6.3L22 9.3l-5 4.9 1.2 6.8-6.2-3.3L5.8 21 7 14.2 2 9.3l6.9-1L12 2Z"/>
+      </svg>
+    </span>
+
+    <span class="page-shortcut-name">
+      Featured
+    </span>
+
+  </button>
+
+  <button
+    class="page-shortcut"
+    type="button"
+    data-scroll-target="inflection-sports"
+  >
+
+    <span
+      class="page-shortcut-icon"
+      aria-hidden="true"
+    >
+      <svg viewBox="0 0 24 24">
+        <path d="M4 3h13a2 2 0 0 1 2 2v1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a3 3 0 0 1-3-3V5a2 2 0 0 1 2-2Zm0 2v13a1 1 0 0 0 1 1h12V5H4Zm15 3v11h1V8h-1ZM6 7h8v2H6V7Zm0 4h8v2H6v-2Zm0 4h5v2H6v-2Z"/>
+      </svg>
+    </span>
+
+    <span class="page-shortcut-name">
+      Editions
+    </span>
+
+  </button>
+
+  <button
+    class="page-shortcut"
+    type="button"
+    data-scroll-target="broadcasting"
+  >
+
+    <span
+      class="page-shortcut-icon"
+      aria-hidden="true"
+    >
+      <svg viewBox="0 0 24 24">
+        <path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-6v2h-4v-2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm0 2v10h16V7H4Zm6 2 5 3-5 3V9Z"/>
+      </svg>
+    </span>
+
+    <span class="page-shortcut-name">
+      Broadcasting
+    </span>
+
+  </button>
+
+</section>
+
+<!-- =====================================================
+     LATEST NEWS INTRODUCTION
 ====================================================== -->
 
 <section
@@ -1318,7 +2252,10 @@ html[dir="rtl"] .tv-mark {
      FEATURED STORY
 ====================================================== -->
 
-<section class="app-card">
+<section
+  class="app-card"
+  id="featured-story"
+>
 
   <p class="section-label">
     Featured
@@ -1376,7 +2313,7 @@ html[dir="rtl"] .tv-mark {
 </section>
 
 <!-- =====================================================
-     INFLECTION SPORTS STATEMENT
+     STATEMENT
 ====================================================== -->
 
 <section class="app-statement">
@@ -1392,10 +2329,13 @@ html[dir="rtl"] .tv-mark {
 </section>
 
 <!-- =====================================================
-     INFLECTION SPORTS EDITIONS
+     INFLECTION SPORTS
 ====================================================== -->
 
-<section class="app-card app-card-dark">
+<section
+  class="app-card app-card-dark"
+  id="inflection-sports"
+>
 
   <p class="section-label">
     Weekly International Sports Publication
@@ -1488,7 +2428,10 @@ html[dir="rtl"] .tv-mark {
      PHRINUSOMYIS TV
 ====================================================== -->
 
-<section class="app-card">
+<section
+  class="app-card"
+  id="broadcasting"
+>
 
   <p class="section-label">
     International Sports Broadcasting
@@ -1549,11 +2492,190 @@ html[dir="rtl"] .tv-mark {
 
 </section>
 
+<!-- =====================================================
+     NEWS DESTINATIONS
+====================================================== -->
+
+<section class="app-card app-card-dark">
+
+  <p class="section-label">
+    Continue Reading
+  </p>
+
+  <h2 class="section-heading">
+    Official publications and platforms.
+  </h2>
+
+  <p class="section-intro">
+    Continue to selected
+    <span class="phrinusomyis-spectrum">PHRINUSOMYIS™</span>
+    sports publications and official broadcasting.
+  </p>
+
+  <div class="publication-grid">
+
+    <a
+      class="publication-link"
+      href="https://www.phrinusomyis.com/news/inflection-sports/"
+      data-app-link="internal"
+    >
+
+      <span class="publication-link-copy">
+
+        <span class="publication-link-title">
+          INFLECTION SPORTS™
+        </span>
+
+        <span class="publication-link-description">
+          Weekly international sports editions
+        </span>
+
+      </span>
+
+      <span
+        class="publication-link-arrow"
+        aria-hidden="true"
+      >
+        ›
+      </span>
+
+    </a>
+
+    <a
+      class="publication-link"
+      href="https://tv.phrinusomyis.com/"
+      data-app-link="internal"
+    >
+
+      <span class="publication-link-copy">
+
+        <span class="publication-link-title">
+          <span class="phrinusomyis-spectrum">PHRINUSOMYIS</span>
+          TV
+        </span>
+
+        <span class="publication-link-description">
+          International sports broadcasting
+        </span>
+
+      </span>
+
+      <span
+        class="publication-link-arrow"
+        aria-hidden="true"
+      >
+        ›
+      </span>
+
+    </a>
+
+  </div>
+
+</section>
+
+<!-- =====================================================
+     SHARE NEWS
+====================================================== -->
+
+<section
+  class="app-card share-news-card"
+  aria-label="Share News"
+>
+
+  <p class="section-label">
+    Share News
+  </p>
+
+  <h2 class="section-heading">
+    Share the latest with friends and family.
+  </h2>
+
+  <p class="share-news-message">
+    Share
+    <span class="phrinusomyis-spectrum">PHRINUSOMYIS™</span>
+    News directly from the app.
+  </p>
+
+  <button
+    class="share-news-button"
+    id="share-button"
+    type="button"
+    aria-label="Share PHRINUSOMYIS News"
+  >
+
+    <span
+      class="share-icon"
+      aria-hidden="true"
+    >
+      <svg viewBox="0 0 24 24">
+        <path d="M18 16a3 3 0 0 0-2.4 1.2L8.9 13.8a3.2 3.2 0 0 0 0-3.6l6.7-3.4A3 3 0 1 0 15 5c0 .2 0 .4.1.6L8.4 9A3 3 0 1 0 6 15c1 0 1.8-.4 2.4-1l6.7 3.4A3 3 0 1 0 18 16Z"/>
+      </svg>
+    </span>
+
+    Share News
+
+  </button>
+
+  <span
+    class="action-status"
+    id="action-status"
+    role="status"
+    aria-live="polite"
+  ></span>
+
+</section>
+
 </main>
 
 <script>
 (function () {
   "use strict";
+
+  /* ===================================================
+     ANDROID PHONE AND TABLET PRESENTATION
+  =================================================== */
+
+  const root =
+    document.documentElement;
+
+  const phoneQuery =
+    window.matchMedia(
+      "(max-width: 560px)"
+    );
+
+  function updateDeviceClass() {
+
+    root.classList.remove(
+      "device-phone",
+      "device-tablet"
+    );
+
+    root.classList.add(
+      phoneQuery.matches
+        ? "device-phone"
+        : "device-tablet"
+    );
+
+  }
+
+  updateDeviceClass();
+
+  if (
+    phoneQuery.addEventListener
+  ) {
+
+    phoneQuery.addEventListener(
+      "change",
+      updateDeviceClass
+    );
+
+  } else {
+
+    phoneQuery.addListener(
+      updateDeviceClass
+    );
+
+  }
 
   /* ===================================================
      REDUCED MOTION
@@ -1565,47 +2687,55 @@ html[dir="rtl"] .tv-mark {
     );
 
   /* ===================================================
-     PHRINUSOMYIS™ SPECTRUM ENGINE
+     AUTOMATIC PHRINUSOMYIS™ SPECTRUM
   =================================================== */
 
-  function wrapPhrinusomyisText(container) {
-    if (!container) return;
+  function wrapPhrinusomyisText(
+    container
+  ) {
+
+    if (!container) {
+      return;
+    }
 
     const walker =
       document.createTreeWalker(
         container,
         NodeFilter.SHOW_TEXT,
         {
-          acceptNode: function (node) {
-            const parent =
-              node.parentElement;
+          acceptNode:
+            function (node) {
 
-            if (!parent) {
-              return NodeFilter.FILTER_REJECT;
+              const parent =
+                node.parentElement;
+
+              if (!parent) {
+                return NodeFilter.FILTER_REJECT;
+              }
+
+              if (
+                parent.closest(
+                  ".phrinusomyis-spectrum, script, style, #google_translate_element"
+                )
+              ) {
+                return NodeFilter.FILTER_REJECT;
+              }
+
+              if (
+                /PHRINUSOMYIS™?/i.test(
+                  node.nodeValue
+                )
+              ) {
+                return NodeFilter.FILTER_ACCEPT;
+              }
+
+              return NodeFilter.FILTER_SKIP;
             }
-
-            if (
-              parent.closest(
-                ".phrinusomyis-spectrum, script, style, #google_translate_element"
-              )
-            ) {
-              return NodeFilter.FILTER_REJECT;
-            }
-
-            if (
-              /PHRINUSOMYIS™?/i.test(
-                node.nodeValue
-              )
-            ) {
-              return NodeFilter.FILTER_ACCEPT;
-            }
-
-            return NodeFilter.FILTER_SKIP;
-          }
         }
       );
 
-    const nodesToReplace = [];
+    const nodesToReplace =
+      [];
 
     let current;
 
@@ -1615,17 +2745,25 @@ html[dir="rtl"] .tv-mark {
           walker.nextNode()
       )
     ) {
-      nodesToReplace.push(current);
+      nodesToReplace.push(
+        current
+      );
     }
 
     nodesToReplace.forEach(
       function (textNode) {
+
+        const text =
+          textNode.nodeValue;
+
         const parts =
-          textNode.nodeValue.split(
+          text.split(
             /(PHRINUSOMYIS™?)/gi
           );
 
-        if (parts.length <= 1) {
+        if (
+          parts.length <= 1
+        ) {
           return;
         }
 
@@ -1634,11 +2772,13 @@ html[dir="rtl"] .tv-mark {
 
         parts.forEach(
           function (part) {
+
             if (
               /^PHRINUSOMYIS™?$/i.test(
                 part
               )
             ) {
+
               const span =
                 document.createElement(
                   "span"
@@ -1650,7 +2790,9 @@ html[dir="rtl"] .tv-mark {
               span.textContent =
                 part;
 
-              fragment.appendChild(span);
+              fragment.appendChild(
+                span
+              );
 
             } else if (part) {
 
@@ -1661,42 +2803,53 @@ html[dir="rtl"] .tv-mark {
               );
 
             }
+
           }
         );
 
-        if (textNode.parentNode) {
+        if (
+          textNode.parentNode
+        ) {
+
           textNode.parentNode.replaceChild(
             fragment,
             textNode
           );
+
         }
+
       }
     );
+
   }
 
   wrapPhrinusomyisText(
     document.body
   );
 
-  /*
-    Google Translate changes text nodes after loading.
-    This observer restores the spectrum treatment.
-  */
+  /* ===================================================
+     KEEP SPECTRUM AFTER TRANSLATION
+  =================================================== */
 
   if (
     "MutationObserver" in window
   ) {
+
     const brandObserver =
       new MutationObserver(
         function (mutations) {
+
           mutations.forEach(
             function (mutation) {
+
               mutation.addedNodes.forEach(
                 function (node) {
+
                   if (
                     node.nodeType ===
                     Node.ELEMENT_NODE
                   ) {
+
                     wrapPhrinusomyisText(
                       node
                     );
@@ -1706,28 +2859,37 @@ html[dir="rtl"] .tv-mark {
                       Node.TEXT_NODE &&
                     node.parentElement
                   ) {
+
                     wrapPhrinusomyisText(
                       node.parentElement
                     );
+
                   }
+
                 }
               );
+
             }
           );
+
         }
       );
 
     brandObserver.observe(
       document.body,
       {
-        childList: true,
-        subtree: true
+        childList:
+          true,
+
+        subtree:
+          true
       }
     );
+
   }
 
   /* ===================================================
-     WITHIN-PAGE SCROLL
+     WITHIN-PAGE SHORTCUTS
   =================================================== */
 
   document
@@ -1736,15 +2898,20 @@ html[dir="rtl"] .tv-mark {
     )
     .forEach(
       function (control) {
+
         control.addEventListener(
           "click",
           function () {
+
             const target =
               document.getElementById(
-                control.dataset.scrollTarget
+                control.dataset
+                  .scrollTarget
               );
 
-            if (!target) return;
+            if (!target) {
+              return;
+            }
 
             target.scrollIntoView({
               behavior:
@@ -1752,15 +2919,18 @@ html[dir="rtl"] .tv-mark {
                   ? "auto"
                   : "smooth",
 
-              block: "start"
+              block:
+                "start"
             });
+
           }
         );
+
       }
     );
 
   /* ===================================================
-     INTERNAL LINKS
+     INTERNAL APP LINKS
   =================================================== */
 
   document
@@ -1769,34 +2939,39 @@ html[dir="rtl"] .tv-mark {
     )
     .forEach(
       function (link) {
+
         link.addEventListener(
           "click",
           function () {
+
             const destination =
               link.href;
 
-            if (!destination) return;
+            if (!destination) {
+              return;
+            }
 
             try {
+
               sessionStorage.setItem(
                 "phrinusomyis_last_internal_page",
                 destination
               );
+
             } catch (error) {
-              /*
-                Storage is optional inside the WebView.
-              */
+              /* Storage is optional. */
             }
+
           }
         );
+
       }
     );
 
   /* ===================================================
      LANGUAGE SYNCHRONISATION
 
-     The Android app supplies the selected language
-     using ?lang= or the phrinusomyis_lang cookie.
+     The 21-language menu remains outside this HTML.
   =================================================== */
 
   const parameters =
@@ -1847,7 +3022,10 @@ html[dir="rtl"] .tv-mark {
       "ur"
     ]);
 
-  function readCookie(name) {
+  function readCookie(
+    name
+  ) {
+
     const prefix =
       name + "=";
 
@@ -1856,9 +3034,13 @@ html[dir="rtl"] .tv-mark {
         .split("; ")
         .find(
           function (item) {
+
             return (
-              item.indexOf(prefix) === 0
+              item.indexOf(
+                prefix
+              ) === 0
             );
+
           }
         );
 
@@ -1867,17 +3049,25 @@ html[dir="rtl"] .tv-mark {
     }
 
     try {
+
       return decodeURIComponent(
         entry.substring(
           prefix.length
         )
       );
+
     } catch (error) {
+
       return "";
+
     }
+
   }
 
-  function normaliseLanguage(language) {
+  function normaliseLanguage(
+    language
+  ) {
+
     const value =
       String(
         language || ""
@@ -1903,12 +3093,18 @@ html[dir="rtl"] .tv-mark {
     return value;
   }
 
-  function saveLanguage(language) {
+  function saveLanguage(
+    language
+  ) {
+
     try {
+
       document.cookie =
         LANGUAGE_COOKIE +
         "=" +
-        encodeURIComponent(language) +
+        encodeURIComponent(
+          language
+        ) +
         "; Path=/" +
         "; Domain=.phrinusomyis.com" +
         "; Max-Age=31536000" +
@@ -1916,14 +3112,15 @@ html[dir="rtl"] .tv-mark {
         "; Secure";
 
     } catch (error) {
-      /*
-        Cookie storage is optional inside the WebView.
-      */
+      /* Cookie storage is optional. */
     }
+
   }
 
   const URL_LANGUAGE =
-    parameters.get("lang");
+    parameters.get(
+      "lang"
+    );
 
   const storedLanguage =
     readCookie(
@@ -1937,10 +3134,14 @@ html[dir="rtl"] .tv-mark {
       DEFAULT_LANGUAGE
     );
 
-  if (URL_LANGUAGE) {
+  if (
+    URL_LANGUAGE
+  ) {
+
     saveLanguage(
       requestedLanguage
     );
+
   }
 
   const baseLanguage =
@@ -1963,12 +3164,15 @@ html[dir="rtl"] .tv-mark {
   =================================================== */
 
   function getGoogleLanguageSelect() {
+
     return document.querySelector(
       "#google_translate_element select.goog-te-combo"
     );
+
   }
 
   function applyGoogleLanguage() {
+
     if (
       requestedLanguage ===
       DEFAULT_LANGUAGE
@@ -1997,7 +3201,8 @@ html[dir="rtl"] .tv-mark {
       new Event(
         "change",
         {
-          bubbles: true
+          bubbles:
+            true
         }
       )
     );
@@ -2005,42 +3210,56 @@ html[dir="rtl"] .tv-mark {
     return true;
   }
 
-  let translateAttempts = 0;
-  let translateTimer = null;
+  let translateAttempts =
+    0;
+
+  let translateTimer =
+    null;
 
   function waitForGoogleTranslate() {
+
     if (
       translateTimer !== null
     ) {
+
       window.clearInterval(
         translateTimer
       );
+
     }
 
-    translateAttempts = 0;
+    translateAttempts =
+      0;
 
     translateTimer =
       window.setInterval(
         function () {
+
           translateAttempts++;
 
           if (
             applyGoogleLanguage() ||
             translateAttempts >= 40
           ) {
+
             window.clearInterval(
               translateTimer
             );
 
-            translateTimer = null;
+            translateTimer =
+              null;
+
           }
+
         },
         500
       );
+
   }
 
   window.googleTranslateElementInit =
     function () {
+
       if (
         !window.google ||
         !window.google.translate ||
@@ -2058,7 +3277,8 @@ html[dir="rtl"] .tv-mark {
           includedLanguages:
             INCLUDED_LANGUAGES,
 
-          autoDisplay: false
+          autoDisplay:
+            false
         },
 
         "google_translate_element"
@@ -2068,15 +3288,19 @@ html[dir="rtl"] .tv-mark {
         requestedLanguage !==
         DEFAULT_LANGUAGE
       ) {
+
         waitForGoogleTranslate();
+
       }
+
     };
 
   /* ===================================================
-     PREVENT GOOGLE TRANSLATE PAGE OFFSET
+     KEEP GOOGLE TRANSLATE FROM MOVING THE WEBVIEW
   =================================================== */
 
   function restoreWebViewPosition() {
+
     document.documentElement
       .style
       .setProperty(
@@ -2117,18 +3341,12 @@ html[dir="rtl"] .tv-mark {
         "important"
       );
 
-    document.body
-      .style
-      .setProperty(
-        "padding-top",
-        "0",
-        "important"
-      );
   }
 
   if (
     "MutationObserver" in window
   ) {
+
     const translationObserver =
       new MutationObserver(
         function () {
@@ -2139,9 +3357,14 @@ html[dir="rtl"] .tv-mark {
     translationObserver.observe(
       document.documentElement,
       {
-        childList: true,
-        subtree: false,
-        attributes: true,
+        childList:
+          true,
+
+        subtree:
+          false,
+
+        attributes:
+          true,
 
         attributeFilter: [
           "style",
@@ -2149,15 +3372,169 @@ html[dir="rtl"] .tv-mark {
         ]
       }
     );
+
   }
 
   window.addEventListener(
     "load",
     restoreWebViewPosition,
     {
-      once: true
+      once:
+        true
     }
   );
+
+  /* ===================================================
+     SHARE NEWS
+
+     IMPORTANT:
+     Share the public website URL, not the private
+     Android WebView URL.
+  =================================================== */
+
+  const PUBLIC_NEWS_URL =
+    "https://www.phrinusomyis.com/news/";
+
+  const SHARE_TITLE =
+    "PHRINUSOMYIS™ News";
+
+  const SHARE_TEXT =
+    "Share the latest from PHRINUSOMYIS™ News.";
+
+  const shareButton =
+    document.getElementById(
+      "share-button"
+    );
+
+  const actionStatus =
+    document.getElementById(
+      "action-status"
+    );
+
+  function showActionStatus(
+    message
+  ) {
+
+    if (
+      actionStatus
+    ) {
+
+      actionStatus.textContent =
+        message;
+
+    }
+
+  }
+
+  async function copyPublicNewsLink() {
+
+    try {
+
+      await navigator.clipboard.writeText(
+        PUBLIC_NEWS_URL
+      );
+
+      showActionStatus(
+        "News link copied."
+      );
+
+    } catch (error) {
+
+      const temporaryInput =
+        document.createElement(
+          "textarea"
+        );
+
+      temporaryInput.value =
+        PUBLIC_NEWS_URL;
+
+      temporaryInput.setAttribute(
+        "readonly",
+        ""
+      );
+
+      temporaryInput.style.position =
+        "fixed";
+
+      temporaryInput.style.opacity =
+        "0";
+
+      document.body.appendChild(
+        temporaryInput
+      );
+
+      temporaryInput.select();
+
+      const copied =
+        document.execCommand(
+          "copy"
+        );
+
+      temporaryInput.remove();
+
+      showActionStatus(
+        copied
+          ? "News link copied."
+          : "Sharing is unavailable on this device."
+      );
+
+    }
+
+  }
+
+  if (
+    shareButton
+  ) {
+
+    shareButton.addEventListener(
+      "click",
+      async function () {
+
+        if (
+          navigator.share
+        ) {
+
+          try {
+
+            await navigator.share({
+              title:
+                SHARE_TITLE,
+
+              text:
+                SHARE_TEXT,
+
+              url:
+                PUBLIC_NEWS_URL
+            });
+
+            showActionStatus(
+              ""
+            );
+
+          } catch (error) {
+
+            if (
+              error &&
+              error.name !==
+                "AbortError"
+            ) {
+
+              await copyPublicNewsLink();
+
+            }
+
+          }
+
+        } else {
+
+          await copyPublicNewsLink();
+
+        }
+
+      }
+    );
+
+  }
 
 })();
 </script>
