@@ -91,6 +91,51 @@ summary:focus-visible {
   outline-offset: 4px;
 }
 
+/* BREATHING SPECTRUM TEXT EFFECT FOR PHRINUSOMYIS™ */
+.phrinusomyis-spectrum {
+  display: inline-block;
+  font-weight: 850;
+  background-image: linear-gradient(
+    90deg,
+    #ff1e1e 0%,
+    #ff7a00 10%,
+    #ffd700 20%,
+    #1be845 30%,
+    #00e5ff 40%,
+    #1e5eff 50%,
+    #8b2eff 60%,
+    #ff5ec4 70%,
+    #ff1476 78%,
+    #00d4c8 86%,
+    #b678ff 93%,
+    #ffd700 100%,
+    #ff1e1e 110%
+  );
+  background-size: 240% 100%;
+  background-position: 0% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: phrinusomyisBreathing 7s ease-in-out infinite;
+  will-change: background-position, filter;
+}
+
+@keyframes phrinusomyisBreathing {
+  0% {
+    background-position: 0% 50%;
+    filter: brightness(0.95) drop-shadow(0 0 0px rgba(255, 215, 0, 0));
+  }
+  50% {
+    background-position: 100% 50%;
+    filter: brightness(1.18) drop-shadow(0 0 6px rgba(197, 163, 107, 0.32));
+  }
+  100% {
+    background-position: 0% 50%;
+    filter: brightness(0.95) drop-shadow(0 0 0px rgba(255, 215, 0, 0));
+  }
+}
+
 /* ALL IMAGES: DISPLAY THE COMPLETE IMAGE */
 img {
   display: block;
@@ -877,7 +922,7 @@ html[dir="rtl"] .eyebrow {
 
     <p class="hero-description">
       Original sporting formats, distinct competitions
-      and a different stage for sport. PHRINUSOMYIS™
+      and a different stage for sport. <span class="phrinusomyis-spectrum">PHRINUSOMYIS™</span>
       brings sporting ambition and original competition
       to the international stage.
     </p>
@@ -949,13 +994,13 @@ html[dir="rtl"] .eyebrow {
   </p>
 
   <p class="app-copy">
-    PHRINUSOMYIS™ stands within this world with a distinctive
+    <span class="phrinusomyis-spectrum">PHRINUSOMYIS™</span> stands within this world with a distinctive
     international identity. Originality, competitive excellence
     and the significance of the world stage come together.
   </p>
 
   <div class="identity-panel">
-    <p class="eyebrow">PHRINUSOMYIS™</p>
+    <p class="eyebrow"><span class="phrinusomyis-spectrum">PHRINUSOMYIS™</span></p>
     <p class="identity-statement">
       Original sporting formats.
       Distinct competitions.
@@ -1032,14 +1077,14 @@ html[dir="rtl"] .eyebrow {
 
 <!-- STATEMENT -->
 <section class="app-statement">
-  <p>PHRINUSOMYIS™</p>
+  <p><span class="phrinusomyis-spectrum">PHRINUSOMYIS™</span></p>
   <h2>THE RULES ARE NO LONGER THE SAME.</h2>
 </section>
 
 <!-- ZEAVIQ SPORTS -->
 <section class="app-card app-card-dark">
 
-  <p class="section-label">A PHRINUSOMYIS™ Concept</p>
+  <p class="section-label">A <span class="phrinusomyis-spectrum">PHRINUSOMYIS™</span> Concept</p>
 
   <h2 class="section-heading">ZEAVIQ SPORTS™</h2>
 
@@ -1047,7 +1092,7 @@ html[dir="rtl"] .eyebrow {
 
   <p class="app-copy">
     ZEAVIQ SPORTS™ occupies a distinct place within the sporting
-    identity of PHRINUSOMYIS™. ZEAVIQ SPORTS™ represents an
+    identity of <span class="phrinusomyis-spectrum">PHRINUSOMYIS™</span>. ZEAVIQ SPORTS™ represents an
     original expression of competition where sporting ambition,
     competitive intensity and the experience of the world
     stage converge.
@@ -1095,7 +1140,7 @@ html[dir="rtl"] .eyebrow {
       <h3>Competition Administration</h3>
       <p>
         Sporting competitions under the ownership
-        and administration of PHRINUSOMYIS™.
+        and administration of <span class="phrinusomyis-spectrum">PHRINUSOMYIS™</span>.
       </p>
     </article>
 
@@ -1104,7 +1149,7 @@ html[dir="rtl"] .eyebrow {
       <h3>ZEAVIQ SPORTS™</h3>
       <p>
         A distinctive sporting identity within
-        the PHRINUSOMYIS™ world of competition.
+        the <span class="phrinusomyis-spectrum">PHRINUSOMYIS™</span> world of competition.
       </p>
     </article>
 
@@ -1212,7 +1257,7 @@ html[dir="rtl"] .eyebrow {
 
   <p class="section-intro">
     Official announcements, organisational statements
-    and press communications from PHRINUSOMYIS™.
+    and press communications from <span class="phrinusomyis-spectrum">PHRINUSOMYIS™</span>.
   </p>
 
   <a href="https://www.phrinusomyis.com/news/" class="app-button" data-app-link="internal">
@@ -1255,7 +1300,7 @@ html[dir="rtl"] .eyebrow {
 
   <p class="section-label">Editorial Publication</p>
 
-  <h2 class="section-heading">PHRINUSOMYIS™ Magazine</h2>
+  <h2 class="section-heading"><span class="phrinusomyis-spectrum">PHRINUSOMYIS™</span> Magazine</h2>
 
   <p class="section-intro">
     Sporting perspectives, features, stories,
@@ -1343,13 +1388,13 @@ html[dir="rtl"] .eyebrow {
 <!-- PERFUME -->
 <section class="app-card" id="perfume">
 
-  <p class="section-label">PHRINUSOMYIS™ Luxury</p>
+  <p class="section-label"><span class="phrinusomyis-spectrum">PHRINUSOMYIS™</span> Luxury</p>
 
   <h2 class="section-heading">The Perfume Collection.</h2>
 
   <p class="section-intro">
     Discover the perfume collection presented
-    through PHRINUSOMYIS™ Luxury.
+    through <span class="phrinusomyis-spectrum">PHRINUSOMYIS™</span> Luxury.
   </p>
 
   <a href="https://www.phrinusomyis.com/perfume" class="app-button" data-app-link="internal">
@@ -1416,9 +1461,9 @@ html[dir="rtl"] .eyebrow {
   <div class="faq-list">
 
     <details class="faq-item">
-      <summary>What is PHRINUSOMYIS™?</summary>
+      <summary>What is <span class="phrinusomyis-spectrum">PHRINUSOMYIS™</span>?</summary>
       <p>
-        PHRINUSOMYIS™ is an international sports organisation
+        <span class="phrinusomyis-spectrum">PHRINUSOMYIS™</span> is an international sports organisation
         that develops, owns and administers sporting competitions
         and original sports properties worldwide.
       </p>
@@ -1427,7 +1472,7 @@ html[dir="rtl"] .eyebrow {
     <details class="faq-item">
       <summary>What is ZEAVIQ SPORTS™?</summary>
       <p>
-        ZEAVIQ SPORTS™ is a sporting division of PHRINUSOMYIS™,
+        ZEAVIQ SPORTS™ is a sporting division of <span class="phrinusomyis-spectrum">PHRINUSOMYIS™</span>,
         encompassing original competitive properties,
         sporting formats and organised live competitions.
       </p>
@@ -1438,7 +1483,7 @@ html[dir="rtl"] .eyebrow {
       <p>
         VIKQUATHEL™ is a competitive sporting property within
         ZEAVIQ SPORTS™, developed and administered by
-        PHRINUSOMYIS™.
+        <span class="phrinusomyis-spectrum">PHRINUSOMYIS™</span>.
       </p>
     </details>
 
@@ -1446,7 +1491,7 @@ html[dir="rtl"] .eyebrow {
       <summary>Where can I find official announcements?</summary>
       <p>
         Official announcements, statements and press releases
-        are available through PHRINUSOMYIS™ News.
+        are available through <span class="phrinusomyis-spectrum">PHRINUSOMYIS™</span> News.
       </p>
     </details>
 
@@ -1489,6 +1534,79 @@ html[dir="rtl"] .eyebrow {
 
   /* REDUCED MOTION */
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* AUTOMATICALLY WRAP ANY REMAINING OR TRANSLATED PHRINUSOMYIS TEXT NODES */
+  function wrapPhrinusomyisText(container) {
+    if (!container) return;
+
+    const walker = document.createTreeWalker(
+      container,
+      NodeFilter.SHOW_TEXT,
+      {
+        acceptNode: function (node) {
+          const parent = node.parentElement;
+          if (!parent) return NodeFilter.FILTER_REJECT;
+          if (parent.closest(".phrinusomyis-spectrum, script, style, #google_translate_element")) {
+            return NodeFilter.FILTER_REJECT;
+          }
+          if (/PHRINUSOMYIS™?/i.test(node.nodeValue)) {
+            return NodeFilter.FILTER_ACCEPT;
+          }
+          return NodeFilter.FILTER_SKIP;
+        }
+      }
+    );
+
+    const nodesToReplace = [];
+    let current;
+    while ((current = walker.nextNode())) {
+      nodesToReplace.push(current);
+    }
+
+    nodesToReplace.forEach(function (textNode) {
+      const text = textNode.nodeValue;
+      const parts = text.split(/(PHRINUSOMYIS™?)/gi);
+      if (parts.length <= 1) return;
+
+      const fragment = document.createDocumentFragment();
+      parts.forEach(function (part) {
+        if (/^PHRINUSOMYIS™?$/i.test(part)) {
+          const span = document.createElement("span");
+          span.className = "phrinusomyis-spectrum";
+          span.textContent = part;
+          fragment.appendChild(span);
+        } else if (part) {
+          fragment.appendChild(document.createTextNode(part));
+        }
+      });
+
+      if (textNode.parentNode) {
+        textNode.parentNode.replaceChild(fragment, textNode);
+      }
+    });
+  }
+
+  wrapPhrinusomyisText(document.body);
+
+  /* KEEP BREATHING SPECTRUM ACTIVE EVEN IF GOOGLE TRANSLATE UPDATES DOM */
+  if ("MutationObserver" in window) {
+    const brandObserver = new MutationObserver(function (mutations) {
+      mutations.forEach(function (mutation) {
+        mutation.addedNodes.forEach(function (node) {
+          if (node.nodeType === Node.ELEMENT_NODE) {
+            wrapPhrinusomyisText(node);
+          } else if (node.nodeType === Node.TEXT_NODE && node.parentElement) {
+            wrapPhrinusomyisText(node.parentElement);
+          }
+        });
+      });
+    });
+
+    brandObserver.observe(document.body, {
+      childList: true,
+      subtree: true
+    });
+  }
 
   /* CONTENT SHORTCUTS */
   document.querySelectorAll("[data-scroll-target]").forEach(function (control) {
