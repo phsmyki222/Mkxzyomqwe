@@ -32,7 +32,6 @@
   --body-font: "Aptos","Segoe UI",Arial,sans-serif;
   --content-width: 560px;
   --page-gap: 14px;
-  --nav-height: 70px;
 }
 
 * {
@@ -58,7 +57,7 @@ body {
   padding:
     env(safe-area-inset-top)
     0
-    calc(var(--nav-height) + env(safe-area-inset-bottom) + 18px);
+    env(safe-area-inset-bottom);
   overflow-x: hidden;
   background: var(--background);
   color: var(--ivory);
@@ -326,7 +325,7 @@ img {
   margin: 0 auto;
   padding-top: 10px;
   padding-right: max(12px,env(safe-area-inset-right));
-  padding-bottom: max(24px,env(safe-area-inset-bottom));
+  padding-bottom: max(30px,env(safe-area-inset-bottom));
   padding-left: max(12px,env(safe-area-inset-left));
   display: grid;
   gap: var(--page-gap);
@@ -344,7 +343,6 @@ img {
   border-radius: var(--radius);
   background: var(--surface);
   box-shadow: var(--shadow);
-  scroll-margin-top: 14px;
 }
 
 .app-card {
@@ -886,209 +884,6 @@ img {
   line-height: 1.6;
 }
 
-/* BOTTOM NAVIGATION BAR (INSPIRED BY REFERENCE SCREENSHOT) */
-.app-bottom-nav-wrap {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 1300;
-  padding: 6px max(10px, env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
-  background: rgba(20, 20, 18, 0.96);
-  backdrop-filter: blur(12px);
-  border-top: 1px solid rgba(197, 163, 107, 0.22);
-  pointer-events: auto;
-}
-
-.app-bottom-nav {
-  max-width: var(--content-width);
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  align-items: stretch;
-  gap: 4px;
-}
-
-.bottom-nav-btn {
-  position: relative;
-  min-height: 56px;
-  padding: 6px 4px;
-  border: 1px solid transparent;
-  border-radius: 14px;
-  background: transparent;
-  color: var(--ivory);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  cursor: pointer;
-  touch-action: manipulation;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.14s ease;
-}
-
-.bottom-nav-btn:active {
-  transform: scale(0.96);
-}
-
-.bottom-nav-btn svg {
-  width: 21px;
-  height: 21px;
-  flex: 0 0 auto;
-  stroke: currentColor;
-  fill: none;
-  stroke-width: 1.85;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.bottom-nav-dots {
-  height: 21px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-}
-
-.bottom-nav-dots span {
-  width: 4.5px;
-  height: 4.5px;
-  border-radius: 999px;
-  background: currentColor;
-}
-
-.bottom-nav-label {
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1.1;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 100%;
-}
-
-.bottom-nav-btn.is-active {
-  background: rgba(197, 163, 107, 0.24);
-  border-color: rgba(197, 163, 107, 0.42);
-  color: #e6c688;
-}
-
-.bottom-nav-btn.is-active .bottom-nav-label {
-  color: #f4dca6;
-  font-weight: 800;
-}
-
-/* MORE SHEET DRAWER */
-.more-sheet-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 1400;
-  background: rgba(0, 0, 0, 0.65);
-  backdrop-filter: blur(4px);
-  display: none;
-  align-items: flex-end;
-  justify-content: center;
-  padding: 12px 12px calc(var(--nav-height) + env(safe-area-inset-bottom) + 12px);
-}
-
-.more-sheet-backdrop.is-open {
-  display: flex;
-}
-
-.more-sheet {
-  width: 100%;
-  max-width: var(--content-width);
-  max-height: 75vh;
-  overflow-y: auto;
-  padding: 18px;
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  background: var(--surface);
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
-}
-
-.more-sheet-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
-}
-
-.more-sheet-title {
-  margin: 0;
-  font-family: var(--heading-font);
-  font-size: 20px;
-  font-weight: 800;
-  color: var(--ivory);
-}
-
-.more-sheet-close {
-  min-height: 36px;
-  padding: 0 12px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--background);
-  color: var(--gold);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-
-.more-sheet-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  margin-bottom: 14px;
-}
-
-.more-sheet-item {
-  min-height: 44px;
-  padding: 10px 12px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--background);
-  color: var(--ivory);
-  font-size: 13px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  cursor: pointer;
-  text-align: start;
-}
-
-.more-lang-box {
-  padding: 12px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--background);
-}
-
-.more-lang-label {
-  display: block;
-  margin-bottom: 6px;
-  color: var(--gold);
-  font-size: 10px;
-  font-weight: 850;
-  letter-spacing: 1.6px;
-  text-transform: uppercase;
-}
-
-.more-lang-select {
-  width: 100%;
-  min-height: 42px;
-  padding: 8px 12px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--surface);
-  color: var(--ivory);
-  font-size: 14px;
-}
-
 /* CHRISTMAS CAP, WRAPPED LIGHTS, MULTI-SIZE TREES & REAL SNOWDROPS */
 .xmas-cap-svg {
   position: absolute;
@@ -1242,11 +1037,11 @@ img {
   position: absolute;
   top: -24px;
   left: var(--x, 50%);
-  width: var(--size, 8px);
-  height: var(--size, 8px);
+  width: var(--size, 3.5px);
+  height: var(--size, 3.5px);
   border-radius: 999px;
   background: radial-gradient(circle at 32% 32%, #ffffff 0%, #f0f8ff 60%, rgba(225,242,255,.85) 100%);
-  box-shadow: 0 0 6px rgba(255,255,255,.85), 0 1px 3px rgba(0,0,0,.45);
+  box-shadow: 0 0 4px rgba(255,255,255,.8), 0 1px 2px rgba(0,0,0,.45);
   opacity: var(--op, .85);
   will-change: transform;
   animation:
@@ -1303,10 +1098,6 @@ html[dir="rtl"] .eyebrow {
     right: -14px;
     width: 60px;
     height: 48px;
-  }
-
-  .bottom-nav-label {
-    font-size: 10px;
   }
 }
 
@@ -1473,7 +1264,7 @@ html[dir="rtl"] .eyebrow {
 <main class="app-view">
 
 <!-- HERO -->
-<section class="app-card app-hero" id="home">
+<section class="app-card app-hero">
 
   <img
     class="hero-background"
@@ -2095,114 +1886,6 @@ html[dir="rtl"] .eyebrow {
 
 </main>
 
-<!-- FIXED BOTTOM NAVIGATION BAR (5 TABS MATCHING SCREENSHOT LAYOUT) -->
-<nav class="app-bottom-nav-wrap" aria-label="Primary app navigation">
-  <div class="app-bottom-nav">
-
-    <button class="bottom-nav-btn is-active" type="button" data-bottom-nav="home" data-scroll-target="home" aria-current="page">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/>
-      </svg>
-      <span class="bottom-nav-label">Home</span>
-    </button>
-
-    <button class="bottom-nav-btn" type="button" data-bottom-nav="sports" data-scroll-target="sports">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M7 4h10v3h3v2.5c0 2.7-1.9 4.9-4.5 5.4V17h2.5v2H6v-2h2.5v-2.1C5.9 14.4 4 12.2 4 9.5V7h3V4Z"/>
-      </svg>
-      <span class="bottom-nav-label">Sports</span>
-    </button>
-
-    <button class="bottom-nav-btn" type="button" data-bottom-nav="news" data-scroll-target="news">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <rect x="5" y="3" width="14" height="18" rx="2"/>
-        <path d="M9 8h6M9 12h6M9 16h4"/>
-      </svg>
-      <span class="bottom-nav-label">News</span>
-    </button>
-
-    <button class="bottom-nav-btn" type="button" data-bottom-nav="magazine" data-scroll-target="magazine">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <rect x="5" y="3" width="14" height="18" rx="2"/>
-        <path d="M8 3v18"/>
-      </svg>
-      <span class="bottom-nav-label">Magazine</span>
-    </button>
-
-    <button class="bottom-nav-btn" type="button" data-bottom-nav="more" id="openMoreSheetBtn" aria-expanded="false" aria-controls="moreSheetBackdrop">
-      <span class="bottom-nav-dots" aria-hidden="true">
-        <span></span><span></span><span></span>
-      </span>
-      <span class="bottom-nav-label">More</span>
-    </button>
-
-  </div>
-</nav>
-
-<!-- MORE SHEET MODAL -->
-<div class="more-sheet-backdrop" id="moreSheetBackdrop" role="dialog" aria-modal="true" aria-labelledby="moreSheetTitle">
-  <div class="more-sheet">
-    <div class="more-sheet-head">
-      <h2 class="more-sheet-title" id="moreSheetTitle">More</h2>
-      <button class="more-sheet-close" type="button" id="closeMoreSheetBtn">Close</button>
-    </div>
-
-    <div class="more-sheet-grid">
-      <button class="more-sheet-item" type="button" data-scroll-target="organisation">
-        <span>Organisation</span>
-        <span>→</span>
-      </button>
-      <button class="more-sheet-item" type="button" data-scroll-target="zeaviq">
-        <span>ZEAVIQ SPORTS™</span>
-        <span>→</span>
-      </button>
-      <button class="more-sheet-item" type="button" data-scroll-target="vikquathel">
-        <span>VIKQUATHEL™</span>
-        <span>→</span>
-      </button>
-      <button class="more-sheet-item" type="button" data-scroll-target="competitions">
-        <span>Competitions</span>
-        <span>→</span>
-      </button>
-      <button class="more-sheet-item" type="button" data-scroll-target="perfume">
-        <span>Perfume Luxury</span>
-        <span>→</span>
-      </button>
-      <button class="more-sheet-item" type="button" data-scroll-target="faq">
-        <span>FAQ</span>
-        <span>→</span>
-      </button>
-    </div>
-
-    <div class="more-lang-box">
-      <label class="more-lang-label" for="appLanguagePicker">Language</label>
-      <select class="more-lang-select" id="appLanguagePicker" aria-label="Select language">
-        <option value="en">English (en)</option>
-        <option value="fr">Français (fr)</option>
-        <option value="es">Español (es)</option>
-        <option value="de">Deutsch (de)</option>
-        <option value="ar">العربية (ar)</option>
-        <option value="zh-CN">简体中文 (zh-CN)</option>
-        <option value="ru">Русский (ru)</option>
-        <option value="pt">Português (pt)</option>
-        <option value="ja">日本語 (ja)</option>
-        <option value="ko">한국어 (ko)</option>
-        <option value="it">Italiano (it)</option>
-        <option value="nl">Nederlands (nl)</option>
-        <option value="tr">Türkçe (tr)</option>
-        <option value="hi">हिन्दी (hi)</option>
-        <option value="id">Bahasa Indonesia (id)</option>
-        <option value="vi">Tiếng Việt (vi)</option>
-        <option value="th">ไทย (th)</option>
-        <option value="pl">Polski (pl)</option>
-        <option value="sv">Svenska (sv)</option>
-        <option value="fi">Suomi (fi)</option>
-        <option value="da">Dansk (da)</option>
-      </select>
-    </div>
-  </div>
-</div>
-
 <script>
 (function () {
   "use strict";
@@ -2244,7 +1927,7 @@ html[dir="rtl"] .eyebrow {
   }
 
   window.PhrinusomyisApp = {
-    version: "1.0.2-xmas-nav",
+    version: "1.0.2-xmas",
     brand: "PHRINUSOMYIS™",
     notifyHost: sendToAppHost,
     scrollTo: function (id) {
@@ -2259,67 +1942,6 @@ html[dir="rtl"] .eyebrow {
   };
 
   sendToAppHost({ type: "APP_READY", brand: "PHRINUSOMYIS™" });
-
-  /* BOTTOM NAVIGATION & MORE SHEET */
-  const bottomNavButtons = Array.from(document.querySelectorAll("[data-bottom-nav]"));
-  const moreSheetBackdrop = document.getElementById("moreSheetBackdrop");
-  const openMoreSheetBtn = document.getElementById("openMoreSheetBtn");
-  const closeMoreSheetBtn = document.getElementById("closeMoreSheetBtn");
-
-  function setActiveBottomTab(tabKey) {
-    bottomNavButtons.forEach(function (btn) {
-      const active = btn.dataset.bottomNav === tabKey;
-      btn.classList.toggle("is-active", active);
-      if (active) {
-        btn.setAttribute("aria-current", "page");
-      } else {
-        btn.removeAttribute("aria-current");
-      }
-    });
-  }
-
-  function openMoreSheet() {
-    if (!moreSheetBackdrop) return;
-    moreSheetBackdrop.classList.add("is-open");
-    if (openMoreSheetBtn) openMoreSheetBtn.setAttribute("aria-expanded", "true");
-    setActiveBottomTab("more");
-    sendToAppHost({ type: "MORE_SHEET_OPENED" });
-  }
-
-  function closeMoreSheet() {
-    if (!moreSheetBackdrop) return;
-    moreSheetBackdrop.classList.remove("is-open");
-    if (openMoreSheetBtn) openMoreSheetBtn.setAttribute("aria-expanded", "false");
-  }
-
-  if (openMoreSheetBtn) {
-    openMoreSheetBtn.addEventListener("click", function (event) {
-      event.preventDefault();
-      if (moreSheetBackdrop && moreSheetBackdrop.classList.contains("is-open")) {
-        closeMoreSheet();
-      } else {
-        openMoreSheet();
-      }
-    });
-  }
-
-  if (closeMoreSheetBtn) {
-    closeMoreSheetBtn.addEventListener("click", closeMoreSheet);
-  }
-
-  if (moreSheetBackdrop) {
-    moreSheetBackdrop.addEventListener("click", function (event) {
-      if (event.target === moreSheetBackdrop) {
-        closeMoreSheet();
-      }
-    });
-  }
-
-  document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape" && moreSheetBackdrop && moreSheetBackdrop.classList.contains("is-open")) {
-      closeMoreSheet();
-    }
-  });
 
   /* CHRISTMAS TREES, WRAPPED LIGHTS, CAPS & REAL SNOWDROPS */
   (function initChristmasDecorations() {
@@ -2530,10 +2152,9 @@ html[dir="rtl"] .eyebrow {
       const flakeCount = 110;
       for (let s = 0; s < flakeCount; s++) {
         const flake = document.createElement("span");
-        const size = (5 + (s % 5) * 2).toFixed(1) + "px";
         flake.className = "xmas-snowflake";
         flake.style.setProperty("--x", ((s * 19.7) % 99 + 0.5).toFixed(1) + "%");
-        flake.style.setProperty("--size", size);
+        flake.style.setProperty("--size", "3.5px");
         flake.style.setProperty("--fall-dur", (6.5 + (s % 6) * 1.2).toFixed(1) + "s");
         flake.style.setProperty("--drift-dur", (2.2 + (s % 4) * 0.65).toFixed(2) + "s");
         flake.style.setProperty("--drift", (10 + (s % 4) * 5.5).toFixed(1) + "px");
@@ -2599,19 +2220,11 @@ html[dir="rtl"] .eyebrow {
 
   wrapPhrinusomyisText(document.body);
 
-  /* CONTENT SHORTCUTS & BOTTOM TAB NAVIGATION */
+  /* CONTENT SHORTCUTS */
   document.querySelectorAll("[data-scroll-target]").forEach(function (control) {
     control.addEventListener("click", function () {
       const targetId = control.dataset.scrollTarget;
       const target = document.getElementById(targetId);
-      closeMoreSheet();
-
-      if (control.dataset.bottomNav) {
-        setActiveBottomTab(control.dataset.bottomNav);
-      } else if (targetId === "home" || targetId === "sports" || targetId === "news" || targetId === "magazine") {
-        setActiveBottomTab(targetId);
-      }
-
       if (!target) return;
 
       target.scrollIntoView({
@@ -2621,31 +2234,6 @@ html[dir="rtl"] .eyebrow {
       sendToAppHost({ type: "SCROLL_SECTION", target: targetId });
     });
   });
-
-  /* SYNC ACTIVE BOTTOM TAB ON SCROLL */
-  const trackedTabs = [
-    { id: "home", tab: "home" },
-    { id: "sports", tab: "sports" },
-    { id: "news", tab: "news" },
-    { id: "magazine", tab: "magazine" }
-  ];
-
-  function updateActiveTabOnScroll() {
-    if (moreSheetBackdrop && moreSheetBackdrop.classList.contains("is-open")) return;
-    const scrollPos = window.scrollY + window.innerHeight * 0.35;
-    let activeTab = "home";
-
-    trackedTabs.forEach(function (item) {
-      const el = document.getElementById(item.id);
-      if (el && el.offsetTop <= scrollPos) {
-        activeTab = item.tab;
-      }
-    });
-
-    setActiveBottomTab(activeTab);
-  }
-
-  window.addEventListener("scroll", updateActiveTabOnScroll, { passive: true });
 
   /* INTERNAL LINKS */
   document.querySelectorAll('a[data-app-link="internal"]').forEach(function (link) {
@@ -3115,18 +2703,10 @@ html[dir="rtl"] .eyebrow {
     document.documentElement.dir = RTL_LANGUAGES.has(baseLang) ? "rtl" : "ltr";
   }
 
-  function syncLangPicker(language) {
-    const picker = document.getElementById("appLanguagePicker");
-    if (picker && picker.value !== language) {
-      picker.value = language;
-    }
-  }
-
   function changeWebsiteLanguage(language) {
     const norm = normaliseLanguage(language);
     selectedLanguage = norm;
     applyDirectionForLang(norm);
-    syncLangPicker(norm);
     window.PhrinusomyisApp.language = norm;
 
     if (norm === DEFAULT_LANGUAGE) {
@@ -3150,14 +2730,6 @@ html[dir="rtl"] .eyebrow {
     if (!setGoogleLanguage(norm)) {
       waitForGoogleTranslate(norm);
     }
-  }
-
-  const langPicker = document.getElementById("appLanguagePicker");
-  if (langPicker) {
-    langPicker.addEventListener("change", function () {
-      changeWebsiteLanguage(langPicker.value);
-      closeMoreSheet();
-    });
   }
 
   window.PhrinusomyisApp.setLanguage = changeWebsiteLanguage;
@@ -3194,7 +2766,6 @@ html[dir="rtl"] .eyebrow {
 
   selectedLanguage = initialLanguage;
   applyDirectionForLang(initialLanguage);
-  syncLangPicker(initialLanguage);
   window.PhrinusomyisApp.language = initialLanguage;
 
   if (initialLanguage !== DEFAULT_LANGUAGE) {
