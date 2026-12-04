@@ -1,0 +1,2216 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1, viewport-fit=cover"
+>
+
+<title>THE BIG STORY — Edition 001 | PHRINUSOMYIS™ Magazine</title>
+
+<meta
+  name="robots"
+  content="noindex, nofollow, noarchive, nosnippet, noimageindex"
+>
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="bingbot" content="noindex, nofollow">
+<meta name="theme-color" content="#171715">
+<meta name="color-scheme" content="dark">
+<meta name="application-name" content="PHRINUSOMYIS™">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta
+  name="apple-mobile-web-app-status-bar-style"
+  content="black-translucent"
+>
+
+<link
+  rel="icon"
+  type="image/png"
+  href="https://www.phrinusomyis.com/phrinusomyis_logo.png"
+>
+
+<style>
+:root {
+  --background:#171715;
+  --surface:#25241f;
+  --surface-soft:#302e28;
+  --surface-deep:#10100f;
+  --ivory:#f2eee5;
+  --gold:#c5a36b;
+  --gold-light:#e4c58c;
+  --bronze:#a9824d;
+  --muted:#bcb5a9;
+  --text-soft:#c9c2b6;
+  --line:rgba(197,163,107,.24);
+  --line-strong:rgba(197,163,107,.48);
+  --radius:22px;
+  --small-radius:17px;
+  --shadow:0 14px 34px rgba(0,0,0,.28);
+  --heading-font:"Aptos Display","Segoe UI",Arial,sans-serif;
+  --body-font:"Aptos","Segoe UI",Arial,sans-serif;
+  --editorial-font:Georgia,"Times New Roman",serif;
+  --page-gap:14px;
+}
+
+* {
+  box-sizing:border-box;
+}
+
+html {
+  width:100%;
+  min-height:100%;
+  margin:0;
+  background:var(--background);
+  color-scheme:dark;
+  scroll-behavior:smooth;
+  scroll-padding-top:12px;
+  overscroll-behavior-y:contain;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+
+body {
+  position:relative;
+  width:100%;
+  min-width:0;
+  min-height:100vh;
+  margin:0;
+  padding:
+    env(safe-area-inset-top)
+    0
+    env(safe-area-inset-bottom);
+  overflow-x:hidden;
+  background:var(--background);
+  color:var(--ivory);
+  font-family:var(--body-font);
+  font-size:16px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overscroll-behavior:contain;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+  -webkit-tap-highlight-color:transparent;
+}
+
+button {
+  font:inherit;
+  -webkit-tap-highlight-color:transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+[tabindex="0"]:focus-visible {
+  outline:2px solid var(--gold);
+  outline-offset:4px;
+}
+
+img {
+  display:block;
+  width:100%;
+  max-width:100%;
+  height:auto;
+  object-fit:contain;
+  object-position:center;
+}
+
+/* PHRINUSOMYIS™ SPECTRUM */
+
+.phrinusomyis-spectrum {
+  display:inline-block;
+  font-weight:850;
+  background-image:linear-gradient(
+    90deg,
+    #ff1e1e 0%,
+    #ff7a00 10%,
+    #ffd700 20%,
+    #1be845 30%,
+    #00e5ff 40%,
+    #1e5eff 50%,
+    #8b2eff 60%,
+    #ff5ec4 70%,
+    #ff1476 78%,
+    #00d4c8 86%,
+    #b678ff 93%,
+    #ffd700 100%,
+    #ff1e1e 110%
+  );
+  background-size:240% 100%;
+  background-position:0 50%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  -webkit-text-fill-color:transparent;
+  animation:phrinusomyisBreathing 7s ease-in-out infinite;
+  will-change:background-position,filter;
+}
+
+@keyframes phrinusomyisBreathing {
+  0%,
+  100% {
+    background-position:0 50%;
+    filter:brightness(.95)
+      drop-shadow(0 0 0 rgba(255,215,0,0));
+  }
+
+  50% {
+    background-position:100% 50%;
+    filter:brightness(1.18)
+      drop-shadow(0 0 6px rgba(197,163,107,.32));
+  }
+}
+
+/* MOBILE WEBVIEW */
+
+.app-view {
+  width:100%;
+  margin:0;
+  padding:
+    10px
+    max(12px,env(safe-area-inset-right))
+    max(30px,env(safe-area-inset-bottom))
+    max(12px,env(safe-area-inset-left));
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:var(--page-gap);
+}
+
+/* CARDS */
+
+.app-card,
+.app-statement {
+  width:100%;
+  min-width:0;
+  margin:0;
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:var(--surface);
+  box-shadow:var(--shadow);
+}
+
+.app-card {
+  padding:18px;
+}
+
+.app-card-dark {
+  background:
+    radial-gradient(
+      circle at 90% 0,
+      rgba(197,163,107,.10),
+      transparent 42%
+    ),
+    var(--surface);
+}
+
+/* TYPOGRAPHY */
+
+.section-label,
+.eyebrow {
+  margin:0 0 9px;
+  color:var(--gold);
+  font-size:10px;
+  font-weight:850;
+  line-height:1.35;
+  letter-spacing:2.2px;
+  text-transform:uppercase;
+}
+
+.section-heading {
+  margin:0;
+  color:var(--ivory);
+  font-family:var(--heading-font);
+  font-size:clamp(28px,8.5vw,39px);
+  font-weight:800;
+  line-height:1.08;
+  letter-spacing:-1px;
+  overflow-wrap:anywhere;
+}
+
+.section-intro,
+.app-copy {
+  margin:14px 0 0;
+  color:var(--muted);
+  font-size:15px;
+  line-height:1.65;
+}
+
+.gold-line {
+  width:52px;
+  height:3px;
+  margin:18px 0;
+  border-radius:999px;
+  background:var(--bronze);
+}
+
+/* BUTTON */
+
+.app-button {
+  min-height:50px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  margin-top:18px;
+  padding:13px 19px;
+  border:1px solid var(--gold);
+  border-radius:999px;
+  background:var(--gold);
+  color:var(--background);
+  font-size:11px;
+  font-weight:850;
+  line-height:1.15;
+  letter-spacing:1.1px;
+  text-align:center;
+  text-transform:uppercase;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+
+.app-button:active {
+  transform:scale(.97);
+  background:var(--bronze);
+}
+
+/* HERO */
+
+.big-story-hero {
+  position:relative;
+  padding:0;
+  isolation:isolate;
+  background:var(--surface-deep);
+}
+
+.hero-background {
+  position:absolute;
+  inset:0;
+  z-index:-3;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  background:var(--background);
+}
+
+.big-story-hero::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  background:linear-gradient(
+    to top,
+    rgba(23,23,21,1) 3%,
+    rgba(23,23,21,.96) 31%,
+    rgba(23,23,21,.73) 61%,
+    rgba(23,23,21,.26) 100%
+  );
+  pointer-events:none;
+}
+
+.big-story-hero::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:radial-gradient(
+    circle at 82% 13%,
+    rgba(197,163,107,.21),
+    transparent 36%
+  );
+  pointer-events:none;
+}
+
+.hero-content {
+  min-height:min(620px,84svh);
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  padding:26px 20px 24px;
+}
+
+.hero-logo {
+  width:140px;
+  height:auto;
+  margin:0 0 17px;
+  padding:7px;
+  border-radius:10px;
+  background:var(--ivory);
+}
+
+.hero-kicker {
+  margin:0 0 10px;
+  color:var(--gold);
+  font-size:10px;
+  font-weight:850;
+  letter-spacing:2.3px;
+  text-transform:uppercase;
+}
+
+.big-story-hero h1 {
+  margin:0;
+  color:var(--gold-light);
+  font-family:var(--heading-font);
+  font-size:clamp(42px,13vw,64px);
+  font-weight:850;
+  line-height:.94;
+  letter-spacing:-1.8px;
+}
+
+.hero-edition {
+  display:block;
+  margin-top:11px;
+  color:var(--ivory);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2.3px;
+  text-transform:uppercase;
+}
+
+.hero-tagline {
+  margin:15px 0 0;
+  color:var(--gold-light);
+  font-family:var(--editorial-font);
+  font-size:21px;
+  font-style:italic;
+  line-height:1.35;
+}
+
+.hero-description {
+  margin:12px 0 0;
+  color:#ddd6ca;
+  font-size:14px;
+  line-height:1.58;
+}
+
+/* COVER */
+
+.cover-card {
+  padding:0;
+  background:
+    radial-gradient(
+      circle at 85% 12%,
+      rgba(197,163,107,.12),
+      transparent 38%
+    ),
+    var(--surface-deep);
+}
+
+.cover-image-area {
+  padding:18px 18px 0;
+}
+
+.cover-image-frame {
+  max-width:340px;
+  margin:0 auto;
+  padding:7px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--background);
+  box-shadow:0 20px 32px rgba(0,0,0,.40);
+}
+
+.cover-image-frame img {
+  width:100%;
+  height:auto;
+  border-radius:7px;
+}
+
+.cover-caption {
+  padding:20px 18px 22px;
+  text-align:center;
+}
+
+.cover-caption p {
+  margin:0;
+  color:var(--gold-light);
+  font-family:var(--editorial-font);
+  font-size:22px;
+  font-style:italic;
+  line-height:1.35;
+}
+
+.cover-caption span {
+  display:block;
+  margin-top:9px;
+  color:var(--muted);
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:1.8px;
+  text-transform:uppercase;
+}
+
+/* STATEMENT */
+
+.app-statement {
+  padding:27px 20px;
+  text-align:center;
+  background:linear-gradient(135deg,#25241f,#302e28);
+}
+
+.app-statement p {
+  margin:0 0 8px;
+  color:var(--gold);
+  font-size:10px;
+  font-weight:850;
+  letter-spacing:2.3px;
+  text-transform:uppercase;
+}
+
+.app-statement h2 {
+  margin:0;
+  color:var(--ivory);
+  font-family:var(--heading-font);
+  font-size:27px;
+  font-weight:800;
+  line-height:1.12;
+}
+
+/* ARTICLE INTRO */
+
+.article-intro {
+  padding:18px;
+  border:1px solid var(--line);
+  border-inline-start:3px solid var(--gold);
+  border-radius:var(--small-radius);
+  background:var(--background);
+}
+
+.article-intro h2 {
+  margin:12px 0 0;
+  color:var(--ivory);
+  font-family:var(--heading-font);
+  font-size:30px;
+  font-weight:800;
+  line-height:1.12;
+  letter-spacing:-.8px;
+}
+
+.article-intro p {
+  margin:15px 0 0;
+  color:var(--muted);
+  font-family:var(--editorial-font);
+  font-size:17px;
+  line-height:1.7;
+}
+
+/* ARTICLE NAVIGATION */
+
+.article-navigation {
+  padding:18px;
+  border:1px solid var(--line);
+  border-radius:var(--small-radius);
+  background:var(--background);
+}
+
+.article-navigation h3 {
+  margin:0 0 9px;
+  color:var(--gold);
+  font-size:10px;
+  font-weight:850;
+  letter-spacing:1.8px;
+  text-transform:uppercase;
+}
+
+.article-navigation a {
+  min-height:44px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 0;
+  border-bottom:1px solid rgba(197,163,107,.15);
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.4;
+}
+
+.article-navigation a:last-child {
+  border-bottom:0;
+}
+
+.article-navigation a::after {
+  content:"›";
+  flex:0 0 auto;
+  margin-inline-start:auto;
+  color:var(--gold);
+  font-size:20px;
+}
+
+/* ARTICLE SECTIONS */
+
+.article-section {
+  scroll-margin-top:12px;
+}
+
+.article-section + .article-section {
+  margin-top:38px;
+}
+
+.article-kicker {
+  display:block;
+  margin-bottom:11px;
+  color:var(--gold);
+  font-size:10px;
+  font-weight:850;
+  letter-spacing:1.8px;
+  text-transform:uppercase;
+}
+
+.article-section h3 {
+  margin:0 0 15px;
+  color:var(--gold-light);
+  font-family:var(--heading-font);
+  font-size:27px;
+  font-weight:800;
+  line-height:1.17;
+}
+
+.article-section p {
+  margin:0 0 17px;
+  color:var(--text-soft);
+  font-size:15px;
+  line-height:1.82;
+}
+
+.article-section p:last-child {
+  margin-bottom:0;
+}
+
+.article-section-dark {
+  margin-right:-18px;
+  margin-left:-18px;
+  padding:25px 18px;
+  background:
+    radial-gradient(
+      circle at 88% 7%,
+      rgba(197,163,107,.11),
+      transparent 37%
+    ),
+    linear-gradient(145deg,#302e28,#1a1a18);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+
+.article-section-dark h3 {
+  color:var(--ivory);
+}
+
+.article-section-dark p {
+  color:#ddd6ca;
+}
+
+/* QUOTE */
+
+.editorial-quote {
+  margin:25px 0;
+  padding:18px;
+  border-inline-start:3px solid var(--gold);
+  border-radius:12px;
+  background:rgba(197,163,107,.09);
+}
+
+.editorial-quote p {
+  margin:0;
+  color:var(--gold-light);
+  font-family:var(--editorial-font);
+  font-size:20px;
+  font-style:italic;
+  line-height:1.5;
+}
+
+/* CONCLUSION */
+
+.tagline-conclusion {
+  margin-top:25px;
+  padding:20px;
+  border:1px solid var(--line);
+  border-inline-start:4px solid var(--gold);
+  border-radius:var(--small-radius);
+  background:linear-gradient(
+    120deg,
+    rgba(197,163,107,.12),
+    var(--background)
+  );
+}
+
+.tagline-conclusion p {
+  margin:0 0 16px;
+  color:var(--text-soft);
+  font-family:var(--editorial-font);
+  font-size:16px;
+  line-height:1.72;
+}
+
+.tagline-conclusion p:last-child {
+  margin-bottom:0;
+}
+
+.tagline-conclusion .final-tagline {
+  margin-top:20px;
+  color:var(--gold-light);
+  font-size:26px;
+  font-weight:700;
+  font-style:italic;
+  line-height:1.3;
+}
+
+/* SHARE */
+
+.share-card {
+  background:
+    radial-gradient(
+      circle at 91% 8%,
+      rgba(197,163,107,.13),
+      transparent 38%
+    ),
+    var(--surface);
+}
+
+.share-card .app-button {
+  width:100%;
+}
+
+.share-icon {
+  width:20px;
+  height:20px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.share-icon svg {
+  width:19px;
+  height:19px;
+  fill:currentColor;
+}
+
+.share-status {
+  min-height:18px;
+  display:block;
+  margin-top:11px;
+  color:var(--gold);
+  font-size:11px;
+  line-height:1.4;
+}
+
+/* COLLECTION */
+
+.collection-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin-top:18px;
+}
+
+.magazine-card {
+  min-width:0;
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:var(--small-radius);
+  background:var(--background);
+  touch-action:manipulation;
+}
+
+.magazine-card:active {
+  transform:scale(.98);
+}
+
+.magazine-card[aria-current="page"] {
+  border-color:var(--gold);
+  box-shadow:0 0 0 2px rgba(197,163,107,.13);
+}
+
+.magazine-card img {
+  width:100%;
+  height:auto;
+  aspect-ratio:3/4;
+  object-fit:cover;
+  background:#111;
+}
+
+.magazine-card-copy {
+  padding:11px;
+}
+
+.magazine-card-title {
+  display:block;
+  color:var(--ivory);
+  font-size:11px;
+  font-weight:800;
+  line-height:1.3;
+}
+
+.magazine-card-edition {
+  display:block;
+  margin-top:4px;
+  color:var(--gold);
+  font-size:8px;
+  font-weight:800;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+}
+
+/* HIDDEN GOOGLE TRANSLATE */
+
+#google_translate_element {
+  position:fixed !important;
+  top:-10000px !important;
+  left:-10000px !important;
+  width:1px !important;
+  height:1px !important;
+  overflow:hidden !important;
+  opacity:0 !important;
+  visibility:hidden !important;
+  pointer-events:none !important;
+  z-index:-1 !important;
+}
+
+.goog-te-banner-frame,
+iframe.goog-te-banner-frame,
+.goog-te-menu-frame,
+iframe.goog-te-menu-frame,
+.goog-te-balloon-frame,
+iframe.goog-te-balloon-frame,
+#goog-gt-tt,
+.goog-te-tooltip-container,
+.goog-tooltip,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-ORHb,
+.VIpgJd-ZVi9od-ORHb-KE6vqe,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+body > .skiptranslate {
+  display:none !important;
+  visibility:hidden !important;
+  opacity:0 !important;
+  pointer-events:none !important;
+}
+
+.goog-text-highlight {
+  background:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
+  color:inherit !important;
+}
+
+html,
+html.translated-ltr,
+html.translated-rtl,
+body,
+body.translated-ltr,
+body.translated-rtl {
+  top:0 !important;
+  margin-top:0 !important;
+  padding-top:0 !important;
+}
+
+/* RTL */
+
+html[dir="rtl"] body {
+  direction:rtl;
+  text-align:right;
+  line-height:1.68;
+}
+
+html[dir="rtl"] .section-heading,
+html[dir="rtl"] .section-intro,
+html[dir="rtl"] .hero-description,
+html[dir="rtl"] .article-intro,
+html[dir="rtl"] .article-section,
+html[dir="rtl"] .tagline-conclusion {
+  text-align:right;
+}
+
+html[dir="rtl"] .hero-content {
+  align-items:flex-start;
+}
+
+html[dir="rtl"] .hero-logo {
+  margin-right:0;
+  margin-left:auto;
+}
+
+html[dir="rtl"] .gold-line {
+  margin-right:0;
+  margin-left:auto;
+}
+
+html[dir="rtl"] .article-navigation a::after {
+  transform:scaleX(-1);
+}
+
+html[dir="rtl"] .section-label,
+html[dir="rtl"] .eyebrow,
+html[dir="rtl"] .hero-kicker,
+html[dir="rtl"] .hero-edition,
+html[dir="rtl"] .article-kicker,
+html[dir="rtl"] .magazine-card-edition {
+  letter-spacing:.8px;
+}
+
+html[dir="rtl"] .big-story-hero h1,
+html[dir="rtl"] .section-heading,
+html[dir="rtl"] .article-intro h2,
+html[dir="rtl"] .article-section h3 {
+  letter-spacing:0;
+  line-height:1.18;
+}
+
+/* VERY SMALL PHONES */
+
+@media (max-width:350px) {
+  :root {
+    --page-gap:11px;
+  }
+
+  .app-view {
+    padding-right:max(9px,env(safe-area-inset-right));
+    padding-left:max(9px,env(safe-area-inset-left));
+  }
+
+  .app-card {
+    padding:15px;
+  }
+
+  .hero-content {
+    min-height:min(560px,82svh);
+    padding:22px 16px 20px;
+  }
+
+  .hero-logo {
+    width:118px;
+    margin-bottom:13px;
+  }
+
+  .big-story-hero h1 {
+    font-size:39px;
+  }
+
+  .hero-tagline {
+    font-size:18px;
+  }
+
+  .article-intro {
+    padding:15px;
+  }
+
+  .article-intro h2 {
+    font-size:27px;
+  }
+
+  .article-section h3 {
+    font-size:23px;
+  }
+
+  .article-section p {
+    font-size:14px;
+  }
+
+  .collection-grid {
+    gap:8px;
+  }
+
+  .magazine-card-copy {
+    padding:9px;
+  }
+
+  .app-button {
+    width:100%;
+  }
+}
+
+/* MOBILE LANDSCAPE */
+
+@media (orientation:landscape) and (max-height:600px) {
+  .hero-content {
+    min-height:470px;
+    padding:21px 19px;
+  }
+
+  .hero-logo {
+    width:104px;
+    margin-bottom:11px;
+  }
+
+  .big-story-hero h1 {
+    font-size:clamp(40px,7vw,58px);
+  }
+
+  .hero-description {
+    max-width:590px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior:auto !important;
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div
+  id="google_translate_element"
+  aria-hidden="true"
+></div>
+
+<main class="app-view">
+
+<!-- HERO -->
+
+<section class="app-card big-story-hero">
+
+  <img
+    class="hero-background"
+    src="https://www.phrinusomyis.com/PHRINUSOMYIS-THE-BIG-STORY-Edition001.jpg"
+    alt=""
+    loading="eager"
+    fetchpriority="high"
+  >
+
+  <div class="hero-content">
+
+    <img
+      class="hero-logo"
+      src="https://www.phrinusomyis.com/phrinusomyis_logo.png"
+      alt="PHRINUSOMYIS"
+      width="140"
+      loading="eager"
+    >
+
+    <p class="hero-kicker">
+      <span class="phrinusomyis-spectrum">PHRINUSOMYIS™</span>
+      Magazine
+    </p>
+
+    <h1>
+      THE BIG STORY
+    </h1>
+
+    <span class="hero-edition">
+      Edition 001
+    </span>
+
+    <p class="hero-tagline">
+      Some moments change the course of history.
+    </p>
+
+    <p class="hero-description">
+      An editorial exploration of defining moments,
+      historical events, human decisions and the stories
+      that shape societies and change the course of history.
+    </p>
+
+    <button
+      class="app-button"
+      type="button"
+      data-scroll-target="big-story-article"
+    >
+      Read The Big Story
+    </button>
+
+  </div>
+
+</section>
+
+<!-- COVER -->
+
+<section class="app-card cover-card">
+
+  <div class="cover-image-area">
+    <div class="cover-image-frame">
+
+      <img
+        src="https://www.phrinusomyis.com/PHRINUSOMYIS-THE-BIG-STORY-Edition001.jpg"
+        alt="THE BIG STORY — PHRINUSOMYIS Magazine Edition 001"
+        loading="eager"
+      >
+
+    </div>
+  </div>
+
+  <div class="cover-caption">
+
+    <p>
+      Some moments change the course of history.
+    </p>
+
+    <span>
+      Edition 001
+    </span>
+
+  </div>
+
+</section>
+
+<!-- STATEMENT -->
+
+<section class="app-statement">
+
+  <p>
+    THE BIG STORY
+  </p>
+
+  <h2>
+    A MOMENT PASSES. ITS CONSEQUENCES MAY NOT.
+  </h2>
+
+</section>
+
+<!-- ARTICLE INTRODUCTION -->
+
+<article
+  class="app-card"
+  id="big-story-article"
+>
+
+  <header class="article-intro">
+
+    <div class="eyebrow">
+      The Big Story · Editorial
+    </div>
+
+    <h2>
+      When the Moment Becomes History
+    </h2>
+
+    <p>
+      History is often remembered through moments. A decision,
+      a declaration, a discovery, a confrontation or an
+      achievement can become the point by which an entire
+      period is understood.
+    </p>
+
+  </header>
+
+</article>
+
+<!-- ARTICLE NAVIGATION -->
+
+<section class="app-card app-card-dark">
+
+  <p class="section-label">
+    Inside The Big Story
+  </p>
+
+  <h2 class="section-heading">
+    Explore the editorial.
+  </h2>
+
+  <div class="article-navigation">
+
+    <h3>
+      In This Edition
+    </h3>
+
+    <a href="#moment-history">
+      When the Moment Becomes History
+    </a>
+
+    <a href="#weight-event">
+      The Weight of an Event
+    </a>
+
+    <a href="#wider-picture">
+      Beyond the Immediate Event
+    </a>
+
+    <a href="#human-dimension">
+      The Human Dimension
+    </a>
+
+    <a href="#what-remains">
+      What Remains After the Moment
+    </a>
+
+    <a href="#final-perspective">
+      The Big Story Perspective
+    </a>
+
+  </div>
+
+</section>
+
+<!-- COMPLETE ARTICLE -->
+
+<article class="app-card">
+
+  <section
+    class="article-section"
+    id="moment-history"
+  >
+
+    <span class="article-kicker">
+      The Big Story · Editorial
+    </span>
+
+    <h3>
+      When the Moment Becomes History
+    </h3>
+
+    <p>
+      History is often remembered through moments. A decision,
+      a declaration, a discovery, a confrontation or an
+      achievement can become the point by which an entire
+      period is understood. What may have appeared, at the time,
+      to be one event among many can later stand as a defining
+      moment.
+    </p>
+
+    <p>
+      The significance of such moments is not always immediately
+      apparent. Some are recognised as they happen. Others
+      acquire their meaning through the events that follow,
+      as their influence becomes clearer and their consequences
+      reach beyond the people who first witnessed them.
+    </p>
+
+    <p>
+      A big story is not simply a story that attracts attention.
+      It is a story whose importance reaches beyond its immediate
+      setting. It connects people, decisions, circumstances and
+      consequences in ways that give an event a place in a much
+      larger account.
+    </p>
+
+    <blockquote class="editorial-quote">
+      <p>
+        Some moments change the course of history.
+      </p>
+    </blockquote>
+
+  </section>
+
+  <section
+    class="article-section"
+    id="weight-event"
+  >
+
+    <h3>
+      The Weight of an Event
+    </h3>
+
+    <p>
+      Every major event has a setting. There are people involved,
+      expectations in the air and circumstances that shape what
+      happens next. The visible event may have a beginning and
+      an end, but its influence can continue long after the
+      moment itself has passed.
+    </p>
+
+    <p>
+      This is why the larger story matters. It allows the event
+      to be understood in context: what came before it, what
+      happened during it and what changed because of it.
+    </p>
+
+    <p>
+      The record of history is not made up only of dates and
+      outcomes. It is also made up of the human experiences,
+      turning points and consequences that give those records
+      their meaning.
+    </p>
+
+  </section>
+
+  <section
+    class="article-section article-section-dark"
+    id="wider-picture"
+  >
+
+    <span class="article-kicker">
+      The Wider Picture
+    </span>
+
+    <h3>
+      Beyond the Immediate Event
+    </h3>
+
+    <p>
+      An event can be witnessed by thousands and remembered
+      by millions. Its reach may extend through generations,
+      across borders and into conversations that continue
+      long after the original circumstances have changed.
+    </p>
+
+    <p>
+      What makes a story consequential is often the
+      relationship between the moment and everything that
+      follows. A result may settle a contest. A decision may
+      redirect an institution. An achievement may alter what
+      people believe is possible. The consequences give the
+      moment its lasting place.
+    </p>
+
+    <p>
+      To understand a major story, therefore, requires more
+      than knowing what happened. It requires attention to
+      the forces surrounding it and the changes that emerge
+      from it.
+    </p>
+
+  </section>
+
+  <section
+    class="article-section article-section-dark"
+    id="human-dimension"
+  >
+
+    <h3>
+      The Human Dimension
+    </h3>
+
+    <p>
+      Behind every historic moment are people. Their choices,
+      convictions, abilities, disagreements and responses form
+      part of the story. Their experiences give events a human
+      dimension that cannot be captured by a headline alone.
+    </p>
+
+    <p>
+      In sport, this dimension is especially visible. A
+      competition can become more than a contest between
+      participants. It can carry the expectations of a nation,
+      the memory of a generation or the significance of an
+      achievement that changes the way a discipline is
+      understood.
+    </p>
+
+    <p>
+      The final result may be recorded in a few words.
+      The story behind it can be far greater.
+    </p>
+
+  </section>
+
+  <section
+    class="article-section"
+    id="what-remains"
+  >
+
+    <span class="article-kicker">
+      The Big Story · Edition 001
+    </span>
+
+    <h3>
+      What Remains After the Moment
+    </h3>
+
+    <p>
+      Time changes the way events are remembered. Details that
+      once appeared central may become less important, while
+      a decision or consequence that was initially overlooked
+      may eventually define the entire account.
+    </p>
+
+    <p>
+      The stories that endure are not always the loudest at
+      the beginning. Their significance becomes clearer
+      through the lives they affect, the paths they redirect
+      and the meaning that continues to be attached to them.
+    </p>
+
+    <p>
+      A moment passes. Its consequences may not.
+    </p>
+
+  </section>
+
+  <section
+    class="article-section"
+    id="final-perspective"
+  >
+
+    <div class="tagline-conclusion">
+
+      <p>
+        With time, the importance of an event is measured not
+        only by what people witnessed, but by what it changed,
+        what it revealed and what continued long after the
+        moment had passed.
+      </p>
+
+      <p>
+        The people, decisions and consequences surrounding an
+        event become part of a much larger account. What first
+        appeared to be a single moment can carry a meaning that
+        reaches across generations.
+      </p>
+
+      <p>
+        The complete story is found in the moment itself, in
+        the circumstances that shaped it and in everything
+        that followed. Its significance is not confined to
+        what was immediately visible or understood.
+      </p>
+
+      <p class="final-tagline">
+        Some moments change the course of history.
+      </p>
+
+    </div>
+
+    <blockquote class="editorial-quote">
+      <p>
+        Some moments change the course of history.
+      </p>
+    </blockquote>
+
+  </section>
+
+</article>
+
+<!-- SHARE -->
+
+<section
+  class="app-card share-card"
+  aria-label="Share The Big Story"
+>
+
+  <p class="section-label">
+    Share The Big Story
+  </p>
+
+  <h2 class="section-heading">
+    Share this story with friends and family.
+  </h2>
+
+  <p class="section-intro">
+    Share THE BIG STORY — Edition 001 directly from the app.
+  </p>
+
+  <button
+    class="app-button"
+    id="shareArticle"
+    type="button"
+    aria-label="Share The Big Story Edition 001"
+  >
+
+    <span
+      class="share-icon"
+      aria-hidden="true"
+    >
+      <svg viewBox="0 0 24 24">
+        <path d="M18 16a3 3 0 0 0-2.4 1.2L8.9 13.8a3.2 3.2 0 0 0 0-3.6l6.7-3.4A3 3 0 1 0 15 5c0 .2 0 .4.1.6L8.4 9A3 3 0 1 0 6 15c1 0 1.8-.4 2.4-1l6.7 3.4A3 3 0 1 0 18 16Z"/>
+      </svg>
+    </span>
+
+    Share Article
+
+  </button>
+
+  <span
+    class="share-status"
+    id="shareStatus"
+    role="status"
+    aria-live="polite"
+  ></span>
+
+</section>
+
+<!-- COLLECTION -->
+
+<section class="app-card app-card-dark">
+
+  <p class="section-label">
+    <span class="phrinusomyis-spectrum">PHRINUSOMYIS™</span>
+    Magazine
+  </p>
+
+  <h2 class="section-heading">
+    Edition 001 Collection.
+  </h2>
+
+  <p class="section-intro">
+    Continue through the ten editorial perspectives
+    of Edition 001.
+  </p>
+
+  <div class="collection-grid">
+
+    <a
+      class="magazine-card"
+      href="https://www.phrinusomyis.com/magazine/the-edgewise"
+      data-app-link="internal"
+    >
+      <img
+        src="https://www.phrinusomyis.com/PHRINUSOMYIS-THE-EDGEWISE-Edition001.jpg"
+        alt="The Edgewise Edition 001"
+        loading="lazy"
+      >
+      <div class="magazine-card-copy">
+        <span class="magazine-card-title">THE EDGEWISE</span>
+        <span class="magazine-card-edition">Edition 001</span>
+      </div>
+    </a>
+
+    <a
+      class="magazine-card"
+      href="https://www.phrinusomyis.com/magazine/the-big-story"
+      data-app-link="internal"
+      aria-current="page"
+    >
+      <img
+        src="https://www.phrinusomyis.com/PHRINUSOMYIS-THE-BIG-STORY-Edition001.jpg"
+        alt="The Big Story Edition 001"
+        loading="lazy"
+      >
+      <div class="magazine-card-copy">
+        <span class="magazine-card-title">THE BIG STORY</span>
+        <span class="magazine-card-edition">Edition 001</span>
+      </div>
+    </a>
+
+    <a
+      class="magazine-card"
+      href="https://www.phrinusomyis.com/magazine/the-apex"
+      data-app-link="internal"
+    >
+      <img
+        src="https://www.phrinusomyis.com/PHRINUSOMYIS-THE-APEX-Edition001.jpg"
+        alt="The Apex Edition 001"
+        loading="lazy"
+      >
+      <div class="magazine-card-copy">
+        <span class="magazine-card-title">THE APEX</span>
+        <span class="magazine-card-edition">Edition 001</span>
+      </div>
+    </a>
+
+    <a
+      class="magazine-card"
+      href="https://www.phrinusomyis.com/magazine/the-chronicle"
+      data-app-link="internal"
+    >
+      <img
+        src="https://www.phrinusomyis.com/PHRINUSOMYIS-THE-CHRONICLE-Edition001.jpg"
+        alt="The Chronicle Edition 001"
+        loading="lazy"
+      >
+      <div class="magazine-card-copy">
+        <span class="magazine-card-title">THE CHRONICLE</span>
+        <span class="magazine-card-edition">Edition 001</span>
+      </div>
+    </a>
+
+    <a
+      class="magazine-card"
+      href="https://www.phrinusomyis.com/magazine/lifeline"
+      data-app-link="internal"
+    >
+      <img
+        src="https://www.phrinusomyis.com/PHRINUSOMYIS-LIFELINE-Edition001.jpg"
+        alt="Lifeline Edition 001"
+        loading="lazy"
+      >
+      <div class="magazine-card-copy">
+        <span class="magazine-card-title">LIFELINE</span>
+        <span class="magazine-card-edition">Edition 001</span>
+      </div>
+    </a>
+
+    <a
+      class="magazine-card"
+      href="https://www.phrinusomyis.com/magazine/the-world-pulse"
+      data-app-link="internal"
+    >
+      <img
+        src="https://www.phrinusomyis.com/PHRINUSOMYIS-THE-WORLD-PULSE-Edition001.jpg"
+        alt="The World Pulse Edition 001"
+        loading="lazy"
+      >
+      <div class="magazine-card-copy">
+        <span class="magazine-card-title">THE WORLD PULSE</span>
+        <span class="magazine-card-edition">Edition 001</span>
+      </div>
+    </a>
+
+    <a
+      class="magazine-card"
+      href="https://www.phrinusomyis.com/magazine/the-mominants"
+      data-app-link="internal"
+    >
+      <img
+        src="https://www.phrinusomyis.com/PHRINUSOMYIS-THE-MOMINANTS-Edition001.jpg"
+        alt="The Mominants Edition 001"
+        loading="lazy"
+      >
+      <div class="magazine-card-copy">
+        <span class="magazine-card-title">THE MOMINANTS™</span>
+        <span class="magazine-card-edition">Edition 001</span>
+      </div>
+    </a>
+
+    <a
+      class="magazine-card"
+      href="https://www.phrinusomyis.com/magazine/the-snow-journey"
+      data-app-link="internal"
+    >
+      <img
+        src="https://www.phrinusomyis.com/PHRINUSOMYIS-THE-SNOW-JOURNEY-Edition001.jpg"
+        alt="The Snow Journey Edition 001"
+        loading="lazy"
+      >
+      <div class="magazine-card-copy">
+        <span class="magazine-card-title">THE SNOW JOURNEY</span>
+        <span class="magazine-card-edition">Edition 001</span>
+      </div>
+    </a>
+
+    <a
+      class="magazine-card"
+      href="https://www.phrinusomyis.com/magazine/the-powershift"
+      data-app-link="internal"
+    >
+      <img
+        src="https://www.phrinusomyis.com/PHRINUSOMYIS-THE-POWERSHIFT-Edition001.jpg"
+        alt="The Powershift Edition 001"
+        loading="lazy"
+      >
+      <div class="magazine-card-copy">
+        <span class="magazine-card-title">THE POWERSHIFT</span>
+        <span class="magazine-card-edition">Edition 001</span>
+      </div>
+    </a>
+
+    <a
+      class="magazine-card"
+      href="https://www.phrinusomyis.com/magazine/the-takeover"
+      data-app-link="internal"
+    >
+      <img
+        src="https://www.phrinusomyis.com/PHRINUSOMYIS-THE-TAKEOVER-Edition001.jpg"
+        alt="The Takeover Edition 001"
+        loading="lazy"
+      >
+      <div class="magazine-card-copy">
+        <span class="magazine-card-title">THE TAKEOVER</span>
+        <span class="magazine-card-edition">Edition 001</span>
+      </div>
+    </a>
+
+  </div>
+
+</section>
+
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  const reducedMotion =
+    window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+
+  /* PHRINUSOMYIS™ SPECTRUM */
+
+  function wrapPhrinusomyisText(container) {
+    if (!container) return;
+
+    const walker =
+      document.createTreeWalker(
+        container,
+        NodeFilter.SHOW_TEXT,
+        {
+          acceptNode:function (node) {
+            const parent =
+              node.parentElement;
+
+            if (!parent) {
+              return NodeFilter.FILTER_REJECT;
+            }
+
+            if (
+              parent.closest(
+                ".phrinusomyis-spectrum, script, style, #google_translate_element"
+              )
+            ) {
+              return NodeFilter.FILTER_REJECT;
+            }
+
+            return /PHRINUSOMYIS™?/i.test(node.nodeValue)
+              ? NodeFilter.FILTER_ACCEPT
+              : NodeFilter.FILTER_SKIP;
+          }
+        }
+      );
+
+    const nodes = [];
+    let current;
+
+    while (
+      (
+        current =
+          walker.nextNode()
+      )
+    ) {
+      nodes.push(current);
+    }
+
+    nodes.forEach(function (textNode) {
+      const parts =
+        textNode.nodeValue.split(
+          /(PHRINUSOMYIS™?)/gi
+        );
+
+      if (parts.length <= 1) return;
+
+      const fragment =
+        document.createDocumentFragment();
+
+      parts.forEach(function (part) {
+        if (
+          /^PHRINUSOMYIS™?$/i.test(part)
+        ) {
+          const span =
+            document.createElement("span");
+
+          span.className =
+            "phrinusomyis-spectrum";
+
+          span.textContent =
+            part;
+
+          fragment.appendChild(span);
+
+        } else if (part) {
+          fragment.appendChild(
+            document.createTextNode(part)
+          );
+        }
+      });
+
+      if (textNode.parentNode) {
+        textNode.parentNode.replaceChild(
+          fragment,
+          textNode
+        );
+      }
+    });
+  }
+
+  wrapPhrinusomyisText(document.body);
+
+  if ("MutationObserver" in window) {
+    const brandObserver =
+      new MutationObserver(
+        function (mutations) {
+          mutations.forEach(
+            function (mutation) {
+              mutation.addedNodes.forEach(
+                function (node) {
+                  if (
+                    node.nodeType ===
+                    Node.ELEMENT_NODE
+                  ) {
+                    wrapPhrinusomyisText(node);
+
+                  } else if (
+                    node.nodeType ===
+                      Node.TEXT_NODE &&
+                    node.parentElement
+                  ) {
+                    wrapPhrinusomyisText(
+                      node.parentElement
+                    );
+                  }
+                }
+              );
+            }
+          );
+        }
+      );
+
+    brandObserver.observe(
+      document.body,
+      {
+        childList:true,
+        subtree:true
+      }
+    );
+  }
+
+  /* WITHIN-PAGE SCROLLING */
+
+  document
+    .querySelectorAll(
+      "[data-scroll-target]"
+    )
+    .forEach(function (control) {
+      control.addEventListener(
+        "click",
+        function () {
+          const target =
+            document.getElementById(
+              control.dataset.scrollTarget
+            );
+
+          if (!target) return;
+
+          target.scrollIntoView({
+            behavior:
+              reducedMotion.matches
+                ? "auto"
+                : "smooth",
+
+            block:"start"
+          });
+        }
+      );
+    });
+
+  /* INTERNAL LINKS */
+
+  document
+    .querySelectorAll(
+      'a[data-app-link="internal"]'
+    )
+    .forEach(function (link) {
+      link.addEventListener(
+        "click",
+        function () {
+          try {
+            sessionStorage.setItem(
+              "phrinusomyis_last_internal_page",
+              link.href
+            );
+          } catch (error) {
+            /* Storage is optional. */
+          }
+        }
+      );
+    });
+
+  /* LANGUAGE SYNCHRONISATION */
+
+  const parameters =
+    new URLSearchParams(
+      window.location.search
+    );
+
+  const DEFAULT_LANGUAGE =
+    "en";
+
+  const LANGUAGE_COOKIE =
+    "phrinusomyis_lang";
+
+  const INCLUDED_LANGUAGES =
+    "fr,es,de,ar,zh-CN,ru,pt,ja,ko,it,nl,tr,hi,id,vi,th,pl,sv,fi,da";
+
+  const SUPPORTED_LANGUAGES =
+    new Set([
+      "en","fr","es","de","ar","zh","zh-cn",
+      "ru","pt","ja","ko","it","nl","tr","hi",
+      "id","vi","th","pl","sv","fi","da"
+    ]);
+
+  const RTL_LANGUAGES =
+    new Set([
+      "ar","fa","he","ur"
+    ]);
+
+  function readCookie(name) {
+    const prefix = name + "=";
+
+    const entry =
+      document.cookie
+        .split("; ")
+        .find(function (item) {
+          return item.indexOf(prefix) === 0;
+        });
+
+    if (!entry) return "";
+
+    try {
+      return decodeURIComponent(
+        entry.substring(prefix.length)
+      );
+    } catch (error) {
+      return "";
+    }
+  }
+
+  function normaliseLanguage(language) {
+    const value =
+      String(language || "")
+        .trim()
+        .toLowerCase();
+
+    if (!SUPPORTED_LANGUAGES.has(value)) {
+      return DEFAULT_LANGUAGE;
+    }
+
+    if (
+      value === "zh" ||
+      value === "zh-cn"
+    ) {
+      return "zh-CN";
+    }
+
+    return value;
+  }
+
+  function saveLanguage(language) {
+    try {
+      document.cookie =
+        LANGUAGE_COOKIE +
+        "=" +
+        encodeURIComponent(language) +
+        "; Path=/" +
+        "; Domain=.phrinusomyis.com" +
+        "; Max-Age=31536000" +
+        "; SameSite=Lax" +
+        "; Secure";
+
+    } catch (error) {
+      /* Cookie storage is optional. */
+    }
+  }
+
+  const URL_LANGUAGE =
+    parameters.get("lang");
+
+  const storedLanguage =
+    readCookie(LANGUAGE_COOKIE);
+
+  const requestedLanguage =
+    normaliseLanguage(
+      URL_LANGUAGE ||
+      storedLanguage ||
+      DEFAULT_LANGUAGE
+    );
+
+  if (URL_LANGUAGE) {
+    saveLanguage(requestedLanguage);
+  }
+
+  const baseLanguage =
+    requestedLanguage
+      .toLowerCase()
+      .split("-")[0];
+
+  document.documentElement.lang =
+    requestedLanguage;
+
+  document.documentElement.dir =
+    RTL_LANGUAGES.has(baseLanguage)
+      ? "rtl"
+      : "ltr";
+
+  /* GOOGLE TRANSLATE */
+
+  function getGoogleLanguageSelect() {
+    return document.querySelector(
+      "#google_translate_element select.goog-te-combo"
+    );
+  }
+
+  function applyGoogleLanguage() {
+    if (
+      requestedLanguage ===
+      DEFAULT_LANGUAGE
+    ) {
+      return true;
+    }
+
+    const select =
+      getGoogleLanguageSelect();
+
+    if (!select) return false;
+
+    select.value =
+      requestedLanguage;
+
+    if (
+      select.value !==
+      requestedLanguage
+    ) {
+      return false;
+    }
+
+    select.dispatchEvent(
+      new Event(
+        "change",
+        {
+          bubbles:true
+        }
+      )
+    );
+
+    return true;
+  }
+
+  let translateAttempts = 0;
+  let translateTimer = null;
+
+  function waitForGoogleTranslate() {
+    if (translateTimer !== null) {
+      window.clearInterval(
+        translateTimer
+      );
+    }
+
+    translateAttempts = 0;
+
+    translateTimer =
+      window.setInterval(
+        function () {
+          translateAttempts++;
+
+          if (
+            applyGoogleLanguage() ||
+            translateAttempts >= 40
+          ) {
+            window.clearInterval(
+              translateTimer
+            );
+
+            translateTimer = null;
+          }
+        },
+        500
+      );
+  }
+
+  window.googleTranslateElementInit =
+    function () {
+      if (
+        !window.google ||
+        !window.google.translate ||
+        !window.google.translate
+          .TranslateElement
+      ) {
+        return;
+      }
+
+      new window.google.translate.TranslateElement(
+        {
+          pageLanguage:
+            DEFAULT_LANGUAGE,
+
+          includedLanguages:
+            INCLUDED_LANGUAGES,
+
+          autoDisplay:false
+        },
+
+        "google_translate_element"
+      );
+
+      if (
+        requestedLanguage !==
+        DEFAULT_LANGUAGE
+      ) {
+        waitForGoogleTranslate();
+      }
+    };
+
+  /* GOOGLE TRANSLATE POSITION PROTECTION */
+
+  function restoreWebViewPosition() {
+    document.documentElement
+      .style
+      .setProperty(
+        "top",
+        "0",
+        "important"
+      );
+
+    document.documentElement
+      .style
+      .setProperty(
+        "margin-top",
+        "0",
+        "important"
+      );
+
+    document.documentElement
+      .style
+      .setProperty(
+        "padding-top",
+        "0",
+        "important"
+      );
+
+    document.body
+      .style
+      .setProperty(
+        "top",
+        "0",
+        "important"
+      );
+
+    document.body
+      .style
+      .setProperty(
+        "margin-top",
+        "0",
+        "important"
+      );
+
+    document.body
+      .style
+      .setProperty(
+        "padding-top",
+        "0",
+        "important"
+      );
+  }
+
+  if ("MutationObserver" in window) {
+    const translationObserver =
+      new MutationObserver(
+        restoreWebViewPosition
+      );
+
+    translationObserver.observe(
+      document.documentElement,
+      {
+        childList:true,
+        subtree:false,
+        attributes:true,
+        attributeFilter:[
+          "style",
+          "class"
+        ]
+      }
+    );
+  }
+
+  window.addEventListener(
+    "load",
+    restoreWebViewPosition,
+    {
+      once:true
+    }
+  );
+
+  /* SHARE THE BIG STORY */
+
+  const PUBLIC_ARTICLE_URL =
+    "https://www.phrinusomyis.com/magazine/the-big-story";
+
+  const SHARE_TITLE =
+    "THE BIG STORY — Edition 001 | PHRINUSOMYIS™ Magazine";
+
+  const SHARE_TEXT =
+    "THE BIG STORY — Some moments change the course of history.";
+
+  const shareArticle =
+    document.getElementById(
+      "shareArticle"
+    );
+
+  const shareStatus =
+    document.getElementById(
+      "shareStatus"
+    );
+
+  function showShareStatus(message) {
+    if (shareStatus) {
+      shareStatus.textContent =
+        message;
+    }
+  }
+
+  async function copyPublicArticleLink() {
+    try {
+      await navigator.clipboard.writeText(
+        PUBLIC_ARTICLE_URL
+      );
+
+      showShareStatus(
+        "Article link copied."
+      );
+
+    } catch (error) {
+      const input =
+        document.createElement(
+          "textarea"
+        );
+
+      input.value =
+        PUBLIC_ARTICLE_URL;
+
+      input.setAttribute(
+        "readonly",
+        ""
+      );
+
+      input.style.position =
+        "fixed";
+
+      input.style.opacity =
+        "0";
+
+      document.body.appendChild(input);
+      input.select();
+
+      const copied =
+        document.execCommand("copy");
+
+      input.remove();
+
+      showShareStatus(
+        copied
+          ? "Article link copied."
+          : "Sharing is unavailable on this device."
+      );
+    }
+  }
+
+  if (shareArticle) {
+    shareArticle.addEventListener(
+      "click",
+      async function () {
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title:SHARE_TITLE,
+              text:SHARE_TEXT,
+              url:PUBLIC_ARTICLE_URL
+            });
+
+            showShareStatus("");
+
+          } catch (error) {
+            if (
+              error &&
+              error.name !==
+                "AbortError"
+            ) {
+              await copyPublicArticleLink();
+            }
+          }
+
+        } else {
+          await copyPublicArticleLink();
+        }
+      }
+    );
+  }
+
+})();
+</script>
+
+<script
+  src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
+  async
+></script>
+
+</body>
+</html>
