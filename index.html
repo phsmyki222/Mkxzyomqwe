@@ -2152,7 +2152,7 @@ html[dir="rtl"] .eyebrow {
       const flakeCount = 110;
       for (let s = 0; s < flakeCount; s++) {
         const flake = document.createElement("span");
-        const size = "3.5px";
+        const size = (3.5 + (s % 5) * 1.4).toFixed(1) + "px";
         flake.className = "xmas-snowflake";
         flake.style.setProperty("--x", ((s * 19.7) % 99 + 0.5).toFixed(1) + "%");
         flake.style.setProperty("--size", size);
