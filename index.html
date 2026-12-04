@@ -1041,7 +1041,7 @@ img {
   height: var(--size, 3.5px);
   border-radius: 999px;
   background: radial-gradient(circle at 32% 32%, #ffffff 0%, #f0f8ff 60%, rgba(225,242,255,.85) 100%);
-  box-shadow: 0 0 4px rgba(255,255,255,.8), 0 1px 2px rgba(0,0,0,.45);
+  box-shadow: 0 0 6px rgba(255,255,255,.85), 0 1px 3px rgba(0,0,0,.45);
   opacity: var(--op, .85);
   will-change: transform;
   animation:
@@ -1927,7 +1927,7 @@ html[dir="rtl"] .eyebrow {
   }
 
   window.PhrinusomyisApp = {
-    version: "1.0.2-xmas",
+    version: "1.0.1-xmas",
     brand: "PHRINUSOMYIS™",
     notifyHost: sendToAppHost,
     scrollTo: function (id) {
@@ -2152,9 +2152,10 @@ html[dir="rtl"] .eyebrow {
       const flakeCount = 110;
       for (let s = 0; s < flakeCount; s++) {
         const flake = document.createElement("span");
+        const size = "3.5px";
         flake.className = "xmas-snowflake";
         flake.style.setProperty("--x", ((s * 19.7) % 99 + 0.5).toFixed(1) + "%");
-        flake.style.setProperty("--size", "3.5px");
+        flake.style.setProperty("--size", size);
         flake.style.setProperty("--fall-dur", (6.5 + (s % 6) * 1.2).toFixed(1) + "s");
         flake.style.setProperty("--drift-dur", (2.2 + (s % 4) * 0.65).toFixed(2) + "s");
         flake.style.setProperty("--drift", (10 + (s % 4) * 5.5).toFixed(1) + "px");
