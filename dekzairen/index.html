@@ -1,0 +1,2833 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1, viewport-fit=cover"
+>
+
+<title>DEKZAIREN™ | THE WORLD CURRENT — MIRROR HOUSE</title>
+
+<meta
+  name="robots"
+  content="noindex, nofollow, noarchive, nosnippet, noimageindex"
+>
+
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="bingbot" content="noindex, nofollow">
+<meta name="theme-color" content="#171715">
+<meta name="color-scheme" content="dark">
+<meta name="application-name" content="DEKZAIREN™">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<meta
+  name="apple-mobile-web-app-status-bar-style"
+  content="black-translucent"
+>
+
+<link
+  rel="icon"
+  type="image/png"
+  href="https://www.phrinusomyis.com/dekzairen-logo.png"
+>
+
+<style>
+:root {
+  --background:#171715;
+  --surface:#25241f;
+  --surface-soft:#302e28;
+  --surface-deep:#10100f;
+  --ivory:#f2eee5;
+  --gold:#c5a36b;
+  --gold-light:#e4c58c;
+  --bronze:#a9824d;
+  --muted:#bcb5a9;
+  --text-soft:#c9c2b6;
+  --line:rgba(197,163,107,.24);
+  --line-strong:rgba(197,163,107,.48);
+  --radius:22px;
+  --small-radius:17px;
+  --shadow:0 14px 34px rgba(0,0,0,.28);
+  --heading-font:"Aptos Display","Segoe UI",Arial,sans-serif;
+  --body-font:"Aptos","Segoe UI",Arial,sans-serif;
+  --editorial-font:Georgia,"Times New Roman",serif;
+  --page-gap:14px;
+}
+
+* {
+  box-sizing:border-box;
+}
+
+html {
+  width:100%;
+  min-height:100%;
+  margin:0;
+  background:var(--background);
+  color-scheme:dark;
+  scroll-behavior:smooth;
+  scroll-padding-top:12px;
+  overscroll-behavior-y:contain;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+
+body {
+  position:relative;
+  width:100%;
+  min-width:0;
+  min-height:100vh;
+  margin:0;
+  padding:
+    env(safe-area-inset-top)
+    0
+    env(safe-area-inset-bottom);
+  overflow-x:hidden;
+  background:var(--background);
+  color:var(--ivory);
+  font-family:var(--body-font);
+  font-size:16px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overscroll-behavior:contain;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+  -webkit-tap-highlight-color:transparent;
+}
+
+button {
+  font:inherit;
+  -webkit-tap-highlight-color:transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline:2px solid var(--gold);
+  outline-offset:4px;
+}
+
+img {
+  display:block;
+  width:100%;
+  max-width:100%;
+  height:auto;
+}
+
+/* =========================================
+   DEKZAIREN™ SPECTRUM
+========================================= */
+
+.dekzairen-spectrum {
+  display:inline-block;
+  font-weight:850;
+  background-image:linear-gradient(
+    90deg,
+    #ff1e1e 0%,
+    #ff7a00 10%,
+    #ffd700 20%,
+    #1be845 30%,
+    #00e5ff 40%,
+    #1e5eff 50%,
+    #8b2eff 60%,
+    #ff5ec4 70%,
+    #ff1476 78%,
+    #00d4c8 86%,
+    #b678ff 93%,
+    #ffd700 100%,
+    #ff1e1e 110%
+  );
+  background-size:240% 100%;
+  background-position:0 50%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  -webkit-text-fill-color:transparent;
+  animation:dekzairenSpectrum 7s ease-in-out infinite;
+}
+
+@keyframes dekzairenSpectrum {
+  0%,
+  100% {
+    background-position:0 50%;
+    filter:brightness(.95);
+  }
+
+  50% {
+    background-position:100% 50%;
+    filter:
+      brightness(1.18)
+      drop-shadow(0 0 6px rgba(197,163,107,.32));
+  }
+}
+
+/* =========================================
+   APP LAYOUT
+========================================= */
+
+.app-view {
+  width:100%;
+  margin:0;
+  padding:
+    10px
+    max(12px,env(safe-area-inset-right))
+    max(30px,env(safe-area-inset-bottom))
+    max(12px,env(safe-area-inset-left));
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:var(--page-gap);
+}
+
+.app-card,
+.app-statement {
+  width:100%;
+  min-width:0;
+  margin:0;
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:var(--surface);
+  box-shadow:var(--shadow);
+}
+
+.app-card {
+  padding:18px;
+}
+
+.app-card-dark {
+  background:
+    radial-gradient(
+      circle at 90% 0,
+      rgba(197,163,107,.10),
+      transparent 42%
+    ),
+    var(--surface);
+}
+
+/* =========================================
+   TYPOGRAPHY
+========================================= */
+
+.section-label,
+.eyebrow {
+  display:block;
+  margin:0 0 9px;
+  color:var(--gold);
+  font-size:10px;
+  font-weight:850;
+  line-height:1.35;
+  letter-spacing:2.1px;
+  text-transform:uppercase;
+}
+
+.section-heading {
+  margin:0;
+  color:var(--ivory);
+  font-family:var(--heading-font);
+  font-size:clamp(28px,8.5vw,39px);
+  font-weight:800;
+  line-height:1.08;
+  letter-spacing:-1px;
+  overflow-wrap:anywhere;
+}
+
+.section-intro {
+  margin:14px 0 0;
+  color:var(--muted);
+  font-size:15px;
+  line-height:1.7;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.app-button {
+  min-height:50px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  margin-top:18px;
+  padding:13px 19px;
+  border:1px solid var(--gold);
+  border-radius:999px;
+  background:var(--gold);
+  color:var(--background);
+  font-size:11px;
+  font-weight:850;
+  line-height:1.15;
+  letter-spacing:1px;
+  text-align:center;
+  text-transform:uppercase;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+
+.app-button.secondary {
+  color:var(--gold-light);
+  background:transparent;
+  border-color:var(--line-strong);
+}
+
+.app-button:active {
+  transform:scale(.97);
+}
+
+.button-group {
+  display:grid;
+  grid-template-columns:1fr;
+  gap:10px;
+  margin-top:4px;
+}
+
+.button-group .app-button {
+  width:100%;
+  margin-top:10px;
+}
+
+/* =========================================
+   HERO
+========================================= */
+
+.dekzairen-hero {
+  position:relative;
+  min-height:min(680px,88svh);
+  padding:0;
+  isolation:isolate;
+  background:var(--surface-deep);
+}
+
+.hero-background {
+  position:absolute;
+  inset:0;
+  z-index:-3;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  filter:saturate(.72) contrast(1.05);
+}
+
+.dekzairen-hero::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  background:linear-gradient(
+    to top,
+    rgba(23,23,21,1) 3%,
+    rgba(23,23,21,.97) 32%,
+    rgba(23,23,21,.71) 62%,
+    rgba(23,23,21,.25) 100%
+  );
+}
+
+.dekzairen-hero::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:radial-gradient(
+    circle at 84% 12%,
+    rgba(197,163,107,.22),
+    transparent 37%
+  );
+}
+
+.hero-content {
+  min-height:min(680px,88svh);
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  padding:26px 20px 24px;
+}
+
+.hero-logo {
+  width:180px;
+  max-height:82px;
+  object-fit:contain;
+  object-position:left center;
+  margin:0 0 18px;
+}
+
+.hero-kicker {
+  margin:0 0 10px;
+  color:var(--gold);
+  font-size:10px;
+  font-weight:850;
+  letter-spacing:2.2px;
+  text-transform:uppercase;
+}
+
+.dekzairen-hero h1 {
+  margin:0;
+  color:var(--ivory);
+  font-family:var(--heading-font);
+  font-size:clamp(42px,12vw,65px);
+  font-weight:850;
+  line-height:.94;
+  letter-spacing:-1.7px;
+}
+
+.dekzairen-hero h1 span {
+  display:block;
+  color:var(--gold-light);
+}
+
+.hero-tagline {
+  margin:15px 0 0;
+  color:var(--gold-light);
+  font-family:var(--editorial-font);
+  font-size:21px;
+  font-style:italic;
+  line-height:1.35;
+}
+
+.hero-description {
+  margin:13px 0 0;
+  color:#ddd6ca;
+  font-size:14px;
+  line-height:1.62;
+}
+
+.hero-publisher {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  margin-top:17px;
+  color:var(--muted);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.3px;
+  text-transform:uppercase;
+}
+
+.hero-publisher img {
+  width:34px;
+  height:34px;
+  object-fit:contain;
+}
+
+/* =========================================
+   ANNOUNCEMENT
+========================================= */
+
+.app-statement {
+  padding:25px 20px;
+  text-align:center;
+  background:linear-gradient(135deg,#25241f,#302e28);
+}
+
+.app-statement p {
+  margin:0 0 8px;
+  color:var(--gold);
+  font-size:9px;
+  font-weight:850;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.app-statement h2 {
+  margin:0;
+  color:var(--ivory);
+  font-family:var(--heading-font);
+  font-size:25px;
+  font-weight:800;
+  line-height:1.14;
+}
+
+/* =========================================
+   MONTHLY SCHEDULE
+========================================= */
+
+.schedule-grid {
+  display:grid;
+  grid-template-columns:1fr;
+  gap:10px;
+  margin-top:18px;
+}
+
+.schedule-item {
+  padding:16px;
+  border:1px solid var(--line);
+  border-inline-start:3px solid var(--gold);
+  border-radius:13px;
+  background:var(--background);
+}
+
+.schedule-item span {
+  display:block;
+  margin-bottom:7px;
+  color:var(--gold);
+  font-size:8px;
+  font-weight:850;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+}
+
+.schedule-item strong {
+  display:block;
+  color:var(--text-soft);
+  font-size:13px;
+  line-height:1.55;
+}
+
+/* =========================================
+   COVER
+========================================= */
+
+.cover-card {
+  padding:0;
+  background:
+    radial-gradient(
+      circle at 85% 12%,
+      rgba(197,163,107,.12),
+      transparent 38%
+    ),
+    var(--surface-deep);
+}
+
+.cover-area {
+  padding:18px 18px 0;
+}
+
+.cover-frame {
+  max-width:350px;
+  margin:0 auto;
+  padding:7px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--background);
+  box-shadow:0 20px 32px rgba(0,0,0,.40);
+}
+
+.cover-frame img {
+  border-radius:7px;
+  cursor:zoom-in;
+}
+
+.cover-copy {
+  padding:20px 18px 22px;
+  text-align:center;
+}
+
+.cover-copy h2 {
+  margin:0;
+  color:var(--gold-light);
+  font-family:var(--editorial-font);
+  font-size:24px;
+  font-weight:600;
+}
+
+.cover-copy p {
+  margin:8px 0 0;
+  color:var(--muted);
+  font-size:9px;
+  font-weight:850;
+  letter-spacing:1.6px;
+  text-transform:uppercase;
+}
+
+.cover-controls {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px;
+  padding:0 18px 20px;
+}
+
+.cover-button {
+  min-height:43px;
+  border:1px solid var(--line-strong);
+  border-radius:999px;
+  background:transparent;
+  color:var(--gold-light);
+  font-size:10px;
+  font-weight:850;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  cursor:pointer;
+}
+
+.cover-button.active {
+  background:var(--gold);
+  color:var(--background);
+}
+
+/* =========================================
+   RELEASES
+========================================= */
+
+.release-grid {
+  display:grid;
+  grid-template-columns:1fr;
+  gap:12px;
+  margin-top:19px;
+}
+
+.release-card {
+  padding:18px;
+  border:1px solid var(--line);
+  border-radius:var(--small-radius);
+  background:var(--background);
+}
+
+.release-status {
+  display:inline-block;
+  margin-bottom:12px;
+  padding:7px 10px;
+  border-radius:999px;
+  background:var(--gold);
+  color:var(--background);
+  font-size:8px;
+  font-weight:850;
+  letter-spacing:1.1px;
+  text-transform:uppercase;
+}
+
+.release-status.upcoming {
+  color:var(--gold-light);
+  background:transparent;
+  border:1px solid var(--line-strong);
+}
+
+.release-card h3 {
+  margin:0;
+  color:var(--ivory);
+  font-family:var(--heading-font);
+  font-size:23px;
+  font-weight:800;
+  line-height:1.15;
+}
+
+.release-card > p {
+  margin:13px 0 0;
+  color:var(--text-soft);
+  font-size:14px;
+  line-height:1.72;
+}
+
+.release-specs {
+  display:grid;
+  grid-template-columns:1fr;
+  gap:10px;
+  margin-top:17px;
+}
+
+.release-spec {
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:var(--surface);
+}
+
+.release-spec span {
+  display:block;
+  color:var(--gold);
+  font-size:8px;
+  font-weight:850;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+}
+
+.release-spec strong {
+  display:block;
+  margin-top:5px;
+  color:var(--text-soft);
+  font-size:12px;
+  line-height:1.45;
+}
+
+.release-action {
+  width:100%;
+  min-height:48px;
+  margin-top:17px;
+  border:1px solid var(--line-strong);
+  border-radius:999px;
+  background:transparent;
+  color:var(--gold-light);
+  font-size:10px;
+  font-weight:850;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+.release-action.available {
+  background:var(--gold);
+  color:var(--background);
+}
+
+.release-note {
+  display:block;
+  margin-top:10px;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.6;
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.page-navigation {
+  padding:18px;
+  border:1px solid var(--line);
+  border-radius:var(--small-radius);
+  background:var(--background);
+}
+
+.page-navigation h3 {
+  margin:0 0 9px;
+  color:var(--gold);
+  font-size:10px;
+  font-weight:850;
+  letter-spacing:1.8px;
+  text-transform:uppercase;
+}
+
+.page-navigation a {
+  min-height:44px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 0;
+  border-bottom:1px solid rgba(197,163,107,.15);
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.4;
+}
+
+.page-navigation a:last-child {
+  border-bottom:0;
+}
+
+.page-navigation a::after {
+  content:"›";
+  margin-inline-start:auto;
+  color:var(--gold);
+  font-size:20px;
+}
+
+/* =========================================
+   EDITORIAL SECTIONS
+========================================= */
+
+.editorial-section {
+  scroll-margin-top:12px;
+}
+
+.editorial-section + .editorial-section {
+  margin-top:38px;
+}
+
+.article-number {
+  display:block;
+  margin-bottom:10px;
+  color:var(--gold);
+  font-size:9px;
+  font-weight:850;
+  letter-spacing:1.7px;
+  text-transform:uppercase;
+}
+
+.editorial-section h2 {
+  margin:0 0 15px;
+  color:var(--gold-light);
+  font-family:var(--heading-font);
+  font-size:27px;
+  font-weight:800;
+  line-height:1.17;
+}
+
+.editorial-section h3 {
+  margin:30px 0 13px;
+  color:var(--gold-light);
+  font-family:var(--heading-font);
+  font-size:21px;
+  font-weight:800;
+  line-height:1.25;
+}
+
+.editorial-section p {
+  margin:0 0 17px;
+  color:var(--text-soft);
+  font-size:15px;
+  line-height:1.82;
+}
+
+.editorial-section p:last-child {
+  margin-bottom:0;
+}
+
+.editorial-section strong {
+  color:var(--ivory);
+  font-weight:750;
+}
+
+.editorial-dark,
+.editorial-gold {
+  margin-right:-18px;
+  margin-left:-18px;
+  padding:25px 18px;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+
+.editorial-dark {
+  background:
+    radial-gradient(
+      circle at 88% 7%,
+      rgba(197,163,107,.11),
+      transparent 37%
+    ),
+    linear-gradient(145deg,#302e28,#1a1a18);
+}
+
+.editorial-gold {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(197,163,107,.12),
+      rgba(197,163,107,.03)
+    );
+  border-color:var(--line-strong);
+}
+
+/* =========================================
+   CADENCE QUOTE
+========================================= */
+
+.cadence {
+  display:grid;
+  gap:10px;
+  margin:23px 0;
+  padding:18px;
+  border-inline-start:3px solid var(--gold);
+  border-radius:12px;
+  background:rgba(197,163,107,.08);
+}
+
+.cadence span {
+  color:var(--gold-light);
+  font-family:var(--editorial-font);
+  font-size:18px;
+  font-style:italic;
+  line-height:1.45;
+}
+
+/* =========================================
+   SIX CURRENTS
+========================================= */
+
+.currents-grid {
+  display:grid;
+  grid-template-columns:1fr;
+  gap:10px;
+  margin-top:18px;
+}
+
+.current-card {
+  padding:18px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:var(--background);
+}
+
+.current-card span {
+  display:block;
+  margin-bottom:9px;
+  color:var(--gold);
+  font-family:var(--editorial-font);
+  font-size:24px;
+}
+
+.current-card h3 {
+  margin:0;
+  color:var(--ivory);
+  font-size:17px;
+  font-weight:800;
+}
+
+.current-card p {
+  margin:9px 0 0;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+}
+
+/* =========================================
+   PUBLISHING
+========================================= */
+
+.publisher-lockup {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:21px;
+  margin-top:22px;
+  padding:20px;
+  border:1px solid var(--line);
+  border-radius:var(--small-radius);
+  background:var(--background);
+}
+
+.publisher-lockup img {
+  width:96px;
+  max-height:66px;
+  object-fit:contain;
+}
+
+.publisher-lockup img.publisher-emblem {
+  width:64px;
+  height:64px;
+}
+
+.publisher-divider {
+  width:1px;
+  height:51px;
+  background:var(--line-strong);
+}
+
+.publisher-note {
+  margin:17px 0 0;
+  color:var(--text-soft);
+  font-size:13px;
+  line-height:1.75;
+  text-align:center;
+}
+
+/* =========================================
+   CLOSING
+========================================= */
+
+.closing-card {
+  padding:29px 20px;
+  text-align:center;
+  background:
+    radial-gradient(
+      circle at 50% 110%,
+      rgba(197,163,107,.17),
+      transparent 55%
+    ),
+    var(--surface);
+}
+
+.closing-card h2 {
+  margin:9px 0 0;
+  color:var(--ivory);
+  font-family:var(--editorial-font);
+  font-size:27px;
+  font-weight:600;
+  line-height:1.4;
+}
+
+.closing-card p {
+  margin:14px 0 0;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+}
+
+.app-motto {
+  display:block;
+  margin-top:18px;
+  color:var(--gold);
+  font-size:9px;
+  font-weight:850;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+/* =========================================
+   LIGHTBOX
+========================================= */
+
+.lightbox {
+  position:fixed;
+  inset:0;
+  z-index:5000;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:22px;
+  background:rgba(0,0,0,.96);
+}
+
+.lightbox.open {
+  display:flex;
+}
+
+.lightbox img {
+  max-width:94vw;
+  max-height:86vh;
+  object-fit:contain;
+  border:1px solid var(--line-strong);
+}
+
+.lightbox-close {
+  position:absolute;
+  top:max(16px,env(safe-area-inset-top));
+  right:16px;
+  min-height:42px;
+  padding:9px 16px;
+  border:0;
+  border-radius:999px;
+  background:var(--gold);
+  color:var(--background);
+  font-size:10px;
+  font-weight:850;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+/* =========================================
+   GOOGLE TRANSLATE
+========================================= */
+
+#google_translate_element {
+  position:fixed !important;
+  top:-10000px !important;
+  left:-10000px !important;
+  width:1px !important;
+  height:1px !important;
+  max-width:1px !important;
+  max-height:1px !important;
+  overflow:hidden !important;
+  opacity:0 !important;
+  visibility:hidden !important;
+  pointer-events:none !important;
+  z-index:-1 !important;
+}
+
+.goog-te-banner-frame,
+iframe.goog-te-banner-frame,
+.goog-te-menu-frame,
+iframe.goog-te-menu-frame,
+.goog-te-balloon-frame,
+iframe.goog-te-balloon-frame,
+#goog-gt-tt,
+.goog-te-tooltip-container,
+.goog-tooltip,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-ORHb,
+.VIpgJd-ZVi9od-ORHb-KE6vqe,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+body > .skiptranslate {
+  display:none !important;
+  visibility:hidden !important;
+  opacity:0 !important;
+  pointer-events:none !important;
+}
+
+.goog-text-highlight {
+  background:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
+  color:inherit !important;
+}
+
+html,
+html.translated-ltr,
+html.translated-rtl,
+body,
+body.translated-ltr,
+body.translated-rtl {
+  top:0 !important;
+  margin-top:0 !important;
+  padding-top:0 !important;
+}
+
+/* =========================================
+   RTL
+========================================= */
+
+html[dir="rtl"] body {
+  direction:rtl;
+  text-align:right;
+  line-height:1.68;
+}
+
+html[dir="rtl"] .hero-content {
+  align-items:flex-start;
+}
+
+html[dir="rtl"] .hero-logo {
+  object-position:right center;
+  margin-right:0;
+  margin-left:auto;
+}
+
+html[dir="rtl"] .page-navigation a::after {
+  transform:scaleX(-1);
+}
+
+html[dir="rtl"] .section-label,
+html[dir="rtl"] .eyebrow,
+html[dir="rtl"] .hero-kicker,
+html[dir="rtl"] .article-number {
+  letter-spacing:.8px;
+}
+
+html[dir="rtl"] .dekzairen-hero h1,
+html[dir="rtl"] .section-heading,
+html[dir="rtl"] .editorial-section h2 {
+  letter-spacing:0;
+  line-height:1.18;
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media(max-width:350px) {
+  :root {
+    --page-gap:11px;
+  }
+
+  .app-view {
+    padding-right:max(9px,env(safe-area-inset-right));
+    padding-left:max(9px,env(safe-area-inset-left));
+  }
+
+  .app-card {
+    padding:15px;
+  }
+
+  .dekzairen-hero,
+  .hero-content {
+    min-height:min(620px,87svh);
+  }
+
+  .hero-content {
+    padding:22px 16px 20px;
+  }
+
+  .hero-logo {
+    width:150px;
+  }
+
+  .dekzairen-hero h1 {
+    font-size:36px;
+  }
+
+  .hero-tagline {
+    font-size:18px;
+  }
+
+  .editorial-section h2 {
+    font-size:23px;
+  }
+
+  .editorial-section p {
+    font-size:14px;
+  }
+
+  .publisher-lockup {
+    gap:13px;
+  }
+
+  .publisher-lockup img {
+    width:76px;
+  }
+
+  .publisher-lockup img.publisher-emblem {
+    width:50px;
+    height:50px;
+  }
+}
+
+/* =========================================
+   LANDSCAPE
+========================================= */
+
+@media(orientation:landscape) and (max-height:600px) {
+  .dekzairen-hero,
+  .hero-content {
+    min-height:510px;
+  }
+
+  .hero-content {
+    padding:21px 19px;
+  }
+
+  .hero-logo {
+    width:145px;
+    margin-bottom:11px;
+  }
+
+  .dekzairen-hero h1 {
+    font-size:clamp(38px,7vw,56px);
+  }
+
+  .hero-description {
+    max-width:590px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media(prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior:auto !important;
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div
+  id="google_translate_element"
+  aria-hidden="true"
+></div>
+
+<main class="app-view">
+
+<!-- ========================================
+     HERO
+========================================= -->
+
+<header class="app-card dekzairen-hero">
+
+  <img
+    class="hero-background"
+    src="https://www.phrinusomyis.com/dekzairen-mirror-house-november-2026-cover-1.jpg"
+    alt=""
+    loading="eager"
+    fetchpriority="high"
+  >
+
+  <div class="hero-content">
+
+    <img
+      class="hero-logo"
+      src="https://www.phrinusomyis.com/dekzairen-logo.png"
+      alt="DEKZAIREN"
+      loading="eager"
+    >
+
+    <p class="hero-kicker">
+      <span class="dekzairen-spectrum">DEKZAIREN™</span>
+      The World Current
+    </p>
+
+    <h1>
+      Mirror
+      <span>House</span>
+    </h1>
+
+    <p class="hero-tagline">
+      The world, without pause.
+    </p>
+
+    <p class="hero-description">
+      DEKZAIREN™ is an independent international media and
+      editorial organisation established in 2010. MIRROR HOUSE
+      is its monthly international magazine, presenting
+      headlines, featured stories, interviews, articles and
+      photography across six currents.
+    </p>
+
+    <div class="hero-publisher">
+
+      <img
+        src="https://www.phrinusomyis.com/phrinusomyis_logo.png"
+        alt="PHRINUSOMYIS"
+      >
+
+      <span>
+        MIRROR HOUSE published under PHRINUSOMYIS™
+      </span>
+
+    </div>
+
+    <div class="button-group">
+
+      <button
+        class="app-button"
+        type="button"
+        data-scroll-target="editions"
+      >
+        Explore Editions
+      </button>
+
+      <button
+        class="app-button secondary"
+        type="button"
+        data-scroll-target="world-current"
+      >
+        Read The World Current
+      </button>
+
+    </div>
+
+  </div>
+
+</header>
+
+<!-- ========================================
+     MONTHLY STATEMENT
+========================================= -->
+
+<section class="app-statement">
+
+  <p>
+    MIRROR HOUSE · Monthly International Magazine
+  </p>
+
+  <h2>
+    Monthly editions released from the 19th to the 28th.
+  </h2>
+
+</section>
+
+<!-- ========================================
+     RELEASE SCHEDULE
+========================================= -->
+
+<section class="app-card app-card-dark">
+
+  <span class="section-label">
+    Edition Access Model
+  </span>
+
+  <h2 class="section-heading">
+    Free digital editions before the paid publication cycle.
+  </h2>
+
+  <div class="schedule-grid">
+
+    <div class="schedule-item">
+      <span>Monthly Release Window</span>
+      <strong>19th to 28th of every month</strong>
+    </div>
+
+    <div class="schedule-item">
+      <span>November 2026</span>
+      <strong>Free PDF from 28 to 30 November · No hard copy</strong>
+    </div>
+
+    <div class="schedule-item">
+      <span>December 2026</span>
+      <strong>Free PDF from 19 to 20 December · Paid hard copy opens</strong>
+    </div>
+
+    <div class="schedule-item">
+      <span>From January 2027</span>
+      <strong>Paid PDF and print editions · 21 languages</strong>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ========================================
+     COVER
+========================================= -->
+
+<section
+  class="app-card cover-card"
+  id="editions"
+>
+
+  <div class="cover-area">
+
+    <div class="cover-frame">
+
+      <img
+        id="activeCover"
+        src="https://www.phrinusomyis.com/dekzairen-mirror-house-november-2026-cover-1.jpg"
+        alt="MIRROR HOUSE November 2026 Cover 01"
+        loading="eager"
+      >
+
+    </div>
+
+  </div>
+
+  <div class="cover-copy">
+
+    <h2 id="coverTitle">
+      MIRROR HOUSE — Cover 01
+    </h2>
+
+    <p id="coverMeta">
+      November 2026 · Issue 001 · Free PDF
+    </p>
+
+  </div>
+
+  <div class="cover-controls">
+
+    <button
+      class="cover-button active"
+      type="button"
+      data-cover="0"
+    >
+      Cover 01
+    </button>
+
+    <button
+      class="cover-button"
+      type="button"
+      data-cover="1"
+    >
+      Cover 02
+    </button>
+
+  </div>
+
+</section>
+
+<!-- ========================================
+     EDITION RELEASES
+========================================= -->
+
+<section class="app-card app-card-dark">
+
+  <span class="section-label">
+    MIRROR HOUSE Editions
+  </span>
+
+  <h2 class="section-heading">
+    November and December 2026.
+  </h2>
+
+  <p class="section-intro">
+    The opening monthly editions of MIRROR HOUSE, published
+    by DEKZAIREN™ under PHRINUSOMYIS™.
+  </p>
+
+  <div class="release-grid">
+
+    <article class="release-card">
+
+      <span
+        class="release-status upcoming"
+        id="novemberStatus"
+      >
+        November 2026 · Issue 001
+      </span>
+
+      <h3>
+        November 2026 Edition
+      </h3>
+
+      <p>
+        Presented from 26 November 2026, with free digital
+        PDF access from 28 to 30 November 2026. No hard copy
+        is issued in November 2026.
+      </p>
+
+      <div class="release-specs">
+
+        <div class="release-spec">
+          <span>Presentation</span>
+          <strong>From 26 November 2026</strong>
+        </div>
+
+        <div class="release-spec">
+          <span>Free PDF</span>
+          <strong>28 to 30 November 2026</strong>
+        </div>
+
+        <div class="release-spec">
+          <span>Print Edition</span>
+          <strong>Not available in November</strong>
+        </div>
+
+      </div>
+
+      <div id="novemberAction">
+
+        <button
+          class="release-action"
+          type="button"
+          disabled
+        >
+          Available 28 November 2026
+        </button>
+
+        <span class="release-note">
+          Free digital PDF access during the stated release window.
+        </span>
+
+      </div>
+
+    </article>
+
+    <article class="release-card">
+
+      <span
+        class="release-status upcoming"
+        id="decemberStatus"
+      >
+        December 2026 · Free PDF
+      </span>
+
+      <h3>
+        December 2026 Edition
+      </h3>
+
+      <p>
+        Free digital PDF access is available from 19 to
+        20 December 2026. Ten languages are available in
+        December before expansion to 21 languages in January 2027.
+      </p>
+
+      <div class="release-specs">
+
+        <div class="release-spec">
+          <span>Free PDF</span>
+          <strong>19 to 20 December 2026</strong>
+        </div>
+
+        <div class="release-spec">
+          <span>Languages</span>
+          <strong>10 in December · 21 from January</strong>
+        </div>
+
+        <div class="release-spec">
+          <span>From January 2027</span>
+          <strong>Paid PDF and print editions</strong>
+        </div>
+
+      </div>
+
+      <div id="decemberAction">
+
+        <button
+          class="release-action"
+          type="button"
+          disabled
+        >
+          Available 19 December 2026
+        </button>
+
+        <span class="release-note">
+          Free digital PDF access during the stated release window.
+        </span>
+
+      </div>
+
+    </article>
+
+    <article class="release-card">
+
+      <span class="release-status upcoming">
+        Hard Copy · December 2026
+      </span>
+
+      <h3>
+        Expanded Print Edition
+      </h3>
+
+      <p>
+        Paid hard copies open in December 2026 with expanded
+        content beyond the PDF, including more pages and
+        exclusive physical material.
+      </p>
+
+      <div class="release-specs">
+
+        <div class="release-spec">
+          <span>Availability</span>
+          <strong>December 2026</strong>
+        </div>
+
+        <div class="release-spec">
+          <span>Content</span>
+          <strong>Expanded beyond the digital PDF</strong>
+        </div>
+
+        <div class="release-spec">
+          <span>Delivery</span>
+          <strong>Direct-to-destination shipping</strong>
+        </div>
+
+      </div>
+
+      <button
+        class="release-action"
+        type="button"
+        disabled
+      >
+        Hard Copy Available December 2026
+      </button>
+
+      <span class="release-note">
+        Pricing is announced at launch.
+      </span>
+
+    </article>
+
+  </div>
+
+</section>
+
+<!-- ========================================
+     PAGE NAVIGATION
+========================================= -->
+
+<section class="app-card">
+
+  <span class="section-label">
+    Inside DEKZAIREN™
+  </span>
+
+  <h2 class="section-heading">
+    The organisation and its monthly magazine.
+  </h2>
+
+  <div class="page-navigation">
+
+    <h3>
+      On This Page
+    </h3>
+
+    <a href="#world-current">
+      DEKZAIREN™ · The World Current
+    </a>
+
+    <a href="#mirror-house">
+      MIRROR HOUSE
+    </a>
+
+    <a href="#currents">
+      Six Currents
+    </a>
+
+    <a href="#publishing">
+      Institutional Publishing
+    </a>
+
+  </div>
+
+</section>
+
+<!-- ========================================
+     EDITORIAL CONTENT
+========================================= -->
+
+<article class="app-card">
+
+<!-- THE WORLD CURRENT -->
+
+<section
+  class="editorial-section"
+  id="world-current"
+>
+
+  <span class="article-number">
+    DEKZAIREN™ · The World Current
+  </span>
+
+  <h2>
+    The world does not exist in one category.
+  </h2>
+
+  <p>
+    It moves through nations and communities, institutions
+    and individuals, culture and belief, business and creativity,
+    sport and achievement, science and technology, the familiar
+    and the unknown.
+  </p>
+
+  <p>
+    Every part of it can tell us something about the time in
+    which we live. <strong>DEKZAIREN™ exists within that wider
+    world.</strong>
+  </p>
+
+  <p>
+    As an independent international media and editorial
+    organisation, DEKZAIREN™ works across journalism,
+    publishing, editorial development, photography, visual
+    storytelling and related media activities.
+  </p>
+
+  <p>
+    Its perspective is international because the world itself
+    is connected.
+  </p>
+
+  <div class="cadence">
+    <span>A decision in one place can change lives somewhere else.</span>
+    <span>An idea can cross borders.</span>
+    <span>A discovery can alter what is possible.</span>
+    <span>A cultural expression can speak for a generation.</span>
+    <span>Music can travel further than language.</span>
+    <span>Sport can turn seconds into history.</span>
+    <span>Moments become memory.</span>
+  </div>
+
+  <p>
+    These are not separate worlds. They are currents within
+    the same one.
+  </p>
+
+  <h3>
+    What Matters
+  </h3>
+
+  <p>
+    There is more information available than any person could
+    ever consume. More headlines do not necessarily create
+    greater understanding. DEKZAIREN™ is concerned with the
+    difference.
+  </p>
+
+  <div class="cadence">
+    <span>The difference between what attracts attention and what deserves it.</span>
+    <span>Between knowing that something happened and understanding what it means.</span>
+    <span>Between seeing a person and understanding the journey behind what they achieved.</span>
+    <span>Between watching the present pass and recognising what may remain.</span>
+  </div>
+
+  <p>
+    That is where editorial judgement begins. The event and
+    its consequence. The achievement and what stood behind it.
+    The idea and what it could change. The story and the wider
+    world surrounding it.
+  </p>
+
+  <h3>
+    Across the World
+  </h3>
+
+  <p>
+    International does not mean treating every place as though
+    it were the same. The world is made meaningful by its
+    differences: histories, traditions, beliefs, ambitions,
+    experiences and ways of understanding progress.
+  </p>
+
+  <p>
+    DEKZAIREN™ approaches that world without reducing it to
+    a single subject or perspective. Its work can move from
+    international affairs to culture, from business to music,
+    from sport to science, and from innovation to contemporary life.
+  </p>
+
+  <h3>
+    More Than One Form
+  </h3>
+
+  <p>
+    Not every story belongs in the same format. Some require
+    reporting. Some require conversation. Some require
+    photography. Some become interviews, profiles or long-form
+    features.
+  </p>
+
+  <p>
+    The organisation is larger than a single magazine, project,
+    subject or publication schedule. The form can change.
+    The editorial foundation remains.
+  </p>
+
+  <h3>
+    The Current
+  </h3>
+
+  <p>
+    To be current is not simply to be new. A current moves,
+    travels and connects one place to another. It can begin
+    quietly and become powerful enough to change everything
+    around it.
+  </p>
+
+  <div class="cadence">
+    <span>Ideas become movements.</span>
+    <span>Discoveries become ordinary life.</span>
+    <span>Creative expression becomes culture.</span>
+    <span>Competition becomes history.</span>
+    <span>Decisions become consequences.</span>
+    <span>Individuals become influences.</span>
+  </div>
+
+  <p>
+    The work of DEKZAIREN™ is situated within that movement.
+    Not outside the world looking in. Within it.
+  </p>
+
+  <p>
+    <strong>
+      The world is still becoming. We are there while it does.
+    </strong>
+  </p>
+
+</section>
+
+<!-- MIRROR HOUSE -->
+
+<section
+  class="editorial-section editorial-dark"
+  id="mirror-house"
+>
+
+  <span class="article-number">
+    MIRROR HOUSE · Monthly International Magazine
+  </span>
+
+  <h2>
+    The world does not stop when a month ends.
+  </h2>
+
+  <div class="cadence">
+    <span>Events continue.</span>
+    <span>Ideas develop.</span>
+    <span>People achieve.</span>
+    <span>Industries move.</span>
+    <span>Cultures evolve.</span>
+    <span>Competitions are decided.</span>
+    <span>New questions emerge.</span>
+  </div>
+
+  <p>
+    Every month leaves behind people, events, photographs,
+    achievements and stories that belong to that particular
+    moment. MIRROR HOUSE is where DEKZAIREN™ brings a
+    considered selection of them together.
+  </p>
+
+  <p>
+    MIRROR HOUSE is an international monthly magazine of
+    DEKZAIREN™, bringing together headlines, featured stories,
+    interviews, articles, photography and editorial coverage
+    through six defined currents.
+  </p>
+
+  <h3>
+    Six Currents. One Monthly Edition.
+  </h3>
+
+  <p>
+    The six currents give MIRROR HOUSE its editorial structure.
+    They do not define the complete scope of DEKZAIREN™.
+  </p>
+
+  <p>
+    MIRROR HOUSE has a particular role: to return every month
+    with another considered view of a world that has continued
+    moving since the edition before it.
+  </p>
+
+  <p>
+    One edition belongs to one moment. Then another month
+    arrives. Another cover. Another selection. Another set of
+    people, events, ideas, photographs and achievements enters
+    the record.
+  </p>
+
+  <p>
+    Over time, individual editions become something larger.
+    What begins as current becomes an archive.
+  </p>
+
+  <p>
+    DEKZAIREN™ publishes MIRROR HOUSE under PHRINUSOMYIS™.
+    DEKZAIREN™ remains the independent international media and
+    editorial organisation; MIRROR HOUSE remains its monthly
+    magazine; PHRINUSOMYIS™ remains the separate organisation
+    under which the magazine is published.
+  </p>
+
+  <p>
+    <strong>The month ends. The world does not.</strong>
+  </p>
+
+</section>
+
+</article>
+
+<!-- ========================================
+     SIX CURRENTS
+========================================= -->
+
+<section
+  class="app-card app-card-dark"
+  id="currents"
+>
+
+  <span class="section-label">
+    MIRROR HOUSE · Six Currents
+  </span>
+
+  <h2 class="section-heading">
+    Six currents. One monthly edition.
+  </h2>
+
+  <p class="section-intro">
+    Headlines, featured stories, interviews, articles,
+    photography and editorial coverage across six defined
+    areas of contemporary life.
+  </p>
+
+  <div class="currents-grid">
+
+    <article class="current-card">
+      <span>01</span>
+      <h3>World Affairs</h3>
+      <p>
+        Decisions, developments and turning points influencing
+        nations and the international landscape.
+      </p>
+    </article>
+
+    <article class="current-card">
+      <span>02</span>
+      <h3>Business</h3>
+      <p>
+        Enterprise, markets, leadership and ideas transforming
+        industries and economic life.
+      </p>
+    </article>
+
+    <article class="current-card">
+      <span>03</span>
+      <h3>Sport</h3>
+      <p>
+        Competition, performance, sporting achievement and
+        the people shaping the world of sport.
+      </p>
+    </article>
+
+    <article class="current-card">
+      <span>04</span>
+      <h3>Culture</h3>
+      <p>
+        Expressions, traditions, creative movements and
+        cultural moments shaping how people live.
+      </p>
+    </article>
+
+    <article class="current-card">
+      <span>05</span>
+      <h3>Innovation</h3>
+      <p>
+        New thinking, discoveries and advances changing what
+        is possible across different fields.
+      </p>
+    </article>
+
+    <article class="current-card">
+      <span>06</span>
+      <h3>Contemporary Life</h3>
+      <p>
+        People, places, ideas and experiences revealing the
+        character of the present age.
+      </p>
+    </article>
+
+  </div>
+
+</section>
+
+<!-- ========================================
+     PUBLISHING
+========================================= -->
+
+<section
+  class="app-card"
+  id="publishing"
+>
+
+  <span class="section-label">
+    Institutional Publishing
+  </span>
+
+  <h2 class="section-heading">
+    MIRROR HOUSE published under PHRINUSOMYIS™.
+  </h2>
+
+  <p class="section-intro">
+    DEKZAIREN™ is an independent international media and
+    editorial organisation. Its monthly international magazine,
+    MIRROR HOUSE, is published under PHRINUSOMYIS™, an
+    independent international sports organisation.
+  </p>
+
+  <div class="publisher-lockup">
+
+    <img
+      src="https://www.phrinusomyis.com/dekzairen-logo.png"
+      alt="DEKZAIREN"
+      loading="lazy"
+    >
+
+    <div
+      class="publisher-divider"
+      aria-hidden="true"
+    ></div>
+
+    <img
+      class="publisher-emblem"
+      src="https://www.phrinusomyis.com/phrinusomyis_logo.png"
+      alt="PHRINUSOMYIS"
+      loading="lazy"
+    >
+
+  </div>
+
+  <p class="publisher-note">
+    Monthly releases run from the 19th to the 28th.
+    November and December 2026 digital PDFs are free.
+    From January 2027, PDF and print editions are paid.
+  </p>
+
+  <div class="button-group">
+
+    <a
+      class="app-button"
+      href="https://www.phrinusomyis.com/"
+      data-app-link="internal"
+    >
+      PHRINUSOMYIS™ Official Site
+    </a>
+
+    <a
+      class="app-button secondary"
+      href="https://www.phrinusomyis.com/magazine/news"
+      data-app-link="internal"
+    >
+      Magazine Portal
+    </a>
+
+  </div>
+
+</section>
+
+<!-- ========================================
+     CLOSING
+========================================= -->
+
+<section class="app-card closing-card">
+
+  <span class="section-label">
+    <span class="dekzairen-spectrum">DEKZAIREN™</span>
+    The World Current
+  </span>
+
+  <h2>
+    The month ends.
+    <br>
+    The world does not.
+  </h2>
+
+  <p>
+    MIRROR HOUSE is the international monthly magazine of
+    DEKZAIREN™, published under PHRINUSOMYIS™.
+  </p>
+
+  <span class="app-motto">
+    The World, Without Pause.
+  </span>
+
+</section>
+
+</main>
+
+<!-- ========================================
+     LIGHTBOX
+========================================= -->
+
+<div
+  class="lightbox"
+  id="coverLightbox"
+  role="dialog"
+  aria-modal="true"
+  aria-label="MIRROR HOUSE cover preview"
+>
+
+  <button
+    class="lightbox-close"
+    id="closeLightbox"
+    type="button"
+  >
+    Close
+  </button>
+
+  <img
+    id="lightboxImage"
+    src=""
+    alt="MIRROR HOUSE cover preview"
+  >
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  const reducedMotion =
+    window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+
+  /* ======================================
+     WITHIN-PAGE SCROLLING
+  ====================================== */
+
+  document
+    .querySelectorAll("[data-scroll-target]")
+    .forEach(function (control) {
+
+      control.addEventListener(
+        "click",
+        function () {
+
+          const target =
+            document.getElementById(
+              control.dataset.scrollTarget
+            );
+
+          if (!target) {
+            return;
+          }
+
+          target.scrollIntoView({
+            behavior:
+              reducedMotion.matches
+                ? "auto"
+                : "smooth",
+
+            block:"start"
+          });
+
+        }
+      );
+
+    });
+
+  /* ======================================
+     INTERNAL LINKS
+  ====================================== */
+
+  document
+    .querySelectorAll(
+      'a[data-app-link="internal"]'
+    )
+    .forEach(function (link) {
+
+      link.addEventListener(
+        "click",
+        function () {
+
+          try {
+
+            sessionStorage.setItem(
+              "phrinusomyis_last_internal_page",
+              link.href
+            );
+
+          } catch (error) {
+            /* Storage is optional. */
+          }
+
+        }
+      );
+
+    });
+
+  /* ======================================
+     COVER SWITCHING
+  ====================================== */
+
+  const covers = [
+    {
+      src:
+        "https://www.phrinusomyis.com/dekzairen-mirror-house-november-2026-cover-1.jpg",
+
+      title:
+        "MIRROR HOUSE — Cover 01",
+
+      meta:
+        "November 2026 · Issue 001 · Free PDF",
+
+      alt:
+        "MIRROR HOUSE November 2026 Cover 01"
+    },
+    {
+      src:
+        "https://www.phrinusomyis.com/dekzairen-mirror-house-november-2026-cover-2.jpg",
+
+      title:
+        "MIRROR HOUSE — Cover 02",
+
+      meta:
+        "November 2026 · Issue 001 · Free PDF",
+
+      alt:
+        "MIRROR HOUSE November 2026 Cover 02"
+    }
+  ];
+
+  const activeCover =
+    document.getElementById(
+      "activeCover"
+    );
+
+  const coverTitle =
+    document.getElementById(
+      "coverTitle"
+    );
+
+  const coverMeta =
+    document.getElementById(
+      "coverMeta"
+    );
+
+  function setCover(index) {
+
+    const cover =
+      covers[index];
+
+    if (!cover) {
+      return;
+    }
+
+    activeCover.src =
+      cover.src;
+
+    activeCover.alt =
+      cover.alt;
+
+    coverTitle.textContent =
+      cover.title;
+
+    coverMeta.textContent =
+      cover.meta;
+
+    document
+      .querySelectorAll(
+        "[data-cover]"
+      )
+      .forEach(function (button) {
+
+        button.classList.toggle(
+          "active",
+          Number(
+            button.dataset.cover
+          ) === index
+        );
+
+      });
+
+  }
+
+  document
+    .querySelectorAll(
+      "[data-cover]"
+    )
+    .forEach(function (button) {
+
+      button.addEventListener(
+        "click",
+        function () {
+
+          setCover(
+            Number(
+              button.dataset.cover
+            )
+          );
+
+        }
+      );
+
+    });
+
+  /* ======================================
+     COVER LIGHTBOX
+  ====================================== */
+
+  const coverLightbox =
+    document.getElementById(
+      "coverLightbox"
+    );
+
+  const lightboxImage =
+    document.getElementById(
+      "lightboxImage"
+    );
+
+  const closeLightbox =
+    document.getElementById(
+      "closeLightbox"
+    );
+
+  function openCoverLightbox() {
+
+    lightboxImage.src =
+      activeCover.src;
+
+    lightboxImage.alt =
+      activeCover.alt;
+
+    coverLightbox.classList.add(
+      "open"
+    );
+
+    closeLightbox.focus();
+
+  }
+
+  function closeCoverPreview() {
+
+    coverLightbox.classList.remove(
+      "open"
+    );
+
+    activeCover.focus?.();
+
+  }
+
+  activeCover.addEventListener(
+    "click",
+    openCoverLightbox
+  );
+
+  closeLightbox.addEventListener(
+    "click",
+    closeCoverPreview
+  );
+
+  coverLightbox.addEventListener(
+    "click",
+    function (event) {
+
+      if (
+        event.target ===
+        coverLightbox
+      ) {
+
+        closeCoverPreview();
+
+      }
+
+    }
+  );
+
+  document.addEventListener(
+    "keydown",
+    function (event) {
+
+      if (
+        event.key === "Escape" &&
+        coverLightbox.classList.contains(
+          "open"
+        )
+      ) {
+
+        closeCoverPreview();
+
+      }
+
+    }
+  );
+
+  /* ======================================
+     RELEASE WINDOWS
+  ====================================== */
+
+  const currentDate =
+    new Date();
+
+  const novemberUnlock =
+    new Date(
+      "2026-11-28T00:00:00Z"
+    );
+
+  const decemberUnlock =
+    new Date(
+      "2026-12-19T00:00:00Z"
+    );
+
+  if (
+    currentDate >=
+    novemberUnlock
+  ) {
+
+    const novemberStatus =
+      document.getElementById(
+        "novemberStatus"
+      );
+
+    const novemberAction =
+      document.getElementById(
+        "novemberAction"
+      );
+
+    novemberStatus.classList.remove(
+      "upcoming"
+    );
+
+    novemberStatus.textContent =
+      "November 2026 · Free PDF Active";
+
+    novemberAction.innerHTML =
+      '<a class="release-action available" ' +
+      'href="https://www.phrinusomyis.com/downloads/MIRROR-HOUSE-Dekzairen-November-2026-EN.pdf" ' +
+      'download>' +
+      'Download November 2026 PDF' +
+      '</a>' +
+      '<span class="release-note">' +
+      'Free digital edition of MIRROR HOUSE.' +
+      '</span>';
+
+  }
+
+  if (
+    currentDate >=
+    decemberUnlock
+  ) {
+
+    const decemberStatus =
+      document.getElementById(
+        "decemberStatus"
+      );
+
+    const decemberAction =
+      document.getElementById(
+        "decemberAction"
+      );
+
+    decemberStatus.classList.remove(
+      "upcoming"
+    );
+
+    decemberStatus.textContent =
+      "December 2026 · Free PDF Active";
+
+    decemberAction.innerHTML =
+      '<a class="release-action available" ' +
+      'href="https://www.phrinusomyis.com/downloads/MIRROR-HOUSE-Dekzairen-December-2026-EN.pdf" ' +
+      'download>' +
+      'Download December 2026 PDF' +
+      '</a>' +
+      '<span class="release-note">' +
+      'Free digital edition of MIRROR HOUSE.' +
+      '</span>';
+
+  }
+
+  /* ======================================
+     LANGUAGE SYNCHRONISATION
+  ====================================== */
+
+  const parameters =
+    new URLSearchParams(
+      window.location.search
+    );
+
+  const DEFAULT_LANGUAGE =
+    "en";
+
+  const LANGUAGE_COOKIE =
+    "phrinusomyis_lang";
+
+  const INCLUDED_LANGUAGES =
+    "fr,es,de,ar,zh-CN,ru,pt,ja,ko,it,nl,tr,hi,id,vi,th,pl,sv,fi,da";
+
+  const SUPPORTED_LANGUAGES =
+    new Set([
+      "en",
+      "fr",
+      "es",
+      "de",
+      "ar",
+      "zh",
+      "zh-cn",
+      "ru",
+      "pt",
+      "ja",
+      "ko",
+      "it",
+      "nl",
+      "tr",
+      "hi",
+      "id",
+      "vi",
+      "th",
+      "pl",
+      "sv",
+      "fi",
+      "da"
+    ]);
+
+  const RTL_LANGUAGES =
+    new Set([
+      "ar",
+      "fa",
+      "he",
+      "ur"
+    ]);
+
+  function readCookie(name) {
+
+    const prefix =
+      name + "=";
+
+    const entry =
+      document.cookie
+        .split("; ")
+        .find(function (item) {
+
+          return (
+            item.indexOf(prefix) === 0
+          );
+
+        });
+
+    if (!entry) {
+      return "";
+    }
+
+    try {
+
+      return decodeURIComponent(
+        entry.substring(
+          prefix.length
+        )
+      );
+
+    } catch (error) {
+
+      return "";
+
+    }
+
+  }
+
+  function normaliseLanguage(
+    language
+  ) {
+
+    const value =
+      String(
+        language || ""
+      )
+        .trim()
+        .toLowerCase();
+
+    if (
+      !SUPPORTED_LANGUAGES.has(
+        value
+      )
+    ) {
+
+      return DEFAULT_LANGUAGE;
+
+    }
+
+    if (
+      value === "zh" ||
+      value === "zh-cn"
+    ) {
+
+      return "zh-CN";
+
+    }
+
+    return value;
+  }
+
+  function saveLanguage(
+    language
+  ) {
+
+    try {
+
+      document.cookie =
+        LANGUAGE_COOKIE +
+        "=" +
+        encodeURIComponent(
+          language
+        ) +
+        "; Path=/" +
+        "; Domain=.phrinusomyis.com" +
+        "; Max-Age=31536000" +
+        "; SameSite=Lax" +
+        "; Secure";
+
+    } catch (error) {
+      /* Cookie storage is optional. */
+    }
+
+  }
+
+  const URL_LANGUAGE =
+    parameters.get(
+      "lang"
+    );
+
+  const storedLanguage =
+    readCookie(
+      LANGUAGE_COOKIE
+    );
+
+  const requestedLanguage =
+    normaliseLanguage(
+      URL_LANGUAGE ||
+      storedLanguage ||
+      DEFAULT_LANGUAGE
+    );
+
+  if (URL_LANGUAGE) {
+
+    saveLanguage(
+      requestedLanguage
+    );
+
+  }
+
+  const baseLanguage =
+    requestedLanguage
+      .toLowerCase()
+      .split("-")[0];
+
+  document.documentElement.lang =
+    requestedLanguage;
+
+  document.documentElement.dir =
+    RTL_LANGUAGES.has(
+      baseLanguage
+    )
+      ? "rtl"
+      : "ltr";
+
+  /* ======================================
+     GOOGLE TRANSLATE
+  ====================================== */
+
+  function applyGoogleLanguage() {
+
+    if (
+      requestedLanguage ===
+      DEFAULT_LANGUAGE
+    ) {
+
+      return true;
+
+    }
+
+    const googleSelect =
+      document.querySelector(
+        "#google_translate_element select.goog-te-combo"
+      );
+
+    if (!googleSelect) {
+
+      return false;
+
+    }
+
+    googleSelect.value =
+      requestedLanguage;
+
+    if (
+      googleSelect.value !==
+      requestedLanguage
+    ) {
+
+      return false;
+
+    }
+
+    googleSelect.dispatchEvent(
+      new Event(
+        "change",
+        {
+          bubbles:true
+        }
+      )
+    );
+
+    return true;
+  }
+
+  let translateAttempts =
+    0;
+
+  let translateTimer =
+    null;
+
+  function waitForGoogleTranslate() {
+
+    if (
+      translateTimer !== null
+    ) {
+
+      window.clearInterval(
+        translateTimer
+      );
+
+    }
+
+    translateAttempts =
+      0;
+
+    translateTimer =
+      window.setInterval(
+        function () {
+
+          translateAttempts++;
+
+          if (
+            applyGoogleLanguage() ||
+            translateAttempts >= 40
+          ) {
+
+            window.clearInterval(
+              translateTimer
+            );
+
+            translateTimer =
+              null;
+
+          }
+
+        },
+        500
+      );
+
+  }
+
+  window.googleTranslateElementInit =
+    function () {
+
+      if (
+        !window.google ||
+        !window.google.translate ||
+        !window.google.translate.TranslateElement
+      ) {
+
+        return;
+
+      }
+
+      new window.google.translate.TranslateElement(
+        {
+          pageLanguage:
+            DEFAULT_LANGUAGE,
+
+          includedLanguages:
+            INCLUDED_LANGUAGES,
+
+          autoDisplay:
+            false
+        },
+
+        "google_translate_element"
+      );
+
+      if (
+        requestedLanguage !==
+        DEFAULT_LANGUAGE
+      ) {
+
+        waitForGoogleTranslate();
+
+      }
+
+    };
+
+  /* ======================================
+     GOOGLE LAYOUT PROTECTION
+  ====================================== */
+
+  function restoreWebViewPosition() {
+
+    document.documentElement.style.setProperty(
+      "top",
+      "0",
+      "important"
+    );
+
+    document.documentElement.style.setProperty(
+      "margin-top",
+      "0",
+      "important"
+    );
+
+    document.documentElement.style.setProperty(
+      "padding-top",
+      "0",
+      "important"
+    );
+
+    document.body.style.setProperty(
+      "top",
+      "0",
+      "important"
+    );
+
+    document.body.style.setProperty(
+      "margin-top",
+      "0",
+      "important"
+    );
+
+    document.body.style.setProperty(
+      "padding-top",
+      "0",
+      "important"
+    );
+
+  }
+
+  if (
+    "MutationObserver" in window
+  ) {
+
+    const translationObserver =
+      new MutationObserver(
+        restoreWebViewPosition
+      );
+
+    translationObserver.observe(
+      document.documentElement,
+      {
+        childList:true,
+        subtree:false,
+        attributes:true,
+        attributeFilter:[
+          "style",
+          "class"
+        ]
+      }
+    );
+
+  }
+
+  window.addEventListener(
+    "load",
+    restoreWebViewPosition,
+    {
+      once:true
+    }
+  );
+
+})();
+</script>
+
+<script
+  src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
+  async
+></script>
+
+</body>
+</html>
