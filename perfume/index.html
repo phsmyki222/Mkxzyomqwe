@@ -1,0 +1,2429 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1, viewport-fit=cover"
+>
+
+<title>PHRINUSOMYIS™ Fragrance | Edition 001</title>
+
+<meta
+  name="robots"
+  content="noindex, nofollow, noarchive, nosnippet, noimageindex"
+>
+
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="bingbot" content="noindex, nofollow">
+<meta name="theme-color" content="#171715">
+<meta name="color-scheme" content="dark">
+<meta name="application-name" content="PHRINUSOMYIS™">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<meta
+  name="apple-mobile-web-app-status-bar-style"
+  content="black-translucent"
+>
+
+<link
+  rel="icon"
+  type="image/png"
+  href="https://www.phrinusomyis.com/phrinusomyis_logo.png"
+>
+
+<style>
+:root {
+  --background:#171715;
+  --surface:#25241f;
+  --surface-soft:#302e28;
+  --surface-deep:#10100f;
+  --ivory:#f2eee5;
+  --gold:#c5a36b;
+  --gold-light:#e4c58c;
+  --bronze:#a9824d;
+  --muted:#bcb5a9;
+  --text-soft:#c9c2b6;
+  --line:rgba(197,163,107,.24);
+  --line-strong:rgba(197,163,107,.48);
+  --radius:22px;
+  --small-radius:17px;
+  --shadow:0 14px 34px rgba(0,0,0,.28);
+  --heading-font:"Aptos Display","Segoe UI",Arial,sans-serif;
+  --body-font:"Aptos","Segoe UI",Arial,sans-serif;
+  --editorial-font:Georgia,"Times New Roman",serif;
+  --page-gap:14px;
+}
+
+* {
+  box-sizing:border-box;
+}
+
+html {
+  width:100%;
+  min-height:100%;
+  margin:0;
+  background:var(--background);
+  color-scheme:dark;
+  scroll-behavior:smooth;
+  scroll-padding-top:12px;
+  overscroll-behavior-y:contain;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+
+body {
+  position:relative;
+  width:100%;
+  min-width:0;
+  min-height:100vh;
+  margin:0;
+  padding:
+    env(safe-area-inset-top)
+    0
+    env(safe-area-inset-bottom);
+  overflow-x:hidden;
+  background:var(--background);
+  color:var(--ivory);
+  font-family:var(--body-font);
+  font-size:16px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overscroll-behavior:contain;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+  -webkit-tap-highlight-color:transparent;
+}
+
+button,
+select {
+  font:inherit;
+}
+
+button,
+a,
+select {
+  -webkit-tap-highlight-color:transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+select:focus-visible {
+  outline:2px solid var(--gold);
+  outline-offset:4px;
+}
+
+img {
+  display:block;
+  width:100%;
+  max-width:100%;
+  height:auto;
+}
+
+/* =========================================
+   PHRINUSOMYIS™ ANIMATED SPECTRUM
+========================================= */
+
+.phrinusomyis-spectrum {
+  display:inline-block;
+  font-weight:850;
+  background-image:linear-gradient(
+    90deg,
+    #ff1e1e 0%,
+    #ff7a00 10%,
+    #ffd700 20%,
+    #1be845 30%,
+    #00e5ff 40%,
+    #1e5eff 50%,
+    #8b2eff 60%,
+    #ff5ec4 70%,
+    #ff1476 78%,
+    #00d4c8 86%,
+    #b678ff 93%,
+    #ffd700 100%,
+    #ff1e1e 110%
+  );
+  background-size:240% 100%;
+  background-position:0 50%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  -webkit-text-fill-color:transparent;
+  animation:phrinusomyisSpectrum 7s ease-in-out infinite;
+}
+
+@keyframes phrinusomyisSpectrum {
+  0%,
+  100% {
+    background-position:0 50%;
+    filter:brightness(.95);
+  }
+
+  50% {
+    background-position:100% 50%;
+    filter:
+      brightness(1.17)
+      drop-shadow(0 0 6px rgba(197,163,107,.32));
+  }
+}
+
+/* =========================================
+   APP LAYOUT
+========================================= */
+
+.app-view {
+  width:100%;
+  margin:0;
+  padding:
+    10px
+    max(12px,env(safe-area-inset-right))
+    max(30px,env(safe-area-inset-bottom))
+    max(12px,env(safe-area-inset-left));
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:var(--page-gap);
+}
+
+.app-card,
+.app-statement {
+  width:100%;
+  min-width:0;
+  margin:0;
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:var(--surface);
+  box-shadow:var(--shadow);
+}
+
+.app-card {
+  padding:18px;
+}
+
+.app-card-dark {
+  background:
+    radial-gradient(
+      circle at 90% 0,
+      rgba(197,163,107,.10),
+      transparent 42%
+    ),
+    var(--surface);
+}
+
+/* =========================================
+   TYPOGRAPHY
+========================================= */
+
+.section-label,
+.eyebrow {
+  display:block;
+  margin:0 0 9px;
+  color:var(--gold);
+  font-size:10px;
+  font-weight:850;
+  line-height:1.35;
+  letter-spacing:2.1px;
+  text-transform:uppercase;
+}
+
+.section-heading {
+  margin:0;
+  color:var(--ivory);
+  font-family:var(--heading-font);
+  font-size:clamp(28px,8.5vw,39px);
+  font-weight:800;
+  line-height:1.08;
+  letter-spacing:-1px;
+  overflow-wrap:anywhere;
+}
+
+.section-intro {
+  margin:14px 0 0;
+  color:var(--muted);
+  font-size:15px;
+  line-height:1.7;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.app-button {
+  min-height:50px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  margin-top:18px;
+  padding:13px 19px;
+  border:1px solid var(--gold);
+  border-radius:999px;
+  background:var(--gold);
+  color:var(--background);
+  font-size:11px;
+  font-weight:850;
+  line-height:1.15;
+  letter-spacing:1px;
+  text-align:center;
+  text-transform:uppercase;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+
+.app-button.secondary {
+  color:var(--gold-light);
+  background:transparent;
+  border-color:var(--line-strong);
+}
+
+.app-button:active {
+  transform:scale(.97);
+}
+
+.button-group {
+  display:grid;
+  grid-template-columns:1fr;
+  gap:10px;
+  margin-top:3px;
+}
+
+.button-group .app-button {
+  width:100%;
+  margin-top:10px;
+}
+
+/* =========================================
+   HERO
+========================================= */
+
+.fragrance-hero {
+  position:relative;
+  padding:0;
+  isolation:isolate;
+  min-height:min(690px,88svh);
+  background:var(--surface-deep);
+}
+
+.hero-background {
+  position:absolute;
+  inset:0;
+  z-index:-3;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  filter:saturate(.78) contrast(1.05);
+}
+
+.fragrance-hero::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  background:linear-gradient(
+    to top,
+    rgba(23,23,21,1) 2%,
+    rgba(23,23,21,.97) 31%,
+    rgba(23,23,21,.69) 61%,
+    rgba(23,23,21,.20) 100%
+  );
+  pointer-events:none;
+}
+
+.fragrance-hero::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:
+    radial-gradient(
+      circle at 82% 13%,
+      rgba(197,163,107,.21),
+      transparent 36%
+    );
+  pointer-events:none;
+}
+
+.hero-content {
+  min-height:min(690px,88svh);
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  padding:25px 20px 24px;
+}
+
+.hero-logo {
+  width:140px;
+  margin:0 0 16px;
+  padding:7px;
+  border-radius:10px;
+  background:var(--ivory);
+}
+
+.hero-kicker {
+  margin:0 0 10px;
+  color:var(--gold);
+  font-size:10px;
+  font-weight:850;
+  letter-spacing:2.2px;
+  text-transform:uppercase;
+}
+
+.fragrance-hero h1 {
+  margin:0;
+  color:var(--ivory);
+  font-family:var(--heading-font);
+  font-size:clamp(39px,12vw,61px);
+  font-weight:850;
+  line-height:.94;
+  letter-spacing:-1.7px;
+}
+
+.fragrance-hero h1 span {
+  display:block;
+  color:var(--gold-light);
+}
+
+.hero-edition {
+  display:block;
+  margin-top:11px;
+  color:var(--ivory);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2.3px;
+  text-transform:uppercase;
+}
+
+.hero-tagline {
+  margin:15px 0 0;
+  color:var(--gold-light);
+  font-family:var(--editorial-font);
+  font-size:21px;
+  font-style:italic;
+  line-height:1.35;
+}
+
+.hero-description {
+  margin:13px 0 0;
+  color:#ddd6ca;
+  font-size:14px;
+  line-height:1.62;
+}
+
+.hero-price {
+  margin:17px 0 0;
+  color:var(--gold-light);
+  font-family:var(--editorial-font);
+  font-size:29px;
+  line-height:1.2;
+}
+
+.hero-price span {
+  display:block;
+  margin-top:4px;
+  color:var(--muted);
+  font-family:var(--body-font);
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:1.8px;
+  text-transform:uppercase;
+}
+
+/* =========================================
+   PRODUCT COVER
+========================================= */
+
+.product-cover {
+  padding:0;
+  background:
+    radial-gradient(
+      circle at 85% 12%,
+      rgba(197,163,107,.12),
+      transparent 38%
+    ),
+    var(--surface-deep);
+}
+
+.product-cover-area {
+  padding:18px 18px 0;
+}
+
+.product-cover-frame {
+  position:relative;
+  max-width:340px;
+  margin:0 auto;
+  padding:7px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--background);
+  box-shadow:0 20px 32px rgba(0,0,0,.40);
+}
+
+.product-cover-frame img {
+  border-radius:7px;
+}
+
+.product-badge {
+  position:absolute;
+  right:13px;
+  bottom:13px;
+  padding:11px 13px;
+  border-radius:8px;
+  background:var(--gold);
+  color:var(--background);
+  text-align:center;
+}
+
+.product-badge small {
+  display:block;
+  font-size:7px;
+  font-weight:850;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+.product-badge strong {
+  display:block;
+  margin-top:2px;
+  font-size:14px;
+}
+
+.product-cover-caption {
+  padding:20px 18px 22px;
+  text-align:center;
+}
+
+.product-cover-caption p {
+  margin:0;
+  color:var(--gold-light);
+  font-family:var(--editorial-font);
+  font-size:21px;
+  font-style:italic;
+  line-height:1.4;
+}
+
+.product-cover-caption span {
+  display:block;
+  margin-top:9px;
+  color:var(--muted);
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:1.8px;
+  text-transform:uppercase;
+}
+
+/* =========================================
+   EDITION INDEX
+========================================= */
+
+.edition-grid {
+  display:grid;
+  grid-template-columns:1fr;
+  gap:10px;
+  margin-top:18px;
+}
+
+.edition-item {
+  padding:17px;
+  border:1px solid var(--line);
+  border-inline-start:3px solid var(--gold);
+  border-radius:13px;
+  background:var(--background);
+}
+
+.edition-item strong {
+  display:block;
+  color:var(--gold-light);
+  font-family:var(--editorial-font);
+  font-size:25px;
+  line-height:1.2;
+}
+
+.edition-item span {
+  display:block;
+  margin-top:6px;
+  color:var(--muted);
+  font-size:9px;
+  font-weight:850;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.page-navigation {
+  padding:18px;
+  border:1px solid var(--line);
+  border-radius:var(--small-radius);
+  background:var(--background);
+}
+
+.page-navigation h3 {
+  margin:0 0 9px;
+  color:var(--gold);
+  font-size:10px;
+  font-weight:850;
+  letter-spacing:1.8px;
+  text-transform:uppercase;
+}
+
+.page-navigation a {
+  min-height:44px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 0;
+  border-bottom:1px solid rgba(197,163,107,.15);
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.4;
+}
+
+.page-navigation a:last-child {
+  border-bottom:0;
+}
+
+.page-navigation a::after {
+  content:"›";
+  margin-inline-start:auto;
+  color:var(--gold);
+  font-size:20px;
+}
+
+/* =========================================
+   CONTENT
+========================================= */
+
+.content-section {
+  scroll-margin-top:12px;
+}
+
+.content-section + .content-section {
+  margin-top:38px;
+}
+
+.content-number {
+  display:block;
+  margin-bottom:10px;
+  color:var(--gold);
+  font-size:9px;
+  font-weight:850;
+  letter-spacing:1.7px;
+  text-transform:uppercase;
+}
+
+.content-section h2 {
+  margin:0 0 15px;
+  color:var(--gold-light);
+  font-family:var(--heading-font);
+  font-size:27px;
+  font-weight:800;
+  line-height:1.17;
+}
+
+.content-section p {
+  margin:0 0 17px;
+  color:var(--text-soft);
+  font-size:15px;
+  line-height:1.82;
+}
+
+.content-section p:last-child {
+  margin-bottom:0;
+}
+
+.content-section-dark,
+.content-section-gold {
+  margin-right:-18px;
+  margin-left:-18px;
+  padding:25px 18px;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+
+.content-section-dark {
+  background:
+    radial-gradient(
+      circle at 88% 7%,
+      rgba(197,163,107,.11),
+      transparent 37%
+    ),
+    linear-gradient(
+      145deg,
+      #302e28,
+      #1a1a18
+    );
+}
+
+.content-section-gold {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(197,163,107,.12),
+      rgba(197,163,107,.03)
+    );
+  border-color:var(--line-strong);
+}
+
+/* =========================================
+   EDITORIAL
+========================================= */
+
+.editorial-card {
+  text-align:center;
+  background:
+    radial-gradient(
+      circle at 50% 110%,
+      rgba(197,163,107,.13),
+      transparent 50%
+    ),
+    var(--surface);
+}
+
+.editorial-card h2 {
+  margin:8px 0 0;
+  color:var(--ivory);
+  font-family:var(--heading-font);
+  font-size:29px;
+  font-weight:800;
+  line-height:1.12;
+}
+
+.editorial-card h2 em {
+  color:var(--gold-light);
+  font-family:var(--editorial-font);
+  font-weight:700;
+}
+
+.editorial-card p {
+  margin:15px 0 0;
+  color:var(--text-soft);
+  font-size:14px;
+  line-height:1.78;
+}
+
+.editorial-signature {
+  display:block;
+  margin-top:19px;
+  color:var(--gold-light);
+  font-family:var(--editorial-font);
+  font-size:18px;
+  font-style:italic;
+}
+
+/* =========================================
+   COLLECTION IMAGES
+========================================= */
+
+.gallery-grid {
+  display:grid;
+  grid-template-columns:1fr;
+  gap:11px;
+  margin-top:18px;
+}
+
+.gallery-card {
+  position:relative;
+  min-height:260px;
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:var(--small-radius);
+  background:var(--background);
+}
+
+.gallery-card img {
+  width:100%;
+  height:280px;
+  object-fit:cover;
+  filter:saturate(.82) contrast(1.04);
+}
+
+.gallery-card::after {
+  content:"";
+  position:absolute;
+  inset:40% 0 0;
+  background:linear-gradient(
+    transparent,
+    rgba(0,0,0,.90)
+  );
+  pointer-events:none;
+}
+
+.gallery-caption {
+  position:absolute;
+  z-index:2;
+  right:17px;
+  bottom:17px;
+  left:17px;
+}
+
+.gallery-caption span {
+  display:block;
+  color:var(--gold);
+  font-size:8px;
+  font-weight:850;
+  letter-spacing:1.7px;
+  text-transform:uppercase;
+}
+
+.gallery-caption h3 {
+  margin:6px 0 0;
+  color:var(--ivory);
+  font-family:var(--editorial-font);
+  font-size:22px;
+  font-weight:500;
+}
+
+/* =========================================
+   PRODUCT EXPERIENCE
+========================================= */
+
+.product-image {
+  margin-bottom:20px;
+  padding:6px;
+  border:1px solid var(--line);
+  border-radius:var(--small-radius);
+  background:var(--background);
+}
+
+.product-image img {
+  width:100%;
+  border-radius:12px;
+}
+
+.product-details {
+  list-style:none;
+  margin:23px 0 0;
+  padding:0;
+  border-top:1px solid var(--line);
+}
+
+.product-details li {
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:15px;
+  padding:14px 0;
+  border-bottom:1px solid rgba(255,255,255,.07);
+  font-size:12px;
+  line-height:1.55;
+}
+
+.product-details li span:first-child {
+  color:var(--muted);
+}
+
+.product-details li span:last-child {
+  color:var(--gold-light);
+  text-align:right;
+}
+
+/* =========================================
+   EDITION STATEMENT
+========================================= */
+
+.edition-statement {
+  position:relative;
+  min-height:460px;
+  padding:0;
+  isolation:isolate;
+}
+
+.edition-statement-background {
+  position:absolute;
+  inset:0;
+  z-index:-3;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.edition-statement::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  background:linear-gradient(
+    to top,
+    rgba(23,23,21,.98),
+    rgba(23,23,21,.66),
+    rgba(23,23,21,.45)
+  );
+}
+
+.edition-statement-content {
+  min-height:460px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  padding:27px 20px;
+}
+
+.edition-statement h2 {
+  margin:8px 0 0;
+  color:var(--ivory);
+  font-family:var(--heading-font);
+  font-size:34px;
+  font-weight:800;
+  line-height:1.08;
+}
+
+.edition-statement h2 em {
+  display:block;
+  color:var(--gold-light);
+  font-family:var(--editorial-font);
+}
+
+.edition-statement p {
+  margin:14px 0 0;
+  color:#ddd6ca;
+  font-size:14px;
+  line-height:1.7;
+}
+
+/* =========================================
+   DETAILS
+========================================= */
+
+.details-grid {
+  display:grid;
+  grid-template-columns:1fr;
+  gap:10px;
+  margin-top:18px;
+}
+
+.detail-card {
+  padding:18px;
+  border:1px solid var(--line);
+  border-radius:13px;
+  background:var(--background);
+}
+
+.detail-number {
+  display:block;
+  margin-bottom:10px;
+  color:var(--gold-light);
+  font-family:var(--editorial-font);
+  font-size:31px;
+}
+
+.detail-card h3 {
+  margin:0 0 8px;
+  color:var(--ivory);
+  font-size:11px;
+  font-weight:850;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+}
+
+.detail-card p {
+  margin:0;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+}
+
+/* =========================================
+   ACQUISITION
+========================================= */
+
+.acquisition-card {
+  text-align:center;
+  background:
+    radial-gradient(
+      ellipse at 50% 0,
+      rgba(197,163,107,.13),
+      transparent 52%
+    ),
+    var(--surface-deep);
+}
+
+.acquisition-card h2 {
+  margin:9px 0 0;
+  color:var(--ivory);
+  font-family:var(--heading-font);
+  font-size:31px;
+  font-weight:800;
+  line-height:1.1;
+}
+
+.acquisition-description {
+  margin:15px 0 0;
+  color:var(--text-soft);
+  font-size:14px;
+  line-height:1.75;
+}
+
+.order-field {
+  margin-top:23px;
+  text-align:left;
+}
+
+.order-field label {
+  display:block;
+  margin-bottom:9px;
+  color:var(--gold);
+  font-size:9px;
+  font-weight:850;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+}
+
+.order-field select {
+  width:100%;
+  min-height:52px;
+  padding:12px 14px;
+  border:1px solid var(--line-strong);
+  border-radius:10px;
+  outline:none;
+  background:var(--background);
+  color:var(--ivory);
+}
+
+.order-field select option {
+  background:#171715;
+  color:var(--ivory);
+}
+
+.order-price {
+  margin-top:24px;
+  color:var(--gold-light);
+  font-family:var(--editorial-font);
+  font-size:34px;
+  line-height:1.2;
+}
+
+.order-price-label {
+  display:block;
+  margin-top:6px;
+  color:var(--muted);
+  font-size:9px;
+  font-weight:850;
+  letter-spacing:1.7px;
+  text-transform:uppercase;
+}
+
+.order-edition {
+  margin-top:18px;
+  color:var(--text-soft);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1px;
+  line-height:1.8;
+  text-transform:uppercase;
+}
+
+.order-note {
+  margin:20px 0 0;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.75;
+}
+
+/* =========================================
+   CLOSING
+========================================= */
+
+.closing-card {
+  text-align:center;
+  padding:30px 20px;
+  background:
+    radial-gradient(
+      circle at 50% 110%,
+      rgba(197,163,107,.18),
+      transparent 57%
+    ),
+    var(--surface);
+}
+
+.closing-card h2 {
+  margin:10px 0 0;
+  color:var(--ivory);
+  font-family:var(--editorial-font);
+  font-size:26px;
+  font-weight:500;
+  line-height:1.42;
+}
+
+.closing-card h2 em {
+  color:var(--gold-light);
+}
+
+.closing-line {
+  width:50px;
+  height:1px;
+  margin:22px auto;
+  background:var(--gold);
+}
+
+.closing-card p {
+  margin:0;
+  color:var(--gold);
+  font-size:9px;
+  font-weight:850;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+/* =========================================
+   GOOGLE TRANSLATE
+========================================= */
+
+#google_translate_element {
+  position:fixed !important;
+  top:-10000px !important;
+  left:-10000px !important;
+  width:1px !important;
+  height:1px !important;
+  max-width:1px !important;
+  max-height:1px !important;
+  overflow:hidden !important;
+  opacity:0 !important;
+  visibility:hidden !important;
+  pointer-events:none !important;
+  z-index:-1 !important;
+}
+
+.goog-te-banner-frame,
+iframe.goog-te-banner-frame,
+.goog-te-menu-frame,
+iframe.goog-te-menu-frame,
+.goog-te-balloon-frame,
+iframe.goog-te-balloon-frame,
+#goog-gt-tt,
+.goog-te-tooltip-container,
+.goog-tooltip,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-ORHb,
+.VIpgJd-ZVi9od-ORHb-KE6vqe,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+body > .skiptranslate {
+  display:none !important;
+  visibility:hidden !important;
+  opacity:0 !important;
+  pointer-events:none !important;
+}
+
+.goog-text-highlight {
+  background:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
+  color:inherit !important;
+}
+
+html,
+html.translated-ltr,
+html.translated-rtl,
+body,
+body.translated-ltr,
+body.translated-rtl {
+  top:0 !important;
+  margin-top:0 !important;
+  padding-top:0 !important;
+}
+
+/* =========================================
+   RTL
+========================================= */
+
+html[dir="rtl"] body {
+  direction:rtl;
+  text-align:right;
+  line-height:1.68;
+}
+
+html[dir="rtl"] .hero-content {
+  align-items:flex-start;
+}
+
+html[dir="rtl"] .hero-logo {
+  margin-right:0;
+  margin-left:auto;
+}
+
+html[dir="rtl"] .page-navigation a::after {
+  transform:scaleX(-1);
+}
+
+html[dir="rtl"] .product-details li span:last-child {
+  text-align:left;
+}
+
+html[dir="rtl"] .order-field {
+  text-align:right;
+}
+
+html[dir="rtl"] .section-label,
+html[dir="rtl"] .eyebrow,
+html[dir="rtl"] .hero-kicker,
+html[dir="rtl"] .hero-edition,
+html[dir="rtl"] .content-number {
+  letter-spacing:.8px;
+}
+
+html[dir="rtl"] .fragrance-hero h1,
+html[dir="rtl"] .section-heading,
+html[dir="rtl"] .content-section h2 {
+  letter-spacing:0;
+  line-height:1.18;
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media(max-width:350px) {
+  :root {
+    --page-gap:11px;
+  }
+
+  .app-view {
+    padding-right:max(9px,env(safe-area-inset-right));
+    padding-left:max(9px,env(safe-area-inset-left));
+  }
+
+  .app-card {
+    padding:15px;
+  }
+
+  .fragrance-hero,
+  .hero-content {
+    min-height:min(610px,86svh);
+  }
+
+  .hero-content {
+    padding:22px 16px 20px;
+  }
+
+  .hero-logo {
+    width:118px;
+  }
+
+  .fragrance-hero h1 {
+    font-size:35px;
+  }
+
+  .hero-tagline {
+    font-size:18px;
+  }
+
+  .content-section h2 {
+    font-size:23px;
+  }
+
+  .content-section p {
+    font-size:14px;
+  }
+
+  .gallery-card img {
+    height:235px;
+  }
+}
+
+/* =========================================
+   LANDSCAPE
+========================================= */
+
+@media(orientation:landscape) and (max-height:600px) {
+  .fragrance-hero,
+  .hero-content {
+    min-height:510px;
+  }
+
+  .hero-content {
+    padding:21px 19px;
+  }
+
+  .hero-logo {
+    width:104px;
+    margin-bottom:11px;
+  }
+
+  .fragrance-hero h1 {
+    font-size:clamp(38px,7vw,56px);
+  }
+
+  .hero-description {
+    max-width:590px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media(prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior:auto !important;
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div
+  id="google_translate_element"
+  aria-hidden="true"
+></div>
+
+<main class="app-view">
+
+<!-- ========================================
+     HERO
+========================================= -->
+
+<section class="app-card fragrance-hero">
+
+  <img
+    class="hero-background"
+    src="https://www.phrinusomyis.com/phrinusomyis_perfume_front.png"
+    alt=""
+    loading="eager"
+    fetchpriority="high"
+  >
+
+  <div class="hero-content">
+
+    <img
+      class="hero-logo"
+      src="https://www.phrinusomyis.com/phrinusomyis_logo.png"
+      alt="PHRINUSOMYIS"
+      width="140"
+      loading="eager"
+    >
+
+    <p class="hero-kicker">
+      <span class="phrinusomyis-spectrum">PHRINUSOMYIS™</span>
+      Fragrance
+    </p>
+
+    <h1>
+      The Art of
+      <span>Fragrance</span>
+    </h1>
+
+    <span class="hero-edition">
+      Release of Edition 001
+    </span>
+
+    <p class="hero-tagline">
+      An expression of fragrance, identity and presence.
+    </p>
+
+    <p class="hero-description">
+      Fragrance occupies a distinctive place in human expression.
+      It accompanies memory, marks occasions and becomes part
+      of the impressions people leave behind. PHRINUSOMYIS™
+      presents its fragrance collection through Edition 001,
+      a defined release within its merchandise identity.
+    </p>
+
+    <div class="hero-price">
+      US$5,000
+      <span>Price per bottle</span>
+    </div>
+
+    <div class="button-group">
+
+      <button
+        class="app-button"
+        type="button"
+        data-scroll-target="order"
+      >
+        Explore Acquisition
+      </button>
+
+      <button
+        class="app-button secondary"
+        type="button"
+        data-scroll-target="story"
+      >
+        Discover the Edition
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ========================================
+     PRODUCT COVER
+========================================= -->
+
+<section class="app-card product-cover">
+
+  <div class="product-cover-area">
+
+    <div class="product-cover-frame">
+
+      <img
+        src="https://www.phrinusomyis.com/phrinusomyis_perfume_front.png"
+        alt="PHRINUSOMYIS Fragrance Edition 001 perfume bottle"
+        loading="eager"
+      >
+
+      <div class="product-badge">
+        <small>Price per bottle</small>
+        <strong>US$5,000</strong>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="product-cover-caption">
+
+    <p>
+      PHRINUSOMYIS™ Fragrance.
+    </p>
+
+    <span>
+      Edition 001
+    </span>
+
+  </div>
+
+</section>
+
+<!-- ========================================
+     EDITION INDEX
+========================================= -->
+
+<section
+  class="app-card app-card-dark"
+  id="edition"
+>
+
+  <p class="section-label">
+    Edition 001
+  </p>
+
+  <h2 class="section-heading">
+    A defined fragrance release.
+  </h2>
+
+  <div class="edition-grid">
+
+    <div class="edition-item">
+      <strong>001</strong>
+      <span>Edition Identity</span>
+    </div>
+
+    <div class="edition-item">
+      <strong>1,000</strong>
+      <span>Total Production Allocation</span>
+    </div>
+
+    <div class="edition-item">
+      <strong>50 ml · 100 ml</strong>
+      <span>Selected Bottle Sizes</span>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ========================================
+     PAGE NAVIGATION
+========================================= -->
+
+<section class="app-card">
+
+  <p class="section-label">
+    Inside PHRINUSOMYIS™ Fragrance
+  </p>
+
+  <h2 class="section-heading">
+    Explore Edition 001.
+  </h2>
+
+  <div class="page-navigation">
+
+    <h3>
+      On This Page
+    </h3>
+
+    <a href="#story">
+      The Significance of Fragrance
+    </a>
+
+    <a href="#collection">
+      The Collection
+    </a>
+
+    <a href="#experience">
+      The Product
+    </a>
+
+    <a href="#edition-statement">
+      A Defined Release
+    </a>
+
+    <a href="#details">
+      Edition Information
+    </a>
+
+    <a href="#order">
+      Official Acquisition
+    </a>
+
+  </div>
+
+</section>
+
+<!-- ========================================
+     EDITORIAL STORY
+========================================= -->
+
+<section
+  class="app-card editorial-card"
+  id="story"
+>
+
+  <span class="section-label">
+    The Significance of Fragrance
+  </span>
+
+  <h2>
+    More Than a Scent.
+    <br>
+    <em>An Expression of Identity.</em>
+  </h2>
+
+  <p>
+    Across generations and cultures, fragrance has occupied
+    a place beyond the ordinary. It has been associated with
+    personal expression, occasions, character and memory.
+  </p>
+
+  <p>
+    A fragrance can become part of a person's presence.
+    Its impression may remain long after the moment itself
+    has passed.
+  </p>
+
+  <p>
+    PHRINUSOMYIS™ approaches fragrance as part of its
+    merchandise collection, presenting a distinct product
+    identity through the release of Edition 001.
+  </p>
+
+  <p>
+    The edition carries a defined production allocation of
+    1,000 bottles, presented in two selected sizes:
+    50 ml and 100 ml.
+  </p>
+
+  <span class="editorial-signature">
+    PHRINUSOMYIS™ Fragrance
+  </span>
+
+</section>
+
+<!-- ========================================
+     COLLECTION
+========================================= -->
+
+<section
+  class="app-card app-card-dark"
+  id="collection"
+>
+
+  <span class="section-label">
+    The Collection
+  </span>
+
+  <h2 class="section-heading">
+    Edition 001.
+  </h2>
+
+  <p class="section-intro">
+    A closer presentation of the fragrance, its visual identity
+    and the details that define its edition.
+  </p>
+
+  <div class="gallery-grid">
+
+    <div class="gallery-card">
+
+      <img
+        src="https://www.phrinusomyis.com/phrinusomyis_perfume_front.png"
+        alt="PHRINUSOMYIS Fragrance front presentation"
+        loading="lazy"
+      >
+
+      <div class="gallery-caption">
+        <span>01 · The Identity</span>
+        <h3>Fragrance</h3>
+      </div>
+
+    </div>
+
+    <div class="gallery-card">
+
+      <img
+        src="https://www.phrinusomyis.com/perfume-luxury-detail.png"
+        alt="PHRINUSOMYIS Fragrance product detail"
+        loading="lazy"
+      >
+
+      <div class="gallery-caption">
+        <span>02 · The Presentation</span>
+        <h3>Essence</h3>
+      </div>
+
+    </div>
+
+    <div class="gallery-card">
+
+      <img
+        src="https://www.phrinusomyis.com/phrinusomyis_perfume_front.png"
+        alt="PHRINUSOMYIS Edition 001 signature fragrance"
+        loading="lazy"
+      >
+
+      <div class="gallery-caption">
+        <span>03 · The Edition</span>
+        <h3>Signature</h3>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ========================================
+     PRODUCT EXPERIENCE
+========================================= -->
+
+<article class="app-card">
+
+<section
+  class="content-section"
+  id="experience"
+>
+
+  <span class="content-number">
+    The Product
+  </span>
+
+  <div class="product-image">
+
+    <img
+      src="https://www.phrinusomyis.com/perfume-luxury-detail.png"
+      alt="PHRINUSOMYIS Fragrance Edition 001 product presentation"
+      loading="lazy"
+    >
+
+  </div>
+
+  <h2>
+    The Fragrance. The Presentation.
+  </h2>
+
+  <p>
+    The identity of PHRINUSOMYIS™ Fragrance is expressed
+    through its product, its bottle presentation and the
+    experience associated with its release.
+  </p>
+
+  <p>
+    Edition 001 establishes the opening entry within the
+    PHRINUSOMYIS™ fragrance collection. Its production
+    allocation and available sizes give the edition a
+    defined presentation.
+  </p>
+
+  <ul class="product-details">
+
+    <li>
+      <span>Collection</span>
+      <span>PHRINUSOMYIS™ Fragrance</span>
+    </li>
+
+    <li>
+      <span>Release</span>
+      <span>Edition 001</span>
+    </li>
+
+    <li>
+      <span>Production Allocation</span>
+      <span>1,000 Bottles</span>
+    </li>
+
+    <li>
+      <span>Available Sizes</span>
+      <span>50 ml / 100 ml</span>
+    </li>
+
+    <li>
+      <span>Distribution</span>
+      <span>Direct by PHRINUSOMYIS™</span>
+    </li>
+
+  </ul>
+
+</section>
+
+</article>
+
+<!-- ========================================
+     EDITION STATEMENT
+========================================= -->
+
+<section
+  class="app-card edition-statement"
+  id="edition-statement"
+>
+
+  <img
+    class="edition-statement-background"
+    src="https://www.phrinusomyis.com/perfume-luxury-detail.png"
+    alt=""
+    loading="lazy"
+  >
+
+  <div class="edition-statement-content">
+
+    <span class="section-label">
+      A Defined Release
+    </span>
+
+    <h2>
+      The Opening
+      <em>of an Edition.</em>
+    </h2>
+
+    <p>
+      One collection. One defined allocation. Two selected bottle
+      sizes. PHRINUSOMYIS™ Fragrance — Release of Edition 001.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- ========================================
+     EDITION DETAILS
+========================================= -->
+
+<section
+  class="app-card"
+  id="details"
+>
+
+  <span class="section-label">
+    Edition Information
+  </span>
+
+  <h2 class="section-heading">
+    Defined by Its Edition.
+  </h2>
+
+  <div class="details-grid">
+
+    <div class="detail-card">
+
+      <span class="detail-number">
+        001
+      </span>
+
+      <h3>
+        Edition Identity
+      </h3>
+
+      <p>
+        The release designation of the PHRINUSOMYIS™
+        fragrance collection.
+      </p>
+
+    </div>
+
+    <div class="detail-card">
+
+      <span class="detail-number">
+        1,000
+      </span>
+
+      <h3>
+        Production Allocation
+      </h3>
+
+      <p>
+        A defined total production allocation across
+        the two selected bottle sizes.
+      </p>
+
+    </div>
+
+    <div class="detail-card">
+
+      <span class="detail-number">
+        50 / 100
+      </span>
+
+      <h3>
+        Bottle Sizes
+      </h3>
+
+      <p>
+        Presented in 50 ml and 100 ml bottle sizes.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ========================================
+     ACQUISITION
+========================================= -->
+
+<section
+  class="app-card acquisition-card"
+  id="order"
+>
+
+  <span class="section-label">
+    Official PHRINUSOMYIS™ Order Channel
+  </span>
+
+  <h2>
+    Edition 001 Acquisition
+  </h2>
+
+  <p class="acquisition-description">
+    Acquisition requests for PHRINUSOMYIS™ Fragrance are
+    handled directly through the official company ordering
+    channels. Select your preferred bottle size and submit
+    your request for confirmation.
+  </p>
+
+  <div class="order-field">
+
+    <label for="bottleSize">
+      Selected Bottle Size
+    </label>
+
+    <select
+      id="bottleSize"
+      name="bottleSize"
+    >
+
+      <option value="50 ml">
+        50 ml
+      </option>
+
+      <option value="100 ml">
+        100 ml
+      </option>
+
+    </select>
+
+  </div>
+
+  <div class="order-price">
+    US$5,000
+  </div>
+
+  <span class="order-price-label">
+    Price per bottle
+  </span>
+
+  <div class="order-edition">
+    Release of Edition 001
+    <br>
+    1,000-Bottle Production Allocation
+  </div>
+
+  <div class="button-group">
+
+    <a
+      class="app-button"
+      id="whatsappOrder"
+      href="https://wa.me/16028423713"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Request on WhatsApp
+    </a>
+
+    <a
+      class="app-button secondary"
+      id="emailOrder"
+      href="mailto:info@phrinusomyis.com"
+    >
+      Request by Email
+    </a>
+
+  </div>
+
+  <p class="order-note">
+    All requests are subject to confirmation by PHRINUSOMYIS™.
+    Payment arrangements, order confirmation and delivery
+    details are communicated directly.
+  </p>
+
+</section>
+
+<!-- ========================================
+     CLOSING
+========================================= -->
+
+<section class="app-card closing-card">
+
+  <span class="section-label">
+    <span class="phrinusomyis-spectrum">PHRINUSOMYIS™</span>
+    Fragrance
+  </span>
+
+  <h2>
+    An impression is made in a moment.
+    <br>
+    <em>Its memory can remain.</em>
+  </h2>
+
+  <div class="closing-line"></div>
+
+  <p>
+    Release of Edition 001
+  </p>
+
+</section>
+
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  const reducedMotion =
+    window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+
+  /* ======================================
+     WITHIN-PAGE SCROLLING
+  ====================================== */
+
+  document
+    .querySelectorAll(
+      "[data-scroll-target]"
+    )
+    .forEach(function (control) {
+
+      control.addEventListener(
+        "click",
+        function () {
+
+          const target =
+            document.getElementById(
+              control.dataset.scrollTarget
+            );
+
+          if (!target) {
+            return;
+          }
+
+          target.scrollIntoView({
+            behavior:
+              reducedMotion.matches
+                ? "auto"
+                : "smooth",
+
+            block:"start"
+          });
+
+        }
+      );
+
+    });
+
+  /* ======================================
+     LANGUAGE SYNCHRONISATION
+  ====================================== */
+
+  const parameters =
+    new URLSearchParams(
+      window.location.search
+    );
+
+  const DEFAULT_LANGUAGE =
+    "en";
+
+  const LANGUAGE_COOKIE =
+    "phrinusomyis_lang";
+
+  const INCLUDED_LANGUAGES =
+    "fr,es,de,ar,zh-CN,ru,pt,ja,ko,it,nl,tr,hi,id,vi,th,pl,sv,fi,da";
+
+  const SUPPORTED_LANGUAGES =
+    new Set([
+      "en",
+      "fr",
+      "es",
+      "de",
+      "ar",
+      "zh",
+      "zh-cn",
+      "ru",
+      "pt",
+      "ja",
+      "ko",
+      "it",
+      "nl",
+      "tr",
+      "hi",
+      "id",
+      "vi",
+      "th",
+      "pl",
+      "sv",
+      "fi",
+      "da"
+    ]);
+
+  const RTL_LANGUAGES =
+    new Set([
+      "ar",
+      "fa",
+      "he",
+      "ur"
+    ]);
+
+  function readCookie(name) {
+
+    const prefix =
+      name + "=";
+
+    const entry =
+      document.cookie
+        .split("; ")
+        .find(function (item) {
+          return item.indexOf(prefix) === 0;
+        });
+
+    if (!entry) {
+      return "";
+    }
+
+    try {
+
+      return decodeURIComponent(
+        entry.substring(prefix.length)
+      );
+
+    } catch (error) {
+
+      return "";
+
+    }
+
+  }
+
+  function normaliseLanguage(language) {
+
+    const value =
+      String(language || "")
+        .trim()
+        .toLowerCase();
+
+    if (!SUPPORTED_LANGUAGES.has(value)) {
+      return DEFAULT_LANGUAGE;
+    }
+
+    if (
+      value === "zh" ||
+      value === "zh-cn"
+    ) {
+      return "zh-CN";
+    }
+
+    return value;
+  }
+
+  function saveLanguage(language) {
+
+    try {
+
+      document.cookie =
+        LANGUAGE_COOKIE +
+        "=" +
+        encodeURIComponent(language) +
+        "; Path=/" +
+        "; Domain=.phrinusomyis.com" +
+        "; Max-Age=31536000" +
+        "; SameSite=Lax" +
+        "; Secure";
+
+    } catch (error) {
+      /* Cookie storage is optional. */
+    }
+
+  }
+
+  const URL_LANGUAGE =
+    parameters.get("lang");
+
+  const storedLanguage =
+    readCookie(LANGUAGE_COOKIE);
+
+  const requestedLanguage =
+    normaliseLanguage(
+      URL_LANGUAGE ||
+      storedLanguage ||
+      DEFAULT_LANGUAGE
+    );
+
+  if (URL_LANGUAGE) {
+
+    saveLanguage(
+      requestedLanguage
+    );
+
+  }
+
+  const baseLanguage =
+    requestedLanguage
+      .toLowerCase()
+      .split("-")[0];
+
+  document.documentElement.lang =
+    requestedLanguage;
+
+  document.documentElement.dir =
+    RTL_LANGUAGES.has(
+      baseLanguage
+    )
+      ? "rtl"
+      : "ltr";
+
+  /* ======================================
+     GOOGLE TRANSLATE
+  ====================================== */
+
+  function applyGoogleLanguage() {
+
+    if (
+      requestedLanguage ===
+      DEFAULT_LANGUAGE
+    ) {
+      return true;
+    }
+
+    const googleSelect =
+      document.querySelector(
+        "#google_translate_element select.goog-te-combo"
+      );
+
+    if (!googleSelect) {
+      return false;
+    }
+
+    googleSelect.value =
+      requestedLanguage;
+
+    if (
+      googleSelect.value !==
+      requestedLanguage
+    ) {
+      return false;
+    }
+
+    googleSelect.dispatchEvent(
+      new Event(
+        "change",
+        {
+          bubbles:true
+        }
+      )
+    );
+
+    return true;
+  }
+
+  let translateAttempts =
+    0;
+
+  let translateTimer =
+    null;
+
+  function waitForGoogleTranslate() {
+
+    if (
+      translateTimer !== null
+    ) {
+
+      window.clearInterval(
+        translateTimer
+      );
+
+    }
+
+    translateAttempts =
+      0;
+
+    translateTimer =
+      window.setInterval(
+        function () {
+
+          translateAttempts++;
+
+          if (
+            applyGoogleLanguage() ||
+            translateAttempts >= 40
+          ) {
+
+            window.clearInterval(
+              translateTimer
+            );
+
+            translateTimer =
+              null;
+
+          }
+
+        },
+        500
+      );
+
+  }
+
+  window.googleTranslateElementInit =
+    function () {
+
+      if (
+        !window.google ||
+        !window.google.translate ||
+        !window.google.translate.TranslateElement
+      ) {
+        return;
+      }
+
+      new window.google.translate.TranslateElement(
+        {
+          pageLanguage:
+            DEFAULT_LANGUAGE,
+
+          includedLanguages:
+            INCLUDED_LANGUAGES,
+
+          autoDisplay:
+            false
+        },
+
+        "google_translate_element"
+      );
+
+      if (
+        requestedLanguage !==
+        DEFAULT_LANGUAGE
+      ) {
+
+        waitForGoogleTranslate();
+
+      }
+
+    };
+
+  /* ======================================
+     GOOGLE LAYOUT PROTECTION
+  ====================================== */
+
+  function restoreWebViewPosition() {
+
+    document.documentElement.style.setProperty(
+      "top",
+      "0",
+      "important"
+    );
+
+    document.documentElement.style.setProperty(
+      "margin-top",
+      "0",
+      "important"
+    );
+
+    document.documentElement.style.setProperty(
+      "padding-top",
+      "0",
+      "important"
+    );
+
+    document.body.style.setProperty(
+      "top",
+      "0",
+      "important"
+    );
+
+    document.body.style.setProperty(
+      "margin-top",
+      "0",
+      "important"
+    );
+
+    document.body.style.setProperty(
+      "padding-top",
+      "0",
+      "important"
+    );
+
+  }
+
+  if ("MutationObserver" in window) {
+
+    const translationObserver =
+      new MutationObserver(
+        restoreWebViewPosition
+      );
+
+    translationObserver.observe(
+      document.documentElement,
+      {
+        childList:true,
+        subtree:false,
+        attributes:true,
+
+        attributeFilter:[
+          "style",
+          "class"
+        ]
+      }
+    );
+
+  }
+
+  window.addEventListener(
+    "load",
+    restoreWebViewPosition,
+    {
+      once:true
+    }
+  );
+
+  /* ======================================
+     ACQUISITION MESSAGE
+  ====================================== */
+
+  const bottleSize =
+    document.getElementById(
+      "bottleSize"
+    );
+
+  const whatsappOrder =
+    document.getElementById(
+      "whatsappOrder"
+    );
+
+  const emailOrder =
+    document.getElementById(
+      "emailOrder"
+    );
+
+  const WHATSAPP_NUMBER =
+    "16028423713";
+
+  const COMPANY_EMAIL =
+    "info@phrinusomyis.com";
+
+  function getOrderMessage() {
+
+    return (
+      "Hello PHRINUSOMYIS™,\n\n" +
+      "I would like to submit an acquisition request for " +
+      "PHRINUSOMYIS™ Fragrance — Release of Edition 001.\n\n" +
+      "Selected bottle size: " +
+      bottleSize.value +
+      "\n\n" +
+      "Price per bottle: US$5,000\n\n" +
+      "Quantity requested:\n\n" +
+      "Full name:\n\n" +
+      "Country:\n\n" +
+      "Delivery address:\n\n" +
+      "Contact number:\n\n" +
+      "Kindly provide the order confirmation, payment arrangements " +
+      "and delivery information.\n\n" +
+      "Thank you."
+    );
+
+  }
+
+  function updateOrderChannels() {
+
+    const message =
+      getOrderMessage();
+
+    const whatsappURL =
+      "https://wa.me/" +
+      WHATSAPP_NUMBER +
+      "?text=" +
+      encodeURIComponent(
+        message
+      );
+
+    const emailSubject =
+      "Acquisition Request — PHRINUSOMYIS Fragrance Edition 001";
+
+    const emailURL =
+      "mailto:" +
+      COMPANY_EMAIL +
+      "?subject=" +
+      encodeURIComponent(
+        emailSubject
+      ) +
+      "&body=" +
+      encodeURIComponent(
+        message
+      );
+
+    whatsappOrder.href =
+      whatsappURL;
+
+    emailOrder.href =
+      emailURL;
+
+  }
+
+  if (
+    bottleSize &&
+    whatsappOrder &&
+    emailOrder
+  ) {
+
+    bottleSize.addEventListener(
+      "change",
+      updateOrderChannels
+    );
+
+    updateOrderChannels();
+
+  }
+
+})();
+</script>
+
+<script
+  src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
+  async
+></script>
+
+</body>
+</html>
