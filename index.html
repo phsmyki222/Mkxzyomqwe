@@ -884,26 +884,36 @@ img {
   line-height: 1.6;
 }
 
-/* BOTTOM NAVIGATION BAR (MATCHING SCREENSHOT) */
-.app-bottom-nav {
+/* BOTTOM MOBILE TAP MENU */
+.bottom-tab-bar {
   position: fixed;
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 1300;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  align-items: center;
-  gap: 4px;
-  padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
-  background: rgba(20, 19, 16, 0.96);
-  border-top: 1px solid var(--line);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  z-index: 950;
+  width: 100%;
+  background: rgba(18, 18, 16, 0.97);
+  border-top: 1px solid rgba(197, 163, 107, 0.22);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding-bottom: env(safe-area-inset-bottom);
+  box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.55);
 }
 
-.app-nav-btn {
+.bottom-tab-inner {
+  width: 100%;
+  max-width: var(--content-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 4px;
+  padding: 6px 8px;
+}
+
+.bottom-tab-btn {
   position: relative;
+  min-width: 0;
   min-height: 54px;
   display: flex;
   flex-direction: column;
@@ -912,90 +922,130 @@ img {
   gap: 4px;
   padding: 6px 4px;
   border: 1px solid transparent;
-  border-radius: 10px;
+  border-radius: 13px;
   background: transparent;
   color: var(--ivory);
   cursor: pointer;
   touch-action: manipulation;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
 }
 
-.app-nav-btn svg {
+.bottom-tab-btn:active {
+  transform: scale(0.95);
+}
+
+.bottom-tab-btn.is-active {
+  background: rgba(197, 163, 107, 0.20);
+  border-color: rgba(197, 163, 107, 0.34);
+  color: var(--gold);
+}
+
+.bottom-tab-icon {
   width: 21px;
   height: 21px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bottom-tab-icon svg {
+  width: 20px;
+  height: 20px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.9;
   stroke-linecap: round;
   stroke-linejoin: round;
-  flex: 0 0 auto;
 }
 
-.app-nav-btn span {
+.bottom-tab-label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-size: 11px;
   font-weight: 700;
   line-height: 1.15;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 100%;
+  color: inherit;
 }
 
-.app-nav-btn.is-active {
-  background: rgba(169, 130, 77, 0.34);
-  border-color: rgba(197, 163, 107, 0.28);
-  color: var(--ivory);
-}
-
-.app-nav-btn.is-active svg {
-  stroke: var(--gold);
-}
-
-/* MORE MENU SHEET */
-.app-more-backdrop {
+/* 21-LANGUAGE SELECTION DRAWER SHEET */
+.more-drawer-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 1400;
-  display: none;
-  align-items: flex-end;
-  justify-content: center;
-  padding: 12px 12px calc(76px + env(safe-area-inset-bottom));
-  background: rgba(0, 0, 0, 0.65);
+  z-index: 940;
+  background: rgba(0, 0, 0, 0.68);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
 }
 
-.app-more-backdrop.is-open {
-  display: flex;
+.more-drawer-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
 }
 
-.app-more-sheet {
+.more-drawer-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(66px + env(safe-area-inset-bottom));
+  z-index: 945;
   width: 100%;
   max-width: var(--content-width);
-  padding: 16px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-  box-shadow: var(--shadow);
+  margin: 0 auto;
+  padding: 0 12px 10px;
+  transform: translateY(24px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 0.24s ease, opacity 0.24s ease, visibility 0.24s ease;
 }
 
-.app-more-header {
+.more-drawer-sheet.is-open {
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.more-drawer-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: 0 -10px 36px rgba(0, 0, 0, 0.65);
+  max-height: 62vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.more-drawer-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 10px;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex: 0 0 auto;
 }
 
-.app-more-title {
+.more-drawer-title {
   margin: 0;
   color: var(--gold);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 850;
-  letter-spacing: 1.8px;
+  letter-spacing: 2px;
   text-transform: uppercase;
 }
 
-.app-more-close {
-  min-width: 36px;
-  min-height: 36px;
+.more-drawer-close {
+  min-width: 34px;
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--background);
@@ -1005,23 +1055,49 @@ img {
   cursor: pointer;
 }
 
-.app-more-list {
+.more-drawer-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
+  overflow-y: auto;
+  padding-right: 2px;
+  -webkit-overflow-scrolling: touch;
 }
 
-.app-more-item {
-  min-height: 44px;
+.more-drawer-item {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
   padding: 10px 12px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 14px;
   background: var(--background);
   color: var(--ivory);
   font-size: 13px;
   font-weight: 700;
-  text-align: start;
+  text-align: left;
   cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.more-drawer-item:active,
+.more-drawer-item.is-selected {
+  background: rgba(197, 163, 107, 0.18);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.more-drawer-item-sub {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.more-drawer-item.is-selected .more-drawer-item-sub {
+  color: var(--gold);
 }
 
 /* CHRISTMAS CAP, WRAPPED LIGHTS, MULTI-SIZE TREES & REAL SNOWDROPS */
@@ -1211,6 +1287,10 @@ html[dir="rtl"] .eyebrow {
   text-align: right;
 }
 
+html[dir="rtl"] .more-drawer-item {
+  text-align: right;
+}
+
 /* SMALL ANDROID PHONES */
 @media (max-width: 350px) {
   .quick-actions {
@@ -1231,6 +1311,14 @@ html[dir="rtl"] .eyebrow {
 
   .app-slide {
     flex-basis: 94%;
+  }
+
+  .bottom-tab-label {
+    font-size: 10px;
+  }
+
+  .more-drawer-grid {
+    grid-template-columns: 1fr;
   }
 
   .xmas-cap-svg {
@@ -1404,7 +1492,7 @@ html[dir="rtl"] .eyebrow {
 <main class="app-view">
 
 <!-- HERO -->
-<section class="app-card app-hero" id="top">
+<section class="app-card app-hero" id="home">
 
   <img
     class="hero-background"
@@ -2026,68 +2114,73 @@ html[dir="rtl"] .eyebrow {
 
 </main>
 
-<!-- BOTTOM NAVIGATION BAR -->
-<nav class="app-bottom-nav" aria-label="Primary navigation">
-  <button class="app-nav-btn" type="button" data-nav-target="top" aria-label="بيت">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/>
-    </svg>
-    <span>بيت</span>
-  </button>
-
-  <button class="app-nav-btn is-active" type="button" data-nav-target="organisation" aria-label="يقود">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M6 3h9l4 4v14H6V3Z"/>
-      <path d="M15 3v4h4"/>
-      <path d="M9 12h6M9 16h6"/>
-    </svg>
-    <span>يقود</span>
-  </button>
-
-  <button class="app-nav-btn" type="button" data-nav-target="news" aria-label="قصص">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M6 3h12v18H6V3Z"/>
-      <path d="M9 8h6M9 12h6M9 16h4"/>
-    </svg>
-    <span>قصص</span>
-  </button>
-
-  <button class="app-nav-btn" type="button" data-nav-target="magazine" aria-label="المجلات">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 0-3 3V4Z"/>
-      <path d="M5 17h14"/>
-    </svg>
-    <span>المجلات</span>
-  </button>
-
-  <button class="app-nav-btn" type="button" id="more-menu-btn" data-nav-more aria-label="أكثر" aria-expanded="false">
-    <svg viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor;stroke:none;">
-      <circle cx="6.5" cy="12" r="1.7"/>
-      <circle cx="12" cy="12" r="1.7"/>
-      <circle cx="17.5" cy="12" r="1.7"/>
-    </svg>
-    <span>أكثر</span>
-  </button>
-</nav>
-
-<!-- MORE SHEET -->
-<div class="app-more-backdrop" id="more-menu-backdrop" aria-hidden="true">
-  <div class="app-more-sheet" role="dialog" aria-modal="true" aria-label="More sections">
-    <div class="app-more-header">
-      <p class="app-more-title">أكثر • MORE</p>
-      <button class="app-more-close" type="button" id="more-menu-close" aria-label="Close">✕</button>
+<!-- 21-LANGUAGE SELECTION DRAWER SHEET -->
+<div class="more-drawer-backdrop" id="moreDrawerBackdrop" aria-hidden="true"></div>
+<aside class="more-drawer-sheet" id="moreDrawerSheet" aria-label="Language selection menu" aria-hidden="true">
+  <div class="more-drawer-panel">
+    <div class="more-drawer-header">
+      <p class="more-drawer-title" id="langMenuTitle">21 LANGUAGES</p>
+      <button type="button" class="more-drawer-close" id="closeMoreDrawer" aria-label="Close language menu">✕</button>
     </div>
-    <div class="app-more-list">
-      <button class="app-more-item" type="button" data-scroll-target="sports">Sports</button>
-      <button class="app-more-item" type="button" data-scroll-target="zeaviq">ZEAVIQ SPORTS™</button>
-      <button class="app-more-item" type="button" data-scroll-target="formats">Original Formats</button>
-      <button class="app-more-item" type="button" data-scroll-target="vikquathel">VIKQUATHEL™</button>
-      <button class="app-more-item" type="button" data-scroll-target="competitions">Competitions</button>
-      <button class="app-more-item" type="button" data-scroll-target="perfume">Perfume</button>
-      <button class="app-more-item" type="button" data-scroll-target="faq">FAQ</button>
-    </div>
+    <div class="more-drawer-grid" id="languageMenuGrid" role="listbox" aria-label="Select language"></div>
   </div>
-</div>
+</aside>
+
+<!-- MOBILE BOTTOM TAP NAVIGATION BAR -->
+<nav class="bottom-tab-bar" aria-label="Mobile app navigation">
+  <div class="bottom-tab-inner">
+
+    <button type="button" class="bottom-tab-btn is-active" data-tab-target="home" aria-label="Home">
+      <span class="bottom-tab-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/>
+        </svg>
+      </span>
+      <span class="bottom-tab-label">Home</span>
+    </button>
+
+    <button type="button" class="bottom-tab-btn" data-tab-target="sports" aria-label="Sports">
+      <span class="bottom-tab-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0V4ZM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/>
+        </svg>
+      </span>
+      <span class="bottom-tab-label">Sports</span>
+    </button>
+
+    <button type="button" class="bottom-tab-btn" data-tab-target="competitions" aria-label="Competitions">
+      <span class="bottom-tab-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 3 4 6.5V12c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V6.5L12 3Z"/>
+          <path d="m9.5 12 1.8 1.8 3.4-3.6"/>
+        </svg>
+      </span>
+      <span class="bottom-tab-label">Competitions</span>
+    </button>
+
+    <button type="button" class="bottom-tab-btn" data-tab-target="magazine" aria-label="Magazine">
+      <span class="bottom-tab-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/>
+          <path d="M8 8h8M8 12h8M8 16h5"/>
+        </svg>
+      </span>
+      <span class="bottom-tab-label">Magazine</span>
+    </button>
+
+    <button type="button" class="bottom-tab-btn" id="moreTabBtn" data-tab-more="true" aria-label="More" aria-expanded="false">
+      <span class="bottom-tab-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <circle cx="6" cy="12" r="1.5"/>
+          <circle cx="12" cy="12" r="1.5"/>
+          <circle cx="18" cy="12" r="1.5"/>
+        </svg>
+      </span>
+      <span class="bottom-tab-label" id="moreTabLabel">More</span>
+    </button>
+
+  </div>
+</nav>
 
 <script>
 (function () {
@@ -2130,7 +2223,7 @@ html[dir="rtl"] .eyebrow {
   }
 
   window.PhrinusomyisApp = {
-    version: "1.0.2-xmas",
+    version: "1.0.1-xmas",
     brand: "PHRINUSOMYIS™",
     notifyHost: sendToAppHost,
     scrollTo: function (id) {
@@ -2146,70 +2239,200 @@ html[dir="rtl"] .eyebrow {
 
   sendToAppHost({ type: "APP_READY", brand: "PHRINUSOMYIS™" });
 
-  /* BOTTOM NAVIGATION BAR & MORE SHEET */
-  const navButtons = Array.from(document.querySelectorAll(".app-bottom-nav .app-nav-btn"));
-  const moreBtn = document.getElementById("more-menu-btn");
-  const moreBackdrop = document.getElementById("more-menu-backdrop");
-  const moreCloseBtn = document.getElementById("more-menu-close");
+  /* 21 LANGUAGES DATA */
+  const TWENTY_ONE_LANGUAGES = [
+    { code: "en", name: "English", native: "English", menuTitle: "21 LANGUAGES", moreLabel: "More" },
+    { code: "fr", name: "French", native: "Français", menuTitle: "21 LANGUES", moreLabel: "Plus" },
+    { code: "es", name: "Spanish", native: "Español", menuTitle: "21 IDIOMAS", moreLabel: "Más" },
+    { code: "de", name: "German", native: "Deutsch", menuTitle: "21 SPRACHEN", moreLabel: "Mehr" },
+    { code: "ar", name: "Arabic", native: "العربية", menuTitle: "21 لغة", moreLabel: "المزيد" },
+    { code: "zh-CN", name: "Chinese", native: "简体中文", menuTitle: "21 种语言", moreLabel: "更多" },
+    { code: "ru", name: "Russian", native: "Русский", menuTitle: "21 ЯЗЫК", moreLabel: "Ещё" },
+    { code: "pt", name: "Portuguese", native: "Português", menuTitle: "21 IDIOMAS", moreLabel: "Mais" },
+    { code: "ja", name: "Japanese", native: "日本語", menuTitle: "21言語", moreLabel: "その他" },
+    { code: "ko", name: "Korean", native: "한국어", menuTitle: "21개 언어", moreLabel: "더보기" },
+    { code: "it", name: "Italian", native: "Italiano", menuTitle: "21 LINGUE", moreLabel: "Altro" },
+    { code: "nl", name: "Dutch", native: "Nederlands", menuTitle: "21 TALEN", moreLabel: "Meer" },
+    { code: "tr", name: "Turkish", native: "Türkçe", menuTitle: "21 DİL", moreLabel: "Daha" },
+    { code: "hi", name: "Hindi", native: "हिन्दी", menuTitle: "21 भाषाएं", moreLabel: "अधिक" },
+    { code: "id", name: "Indonesian", native: "Bahasa Indonesia", menuTitle: "21 BAHASA", moreLabel: "Lainnya" },
+    { code: "vi", name: "Vietnamese", native: "Tiếng Việt", menuTitle: "21 NGÔN NGỮ", moreLabel: "Thêm" },
+    { code: "th", name: "Thai", native: "ไทย", menuTitle: "21 ภาษา", moreLabel: "เพิ่มเติม" },
+    { code: "pl", name: "Polish", native: "Polski", menuTitle: "21 JĘZYKÓW", moreLabel: "Więcej" },
+    { code: "sv", name: "Swedish", native: "Svenska", menuTitle: "21 SPRÅK", moreLabel: "Mer" },
+    { code: "fi", name: "Finnish", native: "Suomi", menuTitle: "21 KIELTÄ", moreLabel: "Lisää" },
+    { code: "da", name: "Danish", native: "Dansk", menuTitle: "21 SPROG", moreLabel: "Mere" }
+  ];
 
-  function setActiveNavButton(activeBtn) {
-    navButtons.forEach(function (btn) {
-      btn.classList.toggle("is-active", btn === activeBtn);
-    });
+  function updateLanguageMenuUI(langCode) {
+    const activeLang = TWENTY_ONE_LANGUAGES.find(function (l) {
+      return l.code === langCode;
+    }) || TWENTY_ONE_LANGUAGES[0];
+
+    const titleEl = document.getElementById("langMenuTitle");
+    if (titleEl) {
+      titleEl.textContent = activeLang.menuTitle;
+    }
+
+    const moreLabelEl = document.getElementById("moreTabLabel");
+    if (moreLabelEl) {
+      moreLabelEl.textContent = activeLang.moreLabel;
+    }
+
+    const gridEl = document.getElementById("languageMenuGrid");
+    if (gridEl) {
+      Array.from(gridEl.querySelectorAll(".more-drawer-item")).forEach(function (btn) {
+        const selected = btn.dataset.langCode === activeLang.code;
+        btn.classList.toggle("is-selected", selected);
+        btn.setAttribute("aria-selected", selected ? "true" : "false");
+      });
+    }
   }
 
-  function closeMoreMenu() {
-    if (!moreBackdrop) return;
-    moreBackdrop.classList.remove("is-open");
-    moreBackdrop.setAttribute("aria-hidden", "true");
-    if (moreBtn) moreBtn.setAttribute("aria-expanded", "false");
-  }
+  /* MOBILE BOTTOM TAP NAVIGATION & 21-LANGUAGE DRAWER */
+  (function initBottomTapMenu() {
+    const tabButtons = Array.from(document.querySelectorAll(".bottom-tab-btn[data-tab-target]"));
+    const moreBtn = document.getElementById("moreTabBtn");
+    const backdrop = document.getElementById("moreDrawerBackdrop");
+    const drawer = document.getElementById("moreDrawerSheet");
+    const closeBtn = document.getElementById("closeMoreDrawer");
+    const gridEl = document.getElementById("languageMenuGrid");
 
-  function openMoreMenu() {
-    if (!moreBackdrop) return;
-    moreBackdrop.classList.add("is-open");
-    moreBackdrop.setAttribute("aria-hidden", "false");
-    if (moreBtn) moreBtn.setAttribute("aria-expanded", "true");
-  }
+    if (gridEl && !gridEl.children.length) {
+      TWENTY_ONE_LANGUAGES.forEach(function (lang) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "more-drawer-item notranslate";
+        btn.setAttribute("translate", "no");
+        btn.setAttribute("role", "option");
+        btn.dataset.langCode = lang.code;
 
-  navButtons.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      if (btn.hasAttribute("data-nav-more")) {
-        const isOpen = moreBackdrop && moreBackdrop.classList.contains("is-open");
-        if (isOpen) {
-          closeMoreMenu();
-        } else {
-          openMoreMenu();
-        }
-        sendToAppHost({ type: "TOGGLE_MORE_MENU", open: !isOpen });
-        return;
-      }
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = lang.native;
 
-      closeMoreMenu();
-      setActiveNavButton(btn);
-      const targetId = btn.dataset.navTarget;
-      const target = document.getElementById(targetId);
-      if (target) {
-        target.scrollIntoView({
-          behavior: reducedMotion.matches ? "auto" : "smooth",
-          block: "start"
+        const subSpan = document.createElement("span");
+        subSpan.className = "more-drawer-item-sub";
+        subSpan.textContent = lang.name;
+
+        btn.appendChild(nameSpan);
+        btn.appendChild(subSpan);
+
+        btn.addEventListener("click", function () {
+          closeMoreDrawer();
+          updateLanguageMenuUI(lang.code);
+          if (window.PhrinusomyisApp && typeof window.PhrinusomyisApp.setLanguage === "function") {
+            window.PhrinusomyisApp.setLanguage(lang.code);
+          }
+          sendToAppHost({ type: "SELECT_LANGUAGE", language: lang.code });
         });
-      }
-      sendToAppHost({ type: "BOTTOM_NAV_SELECT", target: targetId });
-    });
-  });
 
-  if (moreCloseBtn) {
-    moreCloseBtn.addEventListener("click", closeMoreMenu);
-  }
+        gridEl.appendChild(btn);
+      });
+    }
 
-  if (moreBackdrop) {
-    moreBackdrop.addEventListener("click", function (e) {
-      if (e.target === moreBackdrop) {
-        closeMoreMenu();
+    function setActiveTab(targetId) {
+      tabButtons.forEach(function (btn) {
+        const match = btn.dataset.tabTarget === targetId;
+        btn.classList.toggle("is-active", match);
+        btn.setAttribute("aria-pressed", match ? "true" : "false");
+      });
+    }
+
+    function openMoreDrawer() {
+      if (!backdrop || !drawer) return;
+      backdrop.classList.add("is-open");
+      drawer.classList.add("is-open");
+      backdrop.setAttribute("aria-hidden", "false");
+      drawer.setAttribute("aria-hidden", "false");
+      if (moreBtn) {
+        moreBtn.setAttribute("aria-expanded", "true");
+        moreBtn.classList.add("is-active");
+      }
+      sendToAppHost({ type: "OPEN_LANGUAGE_MENU" });
+    }
+
+    function closeMoreDrawer() {
+      if (!backdrop || !drawer) return;
+      backdrop.classList.remove("is-open");
+      drawer.classList.remove("is-open");
+      backdrop.setAttribute("aria-hidden", "true");
+      drawer.setAttribute("aria-hidden", "true");
+      if (moreBtn) {
+        moreBtn.setAttribute("aria-expanded", "false");
+        moreBtn.classList.remove("is-active");
+      }
+    }
+
+    tabButtons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const targetId = btn.dataset.tabTarget;
+        closeMoreDrawer();
+        setActiveTab(targetId);
+
+        if (targetId === "home") {
+          window.scrollTo({
+            top: 0,
+            behavior: reducedMotion.matches ? "auto" : "smooth"
+          });
+          sendToAppHost({ type: "BOTTOM_TAB_SELECT", tab: "home" });
+          return;
+        }
+
+        const targetEl = document.getElementById(targetId);
+        if (targetEl) {
+          targetEl.scrollIntoView({
+            behavior: reducedMotion.matches ? "auto" : "smooth",
+            block: "start"
+          });
+        }
+        sendToAppHost({ type: "BOTTOM_TAB_SELECT", tab: targetId });
+      });
+    });
+
+    if (moreBtn) {
+      moreBtn.addEventListener("click", function () {
+        const isOpen = drawer && drawer.classList.contains("is-open");
+        if (isOpen) {
+          closeMoreDrawer();
+        } else {
+          openMoreDrawer();
+        }
+      });
+    }
+
+    if (closeBtn) {
+      closeBtn.addEventListener("click", closeMoreDrawer);
+    }
+
+    if (backdrop) {
+      backdrop.addEventListener("click", closeMoreDrawer);
+    }
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && drawer && drawer.classList.contains("is-open")) {
+        closeMoreDrawer();
       }
     });
-  }
+
+    const trackedSections = ["home", "sports", "competitions", "magazine"];
+    if ("IntersectionObserver" in window) {
+      const tabObserver = new IntersectionObserver(function (entries) {
+        if (drawer && drawer.classList.contains("is-open")) return;
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.25) {
+            setActiveTab(entry.target.id);
+          }
+        });
+      }, {
+        threshold: [0.25]
+      });
+
+      trackedSections.forEach(function (id) {
+        const section = document.getElementById(id);
+        if (section) tabObserver.observe(section);
+      });
+    }
+  })();
 
   /* CHRISTMAS TREES, WRAPPED LIGHTS, CAPS & REAL SNOWDROPS */
   (function initChristmasDecorations() {
@@ -2420,7 +2643,7 @@ html[dir="rtl"] .eyebrow {
       const flakeCount = 110;
       for (let s = 0; s < flakeCount; s++) {
         const flake = document.createElement("span");
-        const size = "3.5px";
+        const size = (3.5 + (s % 5) * 1.4).toFixed(1) + "px";
         flake.className = "xmas-snowflake";
         flake.style.setProperty("--x", ((s * 19.7) % 99 + 0.5).toFixed(1) + "%");
         flake.style.setProperty("--size", size);
@@ -2447,7 +2670,7 @@ html[dir="rtl"] .eyebrow {
         acceptNode: function (node) {
           const parent = node.parentElement;
           if (!parent) return NodeFilter.FILTER_REJECT;
-          if (parent.closest(".phrinusomyis-spectrum, script, style, #google_translate_element")) {
+          if (parent.closest(".phrinusomyis-spectrum, script, style, #google_translate_element, .more-drawer-sheet")) {
             return NodeFilter.FILTER_REJECT;
           }
           if (/PHRINUSOMYIS™?/i.test(node.nodeValue)) {
@@ -2492,7 +2715,6 @@ html[dir="rtl"] .eyebrow {
   /* CONTENT SHORTCUTS */
   document.querySelectorAll("[data-scroll-target]").forEach(function (control) {
     control.addEventListener("click", function () {
-      closeMoreMenu();
       const targetId = control.dataset.scrollTarget;
       const target = document.getElementById(targetId);
       if (!target) return;
@@ -2977,6 +3199,7 @@ html[dir="rtl"] .eyebrow {
     const norm = normaliseLanguage(language);
     selectedLanguage = norm;
     applyDirectionForLang(norm);
+    updateLanguageMenuUI(norm);
     window.PhrinusomyisApp.language = norm;
 
     if (norm === DEFAULT_LANGUAGE) {
@@ -3036,6 +3259,7 @@ html[dir="rtl"] .eyebrow {
 
   selectedLanguage = initialLanguage;
   applyDirectionForLang(initialLanguage);
+  updateLanguageMenuUI(initialLanguage);
   window.PhrinusomyisApp.language = initialLanguage;
 
   if (initialLanguage !== DEFAULT_LANGUAGE) {
