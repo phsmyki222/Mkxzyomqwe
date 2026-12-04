@@ -1,0 +1,2385 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1, viewport-fit=cover"
+>
+
+<title>THE POWERSHIFT — Edition 001 | PHRINUSOMYIS™ Magazine</title>
+
+<meta
+  name="robots"
+  content="noindex, nofollow, noarchive, nosnippet, noimageindex"
+>
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="bingbot" content="noindex, nofollow">
+<meta name="theme-color" content="#171715">
+<meta name="color-scheme" content="dark">
+<meta name="application-name" content="PHRINUSOMYIS™">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta
+  name="apple-mobile-web-app-status-bar-style"
+  content="black-translucent"
+>
+
+<link
+  rel="icon"
+  type="image/png"
+  href="https://www.phrinusomyis.com/phrinusomyis_logo.png"
+>
+
+<style>
+:root {
+  --background:#171715;
+  --surface:#25241f;
+  --surface-soft:#302e28;
+  --surface-deep:#10100f;
+  --ivory:#f2eee5;
+  --gold:#c5a36b;
+  --gold-light:#e4c58c;
+  --bronze:#a9824d;
+  --muted:#bcb5a9;
+  --text-soft:#c9c2b6;
+  --line:rgba(197,163,107,.24);
+  --line-strong:rgba(197,163,107,.48);
+  --radius:22px;
+  --small-radius:17px;
+  --shadow:0 14px 34px rgba(0,0,0,.28);
+  --heading-font:"Aptos Display","Segoe UI",Arial,sans-serif;
+  --body-font:"Aptos","Segoe UI",Arial,sans-serif;
+  --editorial-font:Georgia,"Times New Roman",serif;
+  --page-gap:14px;
+}
+
+* {
+  box-sizing:border-box;
+}
+
+html {
+  width:100%;
+  min-height:100%;
+  margin:0;
+  background:var(--background);
+  color-scheme:dark;
+  scroll-behavior:smooth;
+  scroll-padding-top:12px;
+  overscroll-behavior-y:contain;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+
+body {
+  position:relative;
+  width:100%;
+  min-width:0;
+  min-height:100vh;
+  margin:0;
+  padding:
+    env(safe-area-inset-top)
+    0
+    env(safe-area-inset-bottom);
+  overflow-x:hidden;
+  background:var(--background);
+  color:var(--ivory);
+  font-family:var(--body-font);
+  font-size:16px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overscroll-behavior:contain;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+  -webkit-tap-highlight-color:transparent;
+}
+
+button {
+  font:inherit;
+  -webkit-tap-highlight-color:transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+[tabindex="0"]:focus-visible {
+  outline:2px solid var(--gold);
+  outline-offset:4px;
+}
+
+img {
+  display:block;
+  width:100%;
+  max-width:100%;
+  height:auto;
+  object-fit:contain;
+  object-position:center;
+}
+
+/* PHRINUSOMYIS™ COLOUR TREATMENT */
+
+.phrinusomyis-spectrum {
+  display:inline-block;
+  font-weight:850;
+  background-image:linear-gradient(
+    90deg,
+    #ff1e1e 0%,
+    #ff7a00 10%,
+    #ffd700 20%,
+    #1be845 30%,
+    #00e5ff 40%,
+    #1e5eff 50%,
+    #8b2eff 60%,
+    #ff5ec4 70%,
+    #ff1476 78%,
+    #00d4c8 86%,
+    #b678ff 93%,
+    #ffd700 100%,
+    #ff1e1e 110%
+  );
+  background-size:240% 100%;
+  background-position:0 50%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  -webkit-text-fill-color:transparent;
+  animation:phrinusomyisBreathing 7s ease-in-out infinite;
+  will-change:background-position,filter;
+}
+
+@keyframes phrinusomyisBreathing {
+  0%,
+  100% {
+    background-position:0 50%;
+    filter:brightness(.95)
+      drop-shadow(0 0 0 rgba(255,215,0,0));
+  }
+
+  50% {
+    background-position:100% 50%;
+    filter:brightness(1.18)
+      drop-shadow(0 0 6px rgba(197,163,107,.32));
+  }
+}
+
+/* WEBVIEW */
+
+.app-view {
+  width:100%;
+  margin:0;
+  padding:
+    10px
+    max(12px,env(safe-area-inset-right))
+    max(30px,env(safe-area-inset-bottom))
+    max(12px,env(safe-area-inset-left));
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:var(--page-gap);
+}
+
+/* CARDS */
+
+.app-card,
+.app-statement {
+  width:100%;
+  min-width:0;
+  margin:0;
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:var(--surface);
+  box-shadow:var(--shadow);
+}
+
+.app-card {
+  padding:18px;
+}
+
+.app-card-dark {
+  background:
+    radial-gradient(
+      circle at 90% 0,
+      rgba(197,163,107,.10),
+      transparent 42%
+    ),
+    var(--surface);
+}
+
+/* TYPOGRAPHY */
+
+.section-label,
+.eyebrow {
+  margin:0 0 9px;
+  color:var(--gold);
+  font-size:10px;
+  font-weight:850;
+  line-height:1.35;
+  letter-spacing:2.2px;
+  text-transform:uppercase;
+}
+
+.section-heading {
+  margin:0;
+  color:var(--ivory);
+  font-family:var(--heading-font);
+  font-size:clamp(28px,8.5vw,39px);
+  font-weight:800;
+  line-height:1.08;
+  letter-spacing:-1px;
+  overflow-wrap:anywhere;
+}
+
+.section-intro {
+  margin:14px 0 0;
+  color:var(--muted);
+  font-size:15px;
+  line-height:1.65;
+}
+
+/* BUTTON */
+
+.app-button {
+  min-height:50px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  margin-top:18px;
+  padding:13px 19px;
+  border:1px solid var(--gold);
+  border-radius:999px;
+  background:var(--gold);
+  color:var(--background);
+  font-size:11px;
+  font-weight:850;
+  line-height:1.15;
+  letter-spacing:1.1px;
+  text-align:center;
+  text-transform:uppercase;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+
+.app-button:active {
+  transform:scale(.97);
+  background:var(--bronze);
+}
+
+/* HERO */
+
+.powershift-hero {
+  position:relative;
+  padding:0;
+  isolation:isolate;
+  background:var(--surface-deep);
+}
+
+.hero-background {
+  position:absolute;
+  inset:0;
+  z-index:-3;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  background:var(--background);
+}
+
+.powershift-hero::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  background:linear-gradient(
+    to top,
+    rgba(23,23,21,1) 3%,
+    rgba(23,23,21,.97) 31%,
+    rgba(23,23,21,.74) 61%,
+    rgba(23,23,21,.26) 100%
+  );
+  pointer-events:none;
+}
+
+.powershift-hero::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:radial-gradient(
+    circle at 82% 13%,
+    rgba(197,163,107,.21),
+    transparent 36%
+  );
+  pointer-events:none;
+}
+
+.hero-content {
+  min-height:min(630px,85svh);
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  padding:26px 20px 24px;
+}
+
+.hero-logo {
+  width:140px;
+  height:auto;
+  margin:0 0 17px;
+  padding:7px;
+  border-radius:10px;
+  background:var(--ivory);
+}
+
+.hero-kicker {
+  margin:0 0 10px;
+  color:var(--gold);
+  font-size:10px;
+  font-weight:850;
+  letter-spacing:2.3px;
+  text-transform:uppercase;
+}
+
+.powershift-hero h1 {
+  margin:0;
+  color:var(--gold-light);
+  font-family:var(--heading-font);
+  font-size:clamp(39px,12vw,61px);
+  font-weight:850;
+  line-height:.94;
+  letter-spacing:-1.7px;
+  overflow-wrap:anywhere;
+}
+
+.hero-edition {
+  display:block;
+  margin-top:11px;
+  color:var(--ivory);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2.3px;
+  text-transform:uppercase;
+}
+
+.hero-tagline {
+  margin:15px 0 0;
+  color:var(--gold-light);
+  font-family:var(--editorial-font);
+  font-size:21px;
+  font-style:italic;
+  line-height:1.35;
+}
+
+.hero-description {
+  margin:13px 0 0;
+  color:#ddd6ca;
+  font-size:14px;
+  line-height:1.58;
+}
+
+/* COVER */
+
+.cover-card {
+  padding:0;
+  background:
+    radial-gradient(
+      circle at 85% 12%,
+      rgba(197,163,107,.12),
+      transparent 38%
+    ),
+    var(--surface-deep);
+}
+
+.cover-image-area {
+  padding:18px 18px 0;
+}
+
+.cover-image-frame {
+  max-width:340px;
+  margin:0 auto;
+  padding:7px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--background);
+  box-shadow:0 20px 32px rgba(0,0,0,.40);
+}
+
+.cover-image-frame img {
+  width:100%;
+  height:auto;
+  border-radius:7px;
+}
+
+.cover-caption {
+  padding:20px 18px 22px;
+  text-align:center;
+}
+
+.cover-caption p {
+  margin:0;
+  color:var(--gold-light);
+  font-family:var(--editorial-font);
+  font-size:22px;
+  font-style:italic;
+  line-height:1.35;
+}
+
+.cover-caption span {
+  display:block;
+  margin-top:9px;
+  color:var(--muted);
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:1.8px;
+  text-transform:uppercase;
+}
+
+/* STATEMENT */
+
+.app-statement {
+  padding:27px 20px;
+  text-align:center;
+  background:linear-gradient(135deg,#25241f,#302e28);
+}
+
+.app-statement p {
+  margin:0 0 8px;
+  color:var(--gold);
+  font-size:10px;
+  font-weight:850;
+  letter-spacing:2.3px;
+  text-transform:uppercase;
+}
+
+.app-statement h2 {
+  margin:0;
+  color:var(--ivory);
+  font-family:var(--heading-font);
+  font-size:27px;
+  font-weight:800;
+  line-height:1.12;
+}
+
+/* ARTICLE INTRO */
+
+.article-intro {
+  padding:18px;
+  border:1px solid var(--line);
+  border-inline-start:3px solid var(--gold);
+  border-radius:var(--small-radius);
+  background:var(--background);
+}
+
+.article-intro h2 {
+  margin:12px 0 0;
+  color:var(--ivory);
+  font-family:var(--heading-font);
+  font-size:30px;
+  font-weight:800;
+  line-height:1.12;
+  letter-spacing:-.8px;
+}
+
+.article-intro p {
+  margin:15px 0 0;
+  color:var(--muted);
+  font-family:var(--editorial-font);
+  font-size:17px;
+  line-height:1.7;
+}
+
+/* ARTICLE NAVIGATION */
+
+.article-navigation {
+  padding:18px;
+  border:1px solid var(--line);
+  border-radius:var(--small-radius);
+  background:var(--background);
+}
+
+.article-navigation h3 {
+  margin:0 0 9px;
+  color:var(--gold);
+  font-size:10px;
+  font-weight:850;
+  letter-spacing:1.8px;
+  text-transform:uppercase;
+}
+
+.article-navigation a {
+  min-height:44px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 0;
+  border-bottom:1px solid rgba(197,163,107,.15);
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.4;
+}
+
+.article-navigation a:last-child {
+  border-bottom:0;
+}
+
+.article-navigation a::after {
+  content:"›";
+  flex:0 0 auto;
+  margin-inline-start:auto;
+  color:var(--gold);
+  font-size:20px;
+}
+
+/* ARTICLE */
+
+.article-section {
+  scroll-margin-top:12px;
+}
+
+.article-section + .article-section {
+  margin-top:38px;
+}
+
+.article-number {
+  display:block;
+  margin-bottom:10px;
+  color:var(--gold);
+  font-size:9px;
+  font-weight:850;
+  letter-spacing:1.7px;
+  text-transform:uppercase;
+}
+
+.article-section h3 {
+  margin:0 0 15px;
+  color:var(--gold-light);
+  font-family:var(--heading-font);
+  font-size:27px;
+  font-weight:800;
+  line-height:1.17;
+}
+
+.article-section p {
+  margin:0 0 17px;
+  color:var(--text-soft);
+  font-size:15px;
+  line-height:1.82;
+}
+
+.article-section p:last-child {
+  margin-bottom:0;
+}
+
+.article-section strong {
+  color:var(--ivory);
+  font-weight:750;
+}
+
+.article-section-dark,
+.article-section-gold {
+  margin-right:-18px;
+  margin-left:-18px;
+  padding:25px 18px;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+
+.article-section-dark {
+  background:
+    radial-gradient(
+      circle at 88% 7%,
+      rgba(197,163,107,.11),
+      transparent 37%
+    ),
+    linear-gradient(145deg,#302e28,#1a1a18);
+}
+
+.article-section-gold {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(197,163,107,.12),
+      rgba(197,163,107,.03)
+    );
+  border-color:var(--line-strong);
+}
+
+/* QUOTE */
+
+.pull-quote {
+  margin:25px 0;
+  padding:18px;
+  border-inline-start:3px solid var(--gold);
+  border-radius:12px;
+  background:rgba(197,163,107,.09);
+}
+
+.pull-quote p {
+  margin:0;
+  color:var(--gold-light);
+  font-family:var(--editorial-font);
+  font-size:20px;
+  font-style:italic;
+  line-height:1.5;
+}
+
+/* CONCLUSION */
+
+.tagline-conclusion {
+  margin-top:25px;
+  padding:20px;
+  border:1px solid var(--line-strong);
+  border-inline-start:4px solid var(--gold);
+  border-radius:var(--small-radius);
+  background:
+    linear-gradient(
+      120deg,
+      rgba(197,163,107,.13),
+      var(--background)
+    );
+  text-align:center;
+}
+
+.tagline-label {
+  display:block;
+  margin-bottom:11px;
+  color:var(--bronze);
+  font-size:9px;
+  font-weight:850;
+  letter-spacing:1.8px;
+  text-transform:uppercase;
+}
+
+.final-tagline {
+  display:block;
+  color:var(--gold-light);
+  font-family:var(--editorial-font);
+  font-size:26px;
+  font-weight:700;
+  font-style:italic;
+  line-height:1.3;
+}
+
+/* SHARE */
+
+.share-card {
+  background:
+    radial-gradient(
+      circle at 91% 8%,
+      rgba(197,163,107,.13),
+      transparent 38%
+    ),
+    var(--surface);
+}
+
+.share-card .app-button {
+  width:100%;
+}
+
+.share-icon {
+  width:20px;
+  height:20px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.share-icon svg {
+  width:19px;
+  height:19px;
+  fill:currentColor;
+}
+
+.share-status {
+  min-height:18px;
+  display:block;
+  margin-top:11px;
+  color:var(--gold);
+  font-size:11px;
+  line-height:1.4;
+}
+
+/* COLLECTION */
+
+.collection-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin-top:18px;
+}
+
+.magazine-card {
+  min-width:0;
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:var(--small-radius);
+  background:var(--background);
+  touch-action:manipulation;
+}
+
+.magazine-card:active {
+  transform:scale(.98);
+}
+
+.magazine-card[aria-current="page"] {
+  border-color:var(--gold);
+  box-shadow:0 0 0 2px rgba(197,163,107,.13);
+}
+
+.magazine-card img {
+  width:100%;
+  height:auto;
+  aspect-ratio:3/4;
+  object-fit:cover;
+  background:#111;
+}
+
+.magazine-card-copy {
+  padding:11px;
+}
+
+.magazine-card-title {
+  display:block;
+  color:var(--ivory);
+  font-size:11px;
+  font-weight:800;
+  line-height:1.3;
+}
+
+.magazine-card-edition {
+  display:block;
+  margin-top:4px;
+  color:var(--gold);
+  font-size:8px;
+  font-weight:800;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+}
+
+/* HIDDEN GOOGLE TRANSLATE */
+
+#google_translate_element {
+  position:fixed !important;
+  top:-10000px !important;
+  left:-10000px !important;
+  width:1px !important;
+  height:1px !important;
+  overflow:hidden !important;
+  opacity:0 !important;
+  visibility:hidden !important;
+  pointer-events:none !important;
+  z-index:-1 !important;
+}
+
+.goog-te-banner-frame,
+iframe.goog-te-banner-frame,
+.goog-te-menu-frame,
+iframe.goog-te-menu-frame,
+.goog-te-balloon-frame,
+iframe.goog-te-balloon-frame,
+#goog-gt-tt,
+.goog-te-tooltip-container,
+.goog-tooltip,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-ORHb,
+.VIpgJd-ZVi9od-ORHb-KE6vqe,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+body > .skiptranslate {
+  display:none !important;
+  visibility:hidden !important;
+  opacity:0 !important;
+  pointer-events:none !important;
+}
+
+.goog-text-highlight {
+  background:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
+  color:inherit !important;
+}
+
+html,
+html.translated-ltr,
+html.translated-rtl,
+body,
+body.translated-ltr,
+body.translated-rtl {
+  top:0 !important;
+  margin-top:0 !important;
+  padding-top:0 !important;
+}
+
+/* RTL */
+
+html[dir="rtl"] body {
+  direction:rtl;
+  text-align:right;
+  line-height:1.68;
+}
+
+html[dir="rtl"] .section-heading,
+html[dir="rtl"] .section-intro,
+html[dir="rtl"] .hero-description,
+html[dir="rtl"] .article-intro,
+html[dir="rtl"] .article-section {
+  text-align:right;
+}
+
+html[dir="rtl"] .hero-content {
+  align-items:flex-start;
+}
+
+html[dir="rtl"] .hero-logo {
+  margin-right:0;
+  margin-left:auto;
+}
+
+html[dir="rtl"] .article-navigation a::after {
+  transform:scaleX(-1);
+}
+
+html[dir="rtl"] .section-label,
+html[dir="rtl"] .eyebrow,
+html[dir="rtl"] .hero-kicker,
+html[dir="rtl"] .hero-edition,
+html[dir="rtl"] .article-number,
+html[dir="rtl"] .tagline-label,
+html[dir="rtl"] .magazine-card-edition {
+  letter-spacing:.8px;
+}
+
+html[dir="rtl"] .powershift-hero h1,
+html[dir="rtl"] .section-heading,
+html[dir="rtl"] .article-intro h2,
+html[dir="rtl"] .article-section h3 {
+  letter-spacing:0;
+  line-height:1.18;
+}
+
+/* SMALL PHONES */
+
+@media (max-width:350px) {
+  :root {
+    --page-gap:11px;
+  }
+
+  .app-view {
+    padding-right:max(9px,env(safe-area-inset-right));
+    padding-left:max(9px,env(safe-area-inset-left));
+  }
+
+  .app-card {
+    padding:15px;
+  }
+
+  .hero-content {
+    min-height:min(570px,84svh);
+    padding:22px 16px 20px;
+  }
+
+  .hero-logo {
+    width:118px;
+    margin-bottom:13px;
+  }
+
+  .powershift-hero h1 {
+    font-size:35px;
+  }
+
+  .hero-tagline {
+    font-size:18px;
+  }
+
+  .article-intro {
+    padding:15px;
+  }
+
+  .article-intro h2 {
+    font-size:27px;
+  }
+
+  .article-section h3 {
+    font-size:23px;
+  }
+
+  .article-section p {
+    font-size:14px;
+  }
+
+  .collection-grid {
+    gap:8px;
+  }
+
+  .magazine-card-copy {
+    padding:9px;
+  }
+
+  .app-button {
+    width:100%;
+  }
+}
+
+/* LANDSCAPE */
+
+@media (orientation:landscape) and (max-height:600px) {
+  .hero-content {
+    min-height:470px;
+    padding:21px 19px;
+  }
+
+  .hero-logo {
+    width:104px;
+    margin-bottom:11px;
+  }
+
+  .powershift-hero h1 {
+    font-size:clamp(38px,7vw,56px);
+  }
+
+  .hero-description {
+    max-width:590px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior:auto !important;
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div
+  id="google_translate_element"
+  aria-hidden="true"
+></div>
+
+<main class="app-view">
+
+<!-- HERO -->
+
+<section class="app-card powershift-hero">
+
+  <img
+    class="hero-background"
+    src="https://www.phrinusomyis.com/PHRINUSOMYIS-THE-POWERSHIFT-Edition001.jpg"
+    alt=""
+    loading="eager"
+    fetchpriority="high"
+  >
+
+  <div class="hero-content">
+
+    <img
+      class="hero-logo"
+      src="https://www.phrinusomyis.com/phrinusomyis_logo.png"
+      alt="PHRINUSOMYIS"
+      width="140"
+      loading="eager"
+    >
+
+    <p class="hero-kicker">
+      <span class="phrinusomyis-spectrum">PHRINUSOMYIS™</span>
+      Magazine
+    </p>
+
+    <h1>
+      THE POWERSHIFT
+    </h1>
+
+    <span class="hero-edition">
+      Edition 001
+    </span>
+
+    <p class="hero-tagline">
+      Every shift has a beginning.
+    </p>
+
+    <p class="hero-description">
+      An editorial exploration of how power moves through
+      institutions, technology, economies, culture, sport
+      and human society.
+    </p>
+
+    <button
+      class="app-button"
+      type="button"
+      data-scroll-target="powershift-article"
+    >
+      Read The Powershift
+    </button>
+
+  </div>
+
+</section>
+
+<!-- COVER -->
+
+<section class="app-card cover-card">
+
+  <div class="cover-image-area">
+    <div class="cover-image-frame">
+
+      <img
+        src="https://www.phrinusomyis.com/PHRINUSOMYIS-THE-POWERSHIFT-Edition001.jpg"
+        alt="THE POWERSHIFT — PHRINUSOMYIS Magazine Edition 001"
+        loading="eager"
+      >
+
+    </div>
+  </div>
+
+  <div class="cover-caption">
+
+    <p>
+      Every shift has a beginning.
+    </p>
+
+    <span>
+      Edition 001
+    </span>
+
+  </div>
+
+</section>
+
+<!-- STATEMENT -->
+
+<section class="app-statement">
+
+  <p>
+    THE POWERSHIFT
+  </p>
+
+  <h2>
+    POWER IS NEVER AS STILL AS IT APPEARS.
+  </h2>
+
+</section>
+
+<!-- ARTICLE INTRODUCTION -->
+
+<article
+  class="app-card"
+  id="powershift-article"
+>
+
+  <header class="article-intro">
+
+    <div class="eyebrow">
+      The Movement of Power
+    </div>
+
+    <h2>
+      Power is never as still as it appears.
+    </h2>
+
+    <p>
+      Every age has its centres of influence. They are found
+      in governments, trading cities, universities, factories,
+      laboratories, financial institutions and the places
+      where people gather to make decisions.
+    </p>
+
+  </header>
+
+</article>
+
+<!-- ARTICLE NAVIGATION -->
+
+<section class="app-card app-card-dark">
+
+  <p class="section-label">
+    Inside The Powershift
+  </p>
+
+  <h2 class="section-heading">
+    Explore the balance of influence.
+  </h2>
+
+  <div class="article-navigation">
+
+    <h3>
+      In This Edition
+    </h3>
+
+    <a href="#movement">
+      01 · The Movement of Power
+    </a>
+
+    <a href="#foundations">
+      02 · The Foundations of Influence
+    </a>
+
+    <a href="#geography">
+      03 · The Geography of Change
+    </a>
+
+    <a href="#technology">
+      04 · Technology and the New Levers
+    </a>
+
+    <a href="#human-dimension">
+      05 · The Human Dimension
+    </a>
+
+    <a href="#sport">
+      06 · The Power of Sport
+    </a>
+
+    <a href="#responsibility">
+      07 · Responsibility and Consequence
+    </a>
+
+    <a href="#next-balance">
+      08 · The Next Balance
+    </a>
+
+  </div>
+
+</section>
+
+<!-- COMPLETE ARTICLE -->
+
+<article class="app-card">
+
+<!-- 01 -->
+
+<section
+  class="article-section"
+  id="movement"
+>
+
+  <span class="article-number">
+    01 · The Movement of Power
+  </span>
+
+  <h3>
+    Power is never as still as it appears.
+  </h3>
+
+  <p>
+    Every age has its centres of influence. They are found in
+    palaces, parliaments, trading cities, universities, factories,
+    laboratories, financial institutions and the places where
+    people gather to make decisions. Some are visible to the
+    world. Others work quietly, shaping the conditions under
+    which millions of people live.
+  </p>
+
+  <p>
+    Power is often associated with the person who occupies the
+    highest office or commands the largest fortune. Yet the
+    visible holder of authority is only one part of a much larger
+    arrangement. Behind a decision may stand a network of
+    institutions, knowledge, resources, relationships and public
+    consent. A title can grant authority, but the systems
+    surrounding that title determine how far its influence
+    can travel.
+  </p>
+
+  <p>
+    History shows that these arrangements do not remain fixed.
+    Cities rise while others lose their centrality. Industries
+    that once appeared indispensable give way to new forms of
+    production. Empires expand, encounter limits and eventually
+    become chapters in the history of places they once governed.
+    Influence changes direction, sometimes gradually and
+    sometimes in a single generation.
+  </p>
+
+  <p>
+    The powershift is not simply the arrival of one powerful
+    person after another. It is the movement of influence
+    between people, institutions, economies, technologies and
+    societies. It changes the choices available to a population
+    and can alter the course of events long after the original
+    decision-makers have disappeared.
+  </p>
+
+  <blockquote class="pull-quote">
+    <p>
+      Power is not only held. It is organised, distributed,
+      protected, challenged and transferred.
+    </p>
+  </blockquote>
+
+</section>
+
+<!-- 02 -->
+
+<section
+  class="article-section article-section-dark"
+  id="foundations"
+>
+
+  <span class="article-number">
+    02 · The Foundations of Influence
+  </span>
+
+  <h3>
+    What gives power its reach?
+  </h3>
+
+  <p>
+    Resources have always shaped the balance of influence.
+    Fertile land supported settlements and agriculture.
+    Waterways connected distant communities. Ports gave
+    trading cities access to wider markets. Mineral deposits,
+    energy supplies and productive industries changed the
+    strategic importance of entire regions.
+  </p>
+
+  <p>
+    But resources alone do not explain lasting influence.
+    Their value depends on the ability to understand, organise,
+    develop and distribute them. A resource without
+    infrastructure may remain inaccessible. Knowledge without
+    institutions may struggle to reach the people who need it.
+    Capital without sound judgement can disappear as quickly
+    as it arrives.
+  </p>
+
+  <p>
+    Education is one of the most consequential foundations of
+    power because it expands the capacity of people to interpret
+    the world and participate in shaping it. Scientific research
+    changes what societies can produce. Engineering changes what
+    they can build. Law establishes rules through which authority
+    is exercised. Culture gives communities a shared language
+    of meaning, belonging and identity.
+  </p>
+
+  <p>
+    These foundations are connected. A country's influence may
+    be strengthened by its universities, the reliability of its
+    infrastructure, the quality of its institutions, the strength
+    of its industries and the confidence its people place in
+    the future. The same principle applies to organisations
+    and communities on a smaller scale.
+  </p>
+
+  <p>
+    Influence becomes durable when the things that support it
+    are stronger than the personality of the individual
+    temporarily in charge.
+  </p>
+
+</section>
+
+<!-- 03 -->
+
+<section
+  class="article-section"
+  id="geography"
+>
+
+  <span class="article-number">
+    03 · The Geography of Change
+  </span>
+
+  <h3>
+    The world does not have one centre.
+  </h3>
+
+  <p>
+    For centuries, maps of influence have been redrawn by
+    movement: the movement of people, goods, ideas, money,
+    knowledge and technology. A commercial route can transform
+    a coastal settlement. A new industrial centre can attract
+    workers from distant regions. A transport corridor can
+    connect communities that previously had limited access
+    to markets and opportunity.
+  </p>
+
+  <p>
+    Geography matters, but it does not dictate a permanent
+    position in the world. Countries and cities inherit
+    different advantages and face different constraints. Their
+    future influence depends partly on what they do with those
+    conditions: the institutions they build, the skills they
+    develop, the relationships they establish and the
+    opportunities they make accessible.
+  </p>
+
+  <p>
+    Africa, Asia, Europe, the Americas and the wider world are
+    not isolated chapters in separate histories. Their economies,
+    cultures and decisions increasingly intersect. A disruption
+    in one region can affect production elsewhere. A scientific
+    discovery can change industries across continents. A cultural
+    movement can begin in one community and find an audience
+    around the world.
+  </p>
+
+  <p>
+    The distribution of global influence is therefore a living
+    process. It is shaped by cooperation as much as competition,
+    by access as much as possession, and by the ability to
+    contribute something valuable to a connected world.
+  </p>
+
+  <p>
+    When influence moves, the consequences are rarely confined
+    to the place where the movement began.
+  </p>
+
+</section>
+
+<!-- 04 -->
+
+<section
+  class="article-section article-section-dark"
+  id="technology"
+>
+
+  <span class="article-number">
+    04 · Technology and the New Levers
+  </span>
+
+  <h3>
+    When the tools change, the balance changes.
+  </h3>
+
+  <p>
+    Technology has repeatedly altered the relationship between
+    authority and possibility. The printing press widened access
+    to written knowledge. Industrial machinery changed production
+    and the organisation of labour. Electricity extended the
+    operating hours of cities and industries. Telecommunications
+    reduced the distance between decisions and their consequences.
+  </p>
+
+  <p>
+    Digital networks have added another transformation.
+    Information can now travel across borders in seconds. A small
+    organisation can reach an international audience. A local
+    business can serve customers far beyond its immediate
+    surroundings. Researchers can collaborate across continents,
+    while individuals can publish ideas without depending
+    entirely on the institutions that once controlled distribution.
+  </p>
+
+  <p>
+    Yet access to technology is not the same as control over its
+    benefits. Infrastructure, technical skills, ownership,
+    regulation and the ability to convert information into useful
+    decisions remain important. The same technology can create
+    opportunity for one community and dependency for another.
+  </p>
+
+  <p>
+    Artificial intelligence, automation, advanced manufacturing
+    and new forms of communication are changing how work is
+    organised and how value is created. Their significance will
+    not be measured only by what machines can do. It will also
+    be measured by the choices societies make about responsibility,
+    access, employment, education and the distribution of gains.
+  </p>
+
+  <blockquote class="pull-quote">
+    <p>
+      A new tool can change the possibilities of an age. The
+      institutions around it determine who can use those
+      possibilities.
+    </p>
+  </blockquote>
+
+</section>
+
+<!-- 05 -->
+
+<section
+  class="article-section"
+  id="human-dimension"
+>
+
+  <span class="article-number">
+    05 · The Human Dimension
+  </span>
+
+  <h3>
+    Influence is also built through trust.
+  </h3>
+
+  <p>
+    Not every form of power can be measured in territory, money
+    or formal authority. A teacher can change the direction of
+    a student's life. A doctor can restore the future of a
+    family. An artist can give expression to an experience that
+    a society has struggled to describe. A community leader can
+    bring people together around a common responsibility.
+  </p>
+
+  <p>
+    These forms of influence may not appear on a national
+    balance sheet, but they shape the foundations on which
+    societies depend. They create knowledge, confidence,
+    solidarity and a sense of possibility. Their effects can
+    extend across generations.
+  </p>
+
+  <p>
+    Trust is particularly important because authority without
+    trust often has to rely on force, pressure or constant
+    supervision. Trust, by contrast, makes cooperation possible.
+    It allows institutions to function, partnerships to endure
+    and people to contribute beyond what can be demanded of them.
+  </p>
+
+  <p>
+    This does not mean that trust should replace accountability.
+    Responsible influence requires both. People and institutions
+    entrusted with power must be answerable for the decisions
+    they make and the consequences those decisions create.
+  </p>
+
+  <p>
+    The strongest influence is not always the loudest. Sometimes
+    it is the work that changes a person's opportunities,
+    strengthens a community or leaves behind a system that
+    continues to serve people long after its creators have
+    moved on.
+  </p>
+
+</section>
+
+<!-- 06 -->
+
+<section
+  class="article-section article-section-dark"
+  id="sport"
+>
+
+  <span class="article-number">
+    06 · The Power of Sport
+  </span>
+
+  <h3>
+    Competition reveals more than a result.
+  </h3>
+
+  <p>
+    Sport offers a distinctive view of power because it places
+    human ability within a visible structure of rules, performance,
+    pressure and consequence. An athlete may possess extraordinary
+    physical ability, but performance also depends on preparation,
+    judgement, discipline, coordination and the capacity to
+    respond when circumstances change.
+  </p>
+
+  <p>
+    On the field of competition, authority is tested through
+    action. A reputation cannot complete the contest. A history
+    of success cannot guarantee the next result. Participants
+    must demonstrate their capabilities within the conditions
+    of the event, and the outcome becomes part of a shared
+    public record.
+  </p>
+
+  <p>
+    Sport also carries influence beyond the competitors
+    themselves. It can bring communities together, give nations
+    moments of collective identity, create livelihoods and build
+    connections between people who may otherwise have little
+    in common. Its events become part of cultural memory.
+    Certain performances remain meaningful long after the
+    stadium has emptied.
+  </p>
+
+  <p>
+    Within this wider landscape,
+    <strong>
+      <span class="phrinusomyis-spectrum">PHRINUSOMYIS™</span>
+    </strong>
+    approaches sport as an international field of organised
+    competition, original formats and public experience.
+    Through <strong>ZEAVIQ SPORTS™</strong> and the wider sports
+    work associated with the organisation, the structure of
+    competition becomes an opportunity to examine how athletic
+    ability, rules, decision-making and live presentation can
+    combine to create distinctive sporting experiences.
+  </p>
+
+  <p>
+    <strong>ZEAVIQ SPORTS™</strong> reflects a broader
+    understanding of competition: sport can be structured as
+    a live experience in which athletic performance, endurance,
+    control and decisions under pressure carry meaning beyond
+    the final score. The design of a competition determines not
+    only how a winner is identified, but also what participants
+    must demonstrate and what an audience is invited to witness.
+  </p>
+
+  <p>
+    This is one of the important dimensions of a powershift.
+    New forms of organisation can change how a field is
+    experienced, how talent is recognised and how an audience
+    understands the possibilities within it. In sport, as in
+    other parts of society, the rules and structures surrounding
+    performance matter.
+  </p>
+
+</section>
+
+<!-- 07 -->
+
+<section
+  class="article-section"
+  id="responsibility"
+>
+
+  <span class="article-number">
+    07 · Responsibility and Consequence
+  </span>
+
+  <h3>
+    Every shift leaves something behind.
+  </h3>
+
+  <p>
+    Changes in power create opportunities, but they also create
+    responsibilities. When an industry expands, workers and
+    communities experience the effects. When a city develops,
+    the decisions made about housing, transport, public space
+    and infrastructure influence who benefits. When a technology
+    becomes widespread, its design and governance can shape the
+    rights and choices of entire populations.
+  </p>
+
+  <p>
+    It is therefore not enough to celebrate change simply because
+    something new has replaced what came before. A new arrangement
+    must be examined through its consequences. Does it improve
+    access? Does it create lasting value? Does it strengthen the
+    institutions people depend on? Does it distribute opportunity
+    more widely, or concentrate advantage in fewer hands?
+  </p>
+
+  <p>
+    History contains examples of extraordinary achievements
+    that were accompanied by exploitation, exclusion or
+    environmental damage. It also contains examples of difficult
+    transitions that eventually created broader possibilities.
+    The difference often lies in the decisions made during the
+    transition and the responsibilities accepted by those
+    with influence.
+  </p>
+
+  <p>
+    Power can open doors, but it can also close them. It can
+    protect the public interest or place it at risk. Its true
+    significance is revealed not only by the scale of what it
+    controls, but by the quality of what it leaves behind.
+  </p>
+
+</section>
+
+<!-- 08 -->
+
+<section
+  class="article-section article-section-gold"
+  id="next-balance"
+>
+
+  <span class="article-number">
+    08 · The Next Balance
+  </span>
+
+  <h3>
+    The future belongs to more than the powerful of today.
+  </h3>
+
+  <p>
+    Every generation inherits a world shaped by decisions made
+    before it arrived. It inherits institutions, borders,
+    infrastructure, knowledge, traditions and unfinished
+    problems. It also inherits the ability to reconsider those
+    arrangements and build something different.
+  </p>
+
+  <p>
+    The next balance of influence will be shaped by the way
+    societies respond to education, climate pressures,
+    demographic change, technological transformation, economic
+    opportunity and the movement of ideas across borders.
+    No single institution or country can determine every
+    outcome. The future will emerge from many connected
+    decisions, made at different levels and under different
+    conditions.
+  </p>
+
+  <p>
+    Some shifts will be dramatic and visible. Others will take
+    place through years of preparation: a school improving its
+    standards, a research institution producing new knowledge,
+    a community building stronger infrastructure, an organisation
+    establishing a lasting system, or a new generation developing
+    skills that change the work available to them.
+  </p>
+
+  <p>
+    The most consequential shifts may not announce themselves
+    at the moment they begin. Their significance becomes clearer
+    when their effects reach people, institutions and places
+    far beyond their point of origin.
+  </p>
+
+  <p>
+    Power is always moving. The question is not simply who
+    occupies the position of influence today, but what kind of
+    world is being shaped by the decisions made from that
+    position, and what will remain when the balance changes again.
+  </p>
+
+  <p>
+    Every transformation has a point of departure. Sometimes
+    it begins with a decision that challenges an established
+    arrangement. Sometimes it begins with an idea, a discovery,
+    a new generation or a different way of organising what
+    already exists. The first movement may appear small, but
+    its consequences can reach far beyond the moment in which
+    it takes place.
+  </p>
+
+  <p>
+    That beginning matters because change does not emerge from
+    nowhere. It is shaped by people who recognise possibility,
+    by institutions willing to give ideas structure, and by
+    decisions that turn a different direction into something
+    real. The balance of influence may change over time, but
+    every new direction has an origin.
+  </p>
+
+  <p>
+    Looking back reveals the forces that brought the present
+    into being. Looking forward reveals the possibilities that
+    have not yet taken shape. Between those two perspectives
+    lies the beginning of every meaningful transformation.
+  </p>
+
+  <div class="tagline-conclusion">
+
+    <span class="tagline-label">
+      The Powershift Perspective
+    </span>
+
+    <strong class="final-tagline">
+      Every shift has a beginning.
+    </strong>
+
+  </div>
+
+</section>
+
+</article>
+
+<!-- SHARE -->
+
+<section
+  class="app-card share-card"
+  aria-label="Share The Powershift"
+>
+
+  <p class="section-label">
+    Share The Powershift
+  </p>
+
+  <h2 class="section-heading">
+    Share this story with friends and family.
+  </h2>
+
+  <p class="section-intro">
+    Share THE POWERSHIFT — Edition 001 directly from the app.
+  </p>
+
+  <button
+    class="app-button"
+    id="shareArticle"
+    type="button"
+    aria-label="Share The Powershift Edition 001"
+  >
+
+    <span
+      class="share-icon"
+      aria-hidden="true"
+    >
+      <svg viewBox="0 0 24 24">
+        <path d="M18 16a3 3 0 0 0-2.4 1.2L8.9 13.8a3.2 3.2 0 0 0 0-3.6l6.7-3.4A3 3 0 1 0 15 5c0 .2 0 .4.1.6L8.4 9A3 3 0 1 0 6 15c1 0 1.8-.4 2.4-1l6.7 3.4A3 3 0 1 0 18 16Z"/>
+      </svg>
+    </span>
+
+    Share Article
+
+  </button>
+
+  <span
+    class="share-status"
+    id="shareStatus"
+    role="status"
+    aria-live="polite"
+  ></span>
+
+</section>
+
+<!-- COLLECTION -->
+
+<section class="app-card app-card-dark">
+
+  <p class="section-label">
+    <span class="phrinusomyis-spectrum">PHRINUSOMYIS™</span>
+    Magazine
+  </p>
+
+  <h2 class="section-heading">
+    Edition 001 Collection.
+  </h2>
+
+  <p class="section-intro">
+    Continue through the ten editorial perspectives of Edition 001.
+  </p>
+
+  <div class="collection-grid">
+
+    <a class="magazine-card" href="https://www.phrinusomyis.com/magazine/the-edgewise" data-app-link="internal">
+      <img src="https://www.phrinusomyis.com/PHRINUSOMYIS-THE-EDGEWISE-Edition001.jpg" alt="The Edgewise Edition 001" loading="lazy">
+      <div class="magazine-card-copy">
+        <span class="magazine-card-title">THE EDGEWISE</span>
+        <span class="magazine-card-edition">Edition 001</span>
+      </div>
+    </a>
+
+    <a class="magazine-card" href="https://www.phrinusomyis.com/magazine/the-big-story" data-app-link="internal">
+      <img src="https://www.phrinusomyis.com/PHRINUSOMYIS-THE-BIG-STORY-Edition001.jpg" alt="The Big Story Edition 001" loading="lazy">
+      <div class="magazine-card-copy">
+        <span class="magazine-card-title">THE BIG STORY</span>
+        <span class="magazine-card-edition">Edition 001</span>
+      </div>
+    </a>
+
+    <a class="magazine-card" href="https://www.phrinusomyis.com/magazine/the-apex" data-app-link="internal">
+      <img src="https://www.phrinusomyis.com/PHRINUSOMYIS-THE-APEX-Edition001.jpg" alt="The Apex Edition 001" loading="lazy">
+      <div class="magazine-card-copy">
+        <span class="magazine-card-title">THE APEX</span>
+        <span class="magazine-card-edition">Edition 001</span>
+      </div>
+    </a>
+
+    <a class="magazine-card" href="https://www.phrinusomyis.com/magazine/the-chronicle" data-app-link="internal">
+      <img src="https://www.phrinusomyis.com/PHRINUSOMYIS-THE-CHRONICLE-Edition001.jpg" alt="The Chronicle Edition 001" loading="lazy">
+      <div class="magazine-card-copy">
+        <span class="magazine-card-title">THE CHRONICLE</span>
+        <span class="magazine-card-edition">Edition 001</span>
+      </div>
+    </a>
+
+    <a class="magazine-card" href="https://www.phrinusomyis.com/magazine/lifeline" data-app-link="internal">
+      <img src="https://www.phrinusomyis.com/PHRINUSOMYIS-LIFELINE-Edition001.jpg" alt="Lifeline Edition 001" loading="lazy">
+      <div class="magazine-card-copy">
+        <span class="magazine-card-title">LIFELINE</span>
+        <span class="magazine-card-edition">Edition 001</span>
+      </div>
+    </a>
+
+    <a class="magazine-card" href="https://www.phrinusomyis.com/magazine/the-world-pulse" data-app-link="internal">
+      <img src="https://www.phrinusomyis.com/PHRINUSOMYIS-THE-WORLD-PULSE-Edition001.jpg" alt="The World Pulse Edition 001" loading="lazy">
+      <div class="magazine-card-copy">
+        <span class="magazine-card-title">THE WORLD PULSE</span>
+        <span class="magazine-card-edition">Edition 001</span>
+      </div>
+    </a>
+
+    <a class="magazine-card" href="https://www.phrinusomyis.com/magazine/the-mominants" data-app-link="internal">
+      <img src="https://www.phrinusomyis.com/PHRINUSOMYIS-THE-MOMINANTS-Edition001.jpg" alt="The Mominants Edition 001" loading="lazy">
+      <div class="magazine-card-copy">
+        <span class="magazine-card-title">THE MOMINANTS™</span>
+        <span class="magazine-card-edition">Edition 001</span>
+      </div>
+    </a>
+
+    <a class="magazine-card" href="https://www.phrinusomyis.com/magazine/the-snow-journey" data-app-link="internal">
+      <img src="https://www.phrinusomyis.com/PHRINUSOMYIS-THE-SNOW-JOURNEY-Edition001.jpg" alt="The Snow Journey Edition 001" loading="lazy">
+      <div class="magazine-card-copy">
+        <span class="magazine-card-title">THE SNOW JOURNEY</span>
+        <span class="magazine-card-edition">Edition 001</span>
+      </div>
+    </a>
+
+    <a
+      class="magazine-card"
+      href="https://www.phrinusomyis.com/magazine/the-powershift"
+      data-app-link="internal"
+      aria-current="page"
+    >
+      <img src="https://www.phrinusomyis.com/PHRINUSOMYIS-THE-POWERSHIFT-Edition001.jpg" alt="The Powershift Edition 001" loading="lazy">
+      <div class="magazine-card-copy">
+        <span class="magazine-card-title">THE POWERSHIFT</span>
+        <span class="magazine-card-edition">Edition 001</span>
+      </div>
+    </a>
+
+    <a class="magazine-card" href="https://www.phrinusomyis.com/magazine/the-takeover" data-app-link="internal">
+      <img src="https://www.phrinusomyis.com/PHRINUSOMYIS-THE-TAKEOVER-Edition001.jpg" alt="The Takeover Edition 001" loading="lazy">
+      <div class="magazine-card-copy">
+        <span class="magazine-card-title">THE TAKEOVER</span>
+        <span class="magazine-card-edition">Edition 001</span>
+      </div>
+    </a>
+
+  </div>
+
+</section>
+
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  const reducedMotion =
+    window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+
+  /* PHRINUSOMYIS™ SPECTRUM */
+
+  function wrapPhrinusomyisText(container) {
+    if (!container) return;
+
+    const walker =
+      document.createTreeWalker(
+        container,
+        NodeFilter.SHOW_TEXT,
+        {
+          acceptNode:function (node) {
+            const parent = node.parentElement;
+
+            if (!parent) {
+              return NodeFilter.FILTER_REJECT;
+            }
+
+            if (
+              parent.closest(
+                ".phrinusomyis-spectrum, script, style, #google_translate_element"
+              )
+            ) {
+              return NodeFilter.FILTER_REJECT;
+            }
+
+            return /PHRINUSOMYIS™?/i.test(node.nodeValue)
+              ? NodeFilter.FILTER_ACCEPT
+              : NodeFilter.FILTER_SKIP;
+          }
+        }
+      );
+
+    const nodes = [];
+    let current;
+
+    while ((current = walker.nextNode())) {
+      nodes.push(current);
+    }
+
+    nodes.forEach(function (textNode) {
+      const parts =
+        textNode.nodeValue.split(
+          /(PHRINUSOMYIS™?)/gi
+        );
+
+      if (parts.length <= 1) return;
+
+      const fragment =
+        document.createDocumentFragment();
+
+      parts.forEach(function (part) {
+        if (/^PHRINUSOMYIS™?$/i.test(part)) {
+          const span =
+            document.createElement("span");
+
+          span.className =
+            "phrinusomyis-spectrum";
+
+          span.textContent =
+            part;
+
+          fragment.appendChild(span);
+
+        } else if (part) {
+          fragment.appendChild(
+            document.createTextNode(part)
+          );
+        }
+      });
+
+      if (textNode.parentNode) {
+        textNode.parentNode.replaceChild(
+          fragment,
+          textNode
+        );
+      }
+    });
+  }
+
+  wrapPhrinusomyisText(document.body);
+
+  if ("MutationObserver" in window) {
+    const brandObserver =
+      new MutationObserver(function (mutations) {
+        mutations.forEach(function (mutation) {
+          mutation.addedNodes.forEach(function (node) {
+            if (
+              node.nodeType ===
+              Node.ELEMENT_NODE
+            ) {
+              wrapPhrinusomyisText(node);
+
+            } else if (
+              node.nodeType === Node.TEXT_NODE &&
+              node.parentElement
+            ) {
+              wrapPhrinusomyisText(
+                node.parentElement
+              );
+            }
+          });
+        });
+      });
+
+    brandObserver.observe(
+      document.body,
+      {
+        childList:true,
+        subtree:true
+      }
+    );
+  }
+
+  /* WITHIN-PAGE SCROLLING */
+
+  document
+    .querySelectorAll("[data-scroll-target]")
+    .forEach(function (control) {
+      control.addEventListener(
+        "click",
+        function () {
+          const target =
+            document.getElementById(
+              control.dataset.scrollTarget
+            );
+
+          if (!target) return;
+
+          target.scrollIntoView({
+            behavior:
+              reducedMotion.matches
+                ? "auto"
+                : "smooth",
+
+            block:"start"
+          });
+        }
+      );
+    });
+
+  /* INTERNAL LINKS */
+
+  document
+    .querySelectorAll(
+      'a[data-app-link="internal"]'
+    )
+    .forEach(function (link) {
+      link.addEventListener(
+        "click",
+        function () {
+          try {
+            sessionStorage.setItem(
+              "phrinusomyis_last_internal_page",
+              link.href
+            );
+          } catch (error) {
+            /* Storage is optional. */
+          }
+        }
+      );
+    });
+
+  /* LANGUAGE */
+
+  const parameters =
+    new URLSearchParams(
+      window.location.search
+    );
+
+  const DEFAULT_LANGUAGE = "en";
+  const LANGUAGE_COOKIE = "phrinusomyis_lang";
+
+  const INCLUDED_LANGUAGES =
+    "fr,es,de,ar,zh-CN,ru,pt,ja,ko,it,nl,tr,hi,id,vi,th,pl,sv,fi,da";
+
+  const SUPPORTED_LANGUAGES =
+    new Set([
+      "en","fr","es","de","ar","zh","zh-cn",
+      "ru","pt","ja","ko","it","nl","tr","hi",
+      "id","vi","th","pl","sv","fi","da"
+    ]);
+
+  const RTL_LANGUAGES =
+    new Set(["ar","fa","he","ur"]);
+
+  function readCookie(name) {
+    const prefix = name + "=";
+
+    const entry =
+      document.cookie
+        .split("; ")
+        .find(function (item) {
+          return item.indexOf(prefix) === 0;
+        });
+
+    if (!entry) return "";
+
+    try {
+      return decodeURIComponent(
+        entry.substring(prefix.length)
+      );
+    } catch (error) {
+      return "";
+    }
+  }
+
+  function normaliseLanguage(language) {
+    const value =
+      String(language || "")
+        .trim()
+        .toLowerCase();
+
+    if (!SUPPORTED_LANGUAGES.has(value)) {
+      return DEFAULT_LANGUAGE;
+    }
+
+    if (
+      value === "zh" ||
+      value === "zh-cn"
+    ) {
+      return "zh-CN";
+    }
+
+    return value;
+  }
+
+  function saveLanguage(language) {
+    try {
+      document.cookie =
+        LANGUAGE_COOKIE +
+        "=" +
+        encodeURIComponent(language) +
+        "; Path=/" +
+        "; Domain=.phrinusomyis.com" +
+        "; Max-Age=31536000" +
+        "; SameSite=Lax" +
+        "; Secure";
+
+    } catch (error) {
+      /* Cookie storage is optional. */
+    }
+  }
+
+  const URL_LANGUAGE =
+    parameters.get("lang");
+
+  const requestedLanguage =
+    normaliseLanguage(
+      URL_LANGUAGE ||
+      readCookie(LANGUAGE_COOKIE) ||
+      DEFAULT_LANGUAGE
+    );
+
+  if (URL_LANGUAGE) {
+    saveLanguage(requestedLanguage);
+  }
+
+  const baseLanguage =
+    requestedLanguage
+      .toLowerCase()
+      .split("-")[0];
+
+  document.documentElement.lang =
+    requestedLanguage;
+
+  document.documentElement.dir =
+    RTL_LANGUAGES.has(baseLanguage)
+      ? "rtl"
+      : "ltr";
+
+  /* GOOGLE TRANSLATE */
+
+  function applyGoogleLanguage() {
+    if (
+      requestedLanguage ===
+      DEFAULT_LANGUAGE
+    ) {
+      return true;
+    }
+
+    const select =
+      document.querySelector(
+        "#google_translate_element select.goog-te-combo"
+      );
+
+    if (!select) return false;
+
+    select.value = requestedLanguage;
+
+    if (
+      select.value !==
+      requestedLanguage
+    ) {
+      return false;
+    }
+
+    select.dispatchEvent(
+      new Event(
+        "change",
+        {
+          bubbles:true
+        }
+      )
+    );
+
+    return true;
+  }
+
+  let translateAttempts = 0;
+  let translateTimer = null;
+
+  function waitForGoogleTranslate() {
+    if (translateTimer !== null) {
+      window.clearInterval(translateTimer);
+    }
+
+    translateAttempts = 0;
+
+    translateTimer =
+      window.setInterval(
+        function () {
+          translateAttempts++;
+
+          if (
+            applyGoogleLanguage() ||
+            translateAttempts >= 40
+          ) {
+            window.clearInterval(
+              translateTimer
+            );
+
+            translateTimer = null;
+          }
+        },
+        500
+      );
+  }
+
+  window.googleTranslateElementInit =
+    function () {
+      if (
+        !window.google ||
+        !window.google.translate ||
+        !window.google.translate.TranslateElement
+      ) {
+        return;
+      }
+
+      new window.google.translate.TranslateElement(
+        {
+          pageLanguage:DEFAULT_LANGUAGE,
+          includedLanguages:INCLUDED_LANGUAGES,
+          autoDisplay:false
+        },
+        "google_translate_element"
+      );
+
+      if (
+        requestedLanguage !==
+        DEFAULT_LANGUAGE
+      ) {
+        waitForGoogleTranslate();
+      }
+    };
+
+  /* GOOGLE PAGE-POSITION PROTECTION */
+
+  function restoreWebViewPosition() {
+    document.documentElement.style.setProperty(
+      "top",
+      "0",
+      "important"
+    );
+
+    document.documentElement.style.setProperty(
+      "margin-top",
+      "0",
+      "important"
+    );
+
+    document.documentElement.style.setProperty(
+      "padding-top",
+      "0",
+      "important"
+    );
+
+    document.body.style.setProperty(
+      "top",
+      "0",
+      "important"
+    );
+
+    document.body.style.setProperty(
+      "margin-top",
+      "0",
+      "important"
+    );
+
+    document.body.style.setProperty(
+      "padding-top",
+      "0",
+      "important"
+    );
+  }
+
+  if ("MutationObserver" in window) {
+    const translationObserver =
+      new MutationObserver(
+        restoreWebViewPosition
+      );
+
+    translationObserver.observe(
+      document.documentElement,
+      {
+        childList:true,
+        subtree:false,
+        attributes:true,
+        attributeFilter:[
+          "style",
+          "class"
+        ]
+      }
+    );
+  }
+
+  window.addEventListener(
+    "load",
+    restoreWebViewPosition,
+    {
+      once:true
+    }
+  );
+
+  /* SHARE */
+
+  const PUBLIC_ARTICLE_URL =
+    "https://www.phrinusomyis.com/magazine/the-powershift";
+
+  const SHARE_TITLE =
+    "THE POWERSHIFT — Edition 001 | PHRINUSOMYIS™ Magazine";
+
+  const SHARE_TEXT =
+    "THE POWERSHIFT — Every shift has a beginning.";
+
+  const shareArticle =
+    document.getElementById("shareArticle");
+
+  const shareStatus =
+    document.getElementById("shareStatus");
+
+  function showShareStatus(message) {
+    if (shareStatus) {
+      shareStatus.textContent = message;
+    }
+  }
+
+  async function copyPublicArticleLink() {
+    try {
+      await navigator.clipboard.writeText(
+        PUBLIC_ARTICLE_URL
+      );
+
+      showShareStatus(
+        "Article link copied."
+      );
+
+    } catch (error) {
+      const input =
+        document.createElement("textarea");
+
+      input.value = PUBLIC_ARTICLE_URL;
+      input.setAttribute("readonly","");
+      input.style.position = "fixed";
+      input.style.opacity = "0";
+
+      document.body.appendChild(input);
+      input.select();
+
+      const copied =
+        document.execCommand("copy");
+
+      input.remove();
+
+      showShareStatus(
+        copied
+          ? "Article link copied."
+          : "Sharing is unavailable on this device."
+      );
+    }
+  }
+
+  if (shareArticle) {
+    shareArticle.addEventListener(
+      "click",
+      async function () {
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title:SHARE_TITLE,
+              text:SHARE_TEXT,
+              url:PUBLIC_ARTICLE_URL
+            });
+
+            showShareStatus("");
+
+          } catch (error) {
+            if (
+              error &&
+              error.name !== "AbortError"
+            ) {
+              await copyPublicArticleLink();
+            }
+          }
+
+        } else {
+          await copyPublicArticleLink();
+        }
+      }
+    );
+  }
+
+})();
+</script>
+
+<script
+  src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
+  async
+></script>
+
+</body>
+</html>
