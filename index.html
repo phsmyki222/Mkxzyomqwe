@@ -57,7 +57,7 @@ body {
   padding:
     env(safe-area-inset-top)
     0
-    env(safe-area-inset-bottom);
+    calc(76px + env(safe-area-inset-bottom));
   overflow-x: hidden;
   background: var(--background);
   color: var(--ivory);
@@ -884,6 +884,205 @@ img {
   line-height: 1.6;
 }
 
+/* BOTTOM MOBILE TAP MENU */
+.bottom-tab-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 950;
+  width: 100%;
+  background: rgba(18, 18, 16, 0.97);
+  border-top: 1px solid rgba(197, 163, 107, 0.22);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding-bottom: env(safe-area-inset-bottom);
+  box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.55);
+}
+
+.bottom-tab-inner {
+  width: 100%;
+  max-width: var(--content-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 4px;
+  padding: 6px 8px;
+}
+
+.bottom-tab-btn {
+  position: relative;
+  min-width: 0;
+  min-height: 54px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 4px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  background: transparent;
+  color: var(--ivory);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.bottom-tab-btn:active {
+  transform: scale(0.95);
+}
+
+.bottom-tab-btn.is-active {
+  background: rgba(197, 163, 107, 0.20);
+  border-color: rgba(197, 163, 107, 0.34);
+  color: var(--gold);
+}
+
+.bottom-tab-icon {
+  width: 21px;
+  height: 21px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bottom-tab-icon svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bottom-tab-label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: inherit;
+}
+
+/* MORE DRAWER SHEET FOR MOBILE TAP MENU */
+.more-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 940;
+  background: rgba(0, 0, 0, 0.68);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+
+.more-drawer-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.more-drawer-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(66px + env(safe-area-inset-bottom));
+  z-index: 945;
+  width: 100%;
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 0 12px 10px;
+  transform: translateY(24px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 0.24s ease, opacity 0.24s ease, visibility 0.24s ease;
+}
+
+.more-drawer-sheet.is-open {
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.more-drawer-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: 0 -10px 36px rgba(0, 0, 0, 0.65);
+}
+
+.more-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.more-drawer-title {
+  margin: 0;
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.more-drawer-close {
+  min-width: 34px;
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--background);
+  color: var(--ivory);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.more-drawer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.more-drawer-item {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--background);
+  color: var(--ivory);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.more-drawer-item:active {
+  background: var(--surface-soft);
+  border-color: var(--gold);
+}
+
+.more-drawer-item span:last-child {
+  color: var(--gold);
+  font-size: 14px;
+}
+
 /* CHRISTMAS CAP, WRAPPED LIGHTS, MULTI-SIZE TREES & REAL SNOWDROPS */
 .xmas-cap-svg {
   position: absolute;
@@ -1037,8 +1236,8 @@ img {
   position: absolute;
   top: -24px;
   left: var(--x, 50%);
-  width: var(--size, 8px);
-  height: var(--size, 8px);
+  width: var(--size, 3.5px);
+  height: var(--size, 3.5px);
   border-radius: 999px;
   background: radial-gradient(circle at 32% 32%, #ffffff 0%, #f0f8ff 60%, rgba(225,242,255,.85) 100%);
   box-shadow: 0 0 6px rgba(255,255,255,.85), 0 1px 3px rgba(0,0,0,.45);
@@ -1071,6 +1270,10 @@ html[dir="rtl"] .eyebrow {
   text-align: right;
 }
 
+html[dir="rtl"] .more-drawer-item {
+  text-align: right;
+}
+
 /* SMALL ANDROID PHONES */
 @media (max-width: 350px) {
   .quick-actions {
@@ -1091,6 +1294,10 @@ html[dir="rtl"] .eyebrow {
 
   .app-slide {
     flex-basis: 94%;
+  }
+
+  .bottom-tab-label {
+    font-size: 10px;
   }
 
   .xmas-cap-svg {
@@ -1264,7 +1471,7 @@ html[dir="rtl"] .eyebrow {
 <main class="app-view">
 
 <!-- HERO -->
-<section class="app-card app-hero">
+<section class="app-card app-hero" id="home">
 
   <img
     class="hero-background"
@@ -1609,7 +1816,7 @@ html[dir="rtl"] .eyebrow {
         <img class="is-active" src="https://www.phrinusomyis.com/PHRINUSOMYIS-SPORTS006.jpg" alt="Performance" data-label="PERFORMANCE" loading="lazy" decoding="async">
         <img src="https://www.phrinusomyis.com/PHRINUSOMYIS-SPORTS007.jpg" alt="Control" data-label="CONTROL" loading="lazy" decoding="async">
         <img src="https://www.phrinusomyis.com/PHRINUSOMYIS-SPORTS008.jpg" alt="Precision" data-label="PRECISION" loading="lazy" decoding="async">
-        <img src="https://www.phrinusomyis.com/PHRINUSOMYIS-SPORTS009.jpg" alt="Strength" data-label="STRENGTH" loading="lazy" decoding="async">
+        <img src="https://www.phrinusomyis.com/PHRINUSOMYIS-SPORTS009.jpg" alt="Strength" loading="lazy" decoding="async">
 
       </div>
 
@@ -1886,6 +2093,99 @@ html[dir="rtl"] .eyebrow {
 
 </main>
 
+<!-- MORE SECTIONS DRAWER SHEET -->
+<div class="more-drawer-backdrop" id="moreDrawerBackdrop" aria-hidden="true"></div>
+<aside class="more-drawer-sheet" id="moreDrawerSheet" aria-label="More app sections" aria-hidden="true">
+  <div class="more-drawer-panel">
+    <div class="more-drawer-header">
+      <p class="more-drawer-title">More Sections</p>
+      <button type="button" class="more-drawer-close" id="closeMoreDrawer" aria-label="Close more sections">✕</button>
+    </div>
+    <div class="more-drawer-grid">
+      <button type="button" class="more-drawer-item" data-scroll-target="organisation">
+        <span>The Organisation</span>
+        <span>›</span>
+      </button>
+      <button type="button" class="more-drawer-item" data-scroll-target="zeaviq">
+        <span>ZEAVIQ SPORTS™</span>
+        <span>›</span>
+      </button>
+      <button type="button" class="more-drawer-item" data-scroll-target="formats">
+        <span>Original Formats</span>
+        <span>›</span>
+      </button>
+      <button type="button" class="more-drawer-item" data-scroll-target="vikquathel">
+        <span>VIKQUATHEL™</span>
+        <span>›</span>
+      </button>
+      <button type="button" class="more-drawer-item" data-scroll-target="perfume">
+        <span>Luxury Perfume</span>
+        <span>›</span>
+      </button>
+      <button type="button" class="more-drawer-item" data-scroll-target="faq">
+        <span>FAQ &amp; Info</span>
+        <span>›</span>
+      </button>
+    </div>
+  </div>
+</aside>
+
+<!-- MOBILE BOTTOM TAP NAVIGATION BAR -->
+<nav class="bottom-tab-bar" aria-label="Mobile app navigation">
+  <div class="bottom-tab-inner">
+
+    <button type="button" class="bottom-tab-btn is-active" data-tab-target="home" aria-label="Home">
+      <span class="bottom-tab-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/>
+        </svg>
+      </span>
+      <span class="bottom-tab-label">Home</span>
+    </button>
+
+    <button type="button" class="bottom-tab-btn" data-tab-target="sports" aria-label="Sports">
+      <span class="bottom-tab-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0V4ZM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/>
+        </svg>
+      </span>
+      <span class="bottom-tab-label">Sports</span>
+    </button>
+
+    <button type="button" class="bottom-tab-btn" data-tab-target="competitions" aria-label="Competitions">
+      <span class="bottom-tab-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 3 4 6.5V12c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V6.5L12 3Z"/>
+          <path d="m9.5 12 1.8 1.8 3.4-3.6"/>
+        </svg>
+      </span>
+      <span class="bottom-tab-label">Competitions</span>
+    </button>
+
+    <button type="button" class="bottom-tab-btn" data-tab-target="magazine" aria-label="Magazine">
+      <span class="bottom-tab-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/>
+          <path d="M8 8h8M8 12h8M8 16h5"/>
+        </svg>
+      </span>
+      <span class="bottom-tab-label">Magazine</span>
+    </button>
+
+    <button type="button" class="bottom-tab-btn" id="moreTabBtn" data-tab-more="true" aria-label="More" aria-expanded="false">
+      <span class="bottom-tab-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <circle cx="6" cy="12" r="1.5"/>
+          <circle cx="12" cy="12" r="1.5"/>
+          <circle cx="18" cy="12" r="1.5"/>
+        </svg>
+      </span>
+      <span class="bottom-tab-label">More</span>
+    </button>
+
+  </div>
+</nav>
+
 <script>
 (function () {
   "use strict";
@@ -1942,6 +2242,134 @@ html[dir="rtl"] .eyebrow {
   };
 
   sendToAppHost({ type: "APP_READY", brand: "PHRINUSOMYIS™" });
+
+  /* MOBILE BOTTOM TAP NAVIGATION & MORE DRAWER */
+  (function initBottomTapMenu() {
+    const tabButtons = Array.from(document.querySelectorAll(".bottom-tab-btn[data-tab-target]"));
+    const moreBtn = document.getElementById("moreTabBtn");
+    const backdrop = document.getElementById("moreDrawerBackdrop");
+    const drawer = document.getElementById("moreDrawerSheet");
+    const closeBtn = document.getElementById("closeMoreDrawer");
+    const drawerItems = Array.from(document.querySelectorAll(".more-drawer-item[data-scroll-target]"));
+
+    function setActiveTab(targetId) {
+      tabButtons.forEach(function (btn) {
+        const match = btn.dataset.tabTarget === targetId;
+        btn.classList.toggle("is-active", match);
+        btn.setAttribute("aria-pressed", match ? "true" : "false");
+      });
+    }
+
+    function openMoreDrawer() {
+      if (!backdrop || !drawer) return;
+      backdrop.classList.add("is-open");
+      drawer.classList.add("is-open");
+      backdrop.setAttribute("aria-hidden", "false");
+      drawer.setAttribute("aria-hidden", "false");
+      if (moreBtn) {
+        moreBtn.setAttribute("aria-expanded", "true");
+        moreBtn.classList.add("is-active");
+      }
+      sendToAppHost({ type: "OPEN_MORE_MENU" });
+    }
+
+    function closeMoreDrawer() {
+      if (!backdrop || !drawer) return;
+      backdrop.classList.remove("is-open");
+      drawer.classList.remove("is-open");
+      backdrop.setAttribute("aria-hidden", "true");
+      drawer.setAttribute("aria-hidden", "true");
+      if (moreBtn) {
+        moreBtn.setAttribute("aria-expanded", "false");
+        moreBtn.classList.remove("is-active");
+      }
+    }
+
+    tabButtons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const targetId = btn.dataset.tabTarget;
+        closeMoreDrawer();
+        setActiveTab(targetId);
+
+        if (targetId === "home") {
+          window.scrollTo({
+            top: 0,
+            behavior: reducedMotion.matches ? "auto" : "smooth"
+          });
+          sendToAppHost({ type: "BOTTOM_TAB_SELECT", tab: "home" });
+          return;
+        }
+
+        const targetEl = document.getElementById(targetId);
+        if (targetEl) {
+          targetEl.scrollIntoView({
+            behavior: reducedMotion.matches ? "auto" : "smooth",
+            block: "start"
+          });
+        }
+        sendToAppHost({ type: "BOTTOM_TAB_SELECT", tab: targetId });
+      });
+    });
+
+    if (moreBtn) {
+      moreBtn.addEventListener("click", function () {
+        const isOpen = drawer && drawer.classList.contains("is-open");
+        if (isOpen) {
+          closeMoreDrawer();
+        } else {
+          openMoreDrawer();
+        }
+      });
+    }
+
+    if (closeBtn) {
+      closeBtn.addEventListener("click", closeMoreDrawer);
+    }
+
+    if (backdrop) {
+      backdrop.addEventListener("click", closeMoreDrawer);
+    }
+
+    drawerItems.forEach(function (item) {
+      item.addEventListener("click", function () {
+        const targetId = item.dataset.scrollTarget;
+        closeMoreDrawer();
+        const targetEl = document.getElementById(targetId);
+        if (targetEl) {
+          targetEl.scrollIntoView({
+            behavior: reducedMotion.matches ? "auto" : "smooth",
+            block: "start"
+          });
+        }
+        sendToAppHost({ type: "MORE_MENU_NAVIGATE", target: targetId });
+      });
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && drawer && drawer.classList.contains("is-open")) {
+        closeMoreDrawer();
+      }
+    });
+
+    const trackedSections = ["home", "sports", "competitions", "magazine"];
+    if ("IntersectionObserver" in window) {
+      const tabObserver = new IntersectionObserver(function (entries) {
+        if (drawer && drawer.classList.contains("is-open")) return;
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.25) {
+            setActiveTab(entry.target.id);
+          }
+        });
+      }, {
+        threshold: [0.25]
+      });
+
+      trackedSections.forEach(function (id) {
+        const section = document.getElementById(id);
+        if (section) tabObserver.observe(section);
+      });
+    }
+  })();
 
   /* CHRISTMAS TREES, WRAPPED LIGHTS, CAPS & REAL SNOWDROPS */
   (function initChristmasDecorations() {
@@ -2152,7 +2580,7 @@ html[dir="rtl"] .eyebrow {
       const flakeCount = 110;
       for (let s = 0; s < flakeCount; s++) {
         const flake = document.createElement("span");
-        const size = (5 + (s % 5) * 2).toFixed(1) + "px";
+        const size = (3.5 + (s % 5) * 1.4).toFixed(1) + "px";
         flake.className = "xmas-snowflake";
         flake.style.setProperty("--x", ((s * 19.7) % 99 + 0.5).toFixed(1) + "%");
         flake.style.setProperty("--size", size);
