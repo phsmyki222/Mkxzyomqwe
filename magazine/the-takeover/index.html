@@ -1,0 +1,2213 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1, viewport-fit=cover"
+>
+
+<title>THE TAKEOVER — Edition 001 | PHRINUSOMYIS™ Magazine</title>
+
+<meta
+  name="robots"
+  content="noindex, nofollow, noarchive, nosnippet, noimageindex"
+>
+
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="bingbot" content="noindex, nofollow">
+<meta name="theme-color" content="#171715">
+<meta name="color-scheme" content="dark">
+<meta name="application-name" content="PHRINUSOMYIS™">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<meta
+  name="apple-mobile-web-app-status-bar-style"
+  content="black-translucent"
+>
+
+<link
+  rel="icon"
+  type="image/png"
+  href="https://www.phrinusomyis.com/phrinusomyis_logo.png"
+>
+
+<style>
+:root {
+  --background:#171715;
+  --surface:#25241f;
+  --surface-soft:#302e28;
+  --surface-deep:#10100f;
+  --ivory:#f2eee5;
+  --gold:#c5a36b;
+  --gold-light:#e4c58c;
+  --bronze:#a9824d;
+  --muted:#bcb5a9;
+  --text-soft:#c9c2b6;
+  --line:rgba(197,163,107,.24);
+  --line-strong:rgba(197,163,107,.48);
+  --radius:22px;
+  --small-radius:17px;
+  --shadow:0 14px 34px rgba(0,0,0,.28);
+  --heading-font:"Aptos Display","Segoe UI",Arial,sans-serif;
+  --body-font:"Aptos","Segoe UI",Arial,sans-serif;
+  --editorial-font:Georgia,"Times New Roman",serif;
+  --page-gap:14px;
+}
+
+* {
+  box-sizing:border-box;
+}
+
+html {
+  width:100%;
+  min-height:100%;
+  margin:0;
+  background:var(--background);
+  color-scheme:dark;
+  scroll-behavior:smooth;
+  scroll-padding-top:12px;
+  overscroll-behavior-y:contain;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+
+body {
+  position:relative;
+  width:100%;
+  min-width:0;
+  min-height:100vh;
+  margin:0;
+  padding:
+    env(safe-area-inset-top)
+    0
+    env(safe-area-inset-bottom);
+  overflow-x:hidden;
+  background:var(--background);
+  color:var(--ivory);
+  font-family:var(--body-font);
+  font-size:16px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overscroll-behavior:contain;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+  -webkit-tap-highlight-color:transparent;
+}
+
+button {
+  font:inherit;
+  -webkit-tap-highlight-color:transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline:2px solid var(--gold);
+  outline-offset:4px;
+}
+
+img {
+  display:block;
+  width:100%;
+  max-width:100%;
+  height:auto;
+  object-fit:contain;
+  object-position:center;
+}
+
+/* PHRINUSOMYIS™ SPECTRUM */
+
+.phrinusomyis-spectrum {
+  display:inline-block;
+  font-weight:850;
+  background-image:linear-gradient(
+    90deg,
+    #ff1e1e 0%,
+    #ff7a00 10%,
+    #ffd700 20%,
+    #1be845 30%,
+    #00e5ff 40%,
+    #1e5eff 50%,
+    #8b2eff 60%,
+    #ff5ec4 70%,
+    #ff1476 78%,
+    #00d4c8 86%,
+    #b678ff 93%,
+    #ffd700 100%,
+    #ff1e1e 110%
+  );
+  background-size:240% 100%;
+  background-position:0 50%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  -webkit-text-fill-color:transparent;
+  animation:phrinusomyisBreathing 7s ease-in-out infinite;
+  will-change:background-position,filter;
+}
+
+@keyframes phrinusomyisBreathing {
+  0%,
+  100% {
+    background-position:0 50%;
+    filter:
+      brightness(.95)
+      drop-shadow(0 0 0 rgba(255,215,0,0));
+  }
+
+  50% {
+    background-position:100% 50%;
+    filter:
+      brightness(1.18)
+      drop-shadow(0 0 6px rgba(197,163,107,.32));
+  }
+}
+
+/* MOBILE WEBVIEW */
+
+.app-view {
+  width:100%;
+  margin:0;
+  padding:
+    10px
+    max(12px,env(safe-area-inset-right))
+    max(30px,env(safe-area-inset-bottom))
+    max(12px,env(safe-area-inset-left));
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:var(--page-gap);
+}
+
+/* CARDS */
+
+.app-card,
+.app-statement {
+  width:100%;
+  min-width:0;
+  margin:0;
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:var(--surface);
+  box-shadow:var(--shadow);
+}
+
+.app-card {
+  padding:18px;
+}
+
+.app-card-dark {
+  background:
+    radial-gradient(
+      circle at 90% 0,
+      rgba(197,163,107,.10),
+      transparent 42%
+    ),
+    var(--surface);
+}
+
+/* TYPOGRAPHY */
+
+.section-label,
+.eyebrow {
+  margin:0 0 9px;
+  color:var(--gold);
+  font-size:10px;
+  font-weight:850;
+  line-height:1.35;
+  letter-spacing:2.2px;
+  text-transform:uppercase;
+}
+
+.section-heading {
+  margin:0;
+  color:var(--ivory);
+  font-family:var(--heading-font);
+  font-size:clamp(28px,8.5vw,39px);
+  font-weight:800;
+  line-height:1.08;
+  letter-spacing:-1px;
+  overflow-wrap:anywhere;
+}
+
+.section-intro {
+  margin:14px 0 0;
+  color:var(--muted);
+  font-size:15px;
+  line-height:1.65;
+}
+
+/* BUTTON */
+
+.app-button {
+  min-height:50px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  margin-top:18px;
+  padding:13px 19px;
+  border:1px solid var(--gold);
+  border-radius:999px;
+  background:var(--gold);
+  color:var(--background);
+  font-size:11px;
+  font-weight:850;
+  line-height:1.15;
+  letter-spacing:1.1px;
+  text-align:center;
+  text-transform:uppercase;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+
+.app-button:active {
+  transform:scale(.97);
+  background:var(--bronze);
+}
+
+/* HERO */
+
+.takeover-hero {
+  position:relative;
+  padding:0;
+  isolation:isolate;
+  background:var(--surface-deep);
+}
+
+.hero-background {
+  position:absolute;
+  inset:0;
+  z-index:-3;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  background:var(--background);
+}
+
+.takeover-hero::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  background:linear-gradient(
+    to top,
+    rgba(23,23,21,1) 3%,
+    rgba(23,23,21,.97) 31%,
+    rgba(23,23,21,.73) 61%,
+    rgba(23,23,21,.24) 100%
+  );
+  pointer-events:none;
+}
+
+.takeover-hero::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:
+    radial-gradient(
+      circle at 82% 13%,
+      rgba(197,163,107,.20),
+      transparent 36%
+    );
+  pointer-events:none;
+}
+
+.hero-content {
+  min-height:min(630px,85svh);
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  padding:26px 20px 24px;
+}
+
+.hero-logo {
+  width:140px;
+  height:auto;
+  margin:0 0 17px;
+  padding:7px;
+  border-radius:10px;
+  background:var(--ivory);
+}
+
+.hero-kicker {
+  margin:0 0 10px;
+  color:var(--gold);
+  font-size:10px;
+  font-weight:850;
+  letter-spacing:2.3px;
+  text-transform:uppercase;
+}
+
+.takeover-hero h1 {
+  margin:0;
+  color:var(--gold-light);
+  font-family:var(--heading-font);
+  font-size:clamp(40px,12.5vw,62px);
+  font-weight:850;
+  line-height:.94;
+  letter-spacing:-1.7px;
+  overflow-wrap:anywhere;
+}
+
+.hero-edition {
+  display:block;
+  margin-top:11px;
+  color:var(--ivory);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2.3px;
+  text-transform:uppercase;
+}
+
+.hero-tagline {
+  margin:15px 0 0;
+  color:var(--gold-light);
+  font-family:var(--editorial-font);
+  font-size:21px;
+  font-style:italic;
+  line-height:1.35;
+}
+
+.hero-description {
+  margin:13px 0 0;
+  color:#ddd6ca;
+  font-size:14px;
+  line-height:1.58;
+}
+
+/* COVER */
+
+.cover-card {
+  padding:0;
+  background:
+    radial-gradient(
+      circle at 85% 12%,
+      rgba(197,163,107,.12),
+      transparent 38%
+    ),
+    var(--surface-deep);
+}
+
+.cover-image-area {
+  padding:18px 18px 0;
+}
+
+.cover-image-frame {
+  max-width:340px;
+  margin:0 auto;
+  padding:7px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--background);
+  box-shadow:0 20px 32px rgba(0,0,0,.40);
+}
+
+.cover-image-frame img {
+  width:100%;
+  height:auto;
+  border-radius:7px;
+}
+
+.cover-caption {
+  padding:20px 18px 22px;
+  text-align:center;
+}
+
+.cover-caption p {
+  margin:0;
+  color:var(--gold-light);
+  font-family:var(--editorial-font);
+  font-size:20px;
+  font-style:italic;
+  line-height:1.45;
+}
+
+.cover-caption span {
+  display:block;
+  margin-top:9px;
+  color:var(--muted);
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:1.8px;
+  text-transform:uppercase;
+}
+
+/* STATEMENT */
+
+.app-statement {
+  padding:27px 20px;
+  text-align:center;
+  background:linear-gradient(135deg,#25241f,#302e28);
+}
+
+.app-statement p {
+  margin:0 0 8px;
+  color:var(--gold);
+  font-size:10px;
+  font-weight:850;
+  letter-spacing:2.3px;
+  text-transform:uppercase;
+}
+
+.app-statement h2 {
+  margin:0;
+  color:var(--ivory);
+  font-family:var(--heading-font);
+  font-size:27px;
+  font-weight:800;
+  line-height:1.12;
+}
+
+/* ARTICLE INTRODUCTION */
+
+.article-intro {
+  padding:18px;
+  border:1px solid var(--line);
+  border-inline-start:3px solid var(--gold);
+  border-radius:var(--small-radius);
+  background:var(--background);
+}
+
+.article-intro h2 {
+  margin:12px 0 0;
+  color:var(--ivory);
+  font-family:var(--heading-font);
+  font-size:30px;
+  font-weight:800;
+  line-height:1.12;
+  letter-spacing:-.8px;
+}
+
+.article-intro p {
+  margin:15px 0 0;
+  color:var(--muted);
+  font-family:var(--editorial-font);
+  font-size:17px;
+  line-height:1.7;
+}
+
+/* ARTICLE NAVIGATION */
+
+.article-navigation {
+  padding:18px;
+  border:1px solid var(--line);
+  border-radius:var(--small-radius);
+  background:var(--background);
+}
+
+.article-navigation h3 {
+  margin:0 0 9px;
+  color:var(--gold);
+  font-size:10px;
+  font-weight:850;
+  letter-spacing:1.8px;
+  text-transform:uppercase;
+}
+
+.article-navigation a {
+  min-height:44px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 0;
+  border-bottom:1px solid rgba(197,163,107,.15);
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.4;
+}
+
+.article-navigation a:last-child {
+  border-bottom:0;
+}
+
+.article-navigation a::after {
+  content:"›";
+  flex:0 0 auto;
+  margin-inline-start:auto;
+  color:var(--gold);
+  font-size:20px;
+}
+
+/* ARTICLE */
+
+.article-section {
+  scroll-margin-top:12px;
+}
+
+.article-section + .article-section {
+  margin-top:38px;
+}
+
+.article-number {
+  display:block;
+  margin-bottom:10px;
+  color:var(--gold);
+  font-size:9px;
+  font-weight:850;
+  letter-spacing:1.7px;
+  text-transform:uppercase;
+}
+
+.article-section h3 {
+  margin:0 0 15px;
+  color:var(--gold-light);
+  font-family:var(--heading-font);
+  font-size:27px;
+  font-weight:800;
+  line-height:1.17;
+}
+
+.article-section h4 {
+  margin:28px 0 13px;
+  color:var(--gold-light);
+  font-family:var(--heading-font);
+  font-size:21px;
+  font-weight:750;
+  line-height:1.25;
+}
+
+.article-section p {
+  margin:0 0 17px;
+  color:var(--text-soft);
+  font-size:15px;
+  line-height:1.82;
+}
+
+.article-section p:last-child {
+  margin-bottom:0;
+}
+
+.article-section p.lead {
+  color:var(--ivory);
+  font-family:var(--editorial-font);
+  font-size:18px;
+  line-height:1.7;
+}
+
+.article-section strong {
+  color:var(--ivory);
+  font-weight:750;
+}
+
+.article-section-dark,
+.article-section-gold {
+  margin-right:-18px;
+  margin-left:-18px;
+  padding:25px 18px;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+
+.article-section-dark {
+  background:
+    radial-gradient(
+      circle at 88% 7%,
+      rgba(197,163,107,.11),
+      transparent 37%
+    ),
+    linear-gradient(145deg,#302e28,#1a1a18);
+}
+
+.article-section-gold {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(197,163,107,.12),
+      rgba(197,163,107,.03)
+    );
+  border-color:var(--line-strong);
+}
+
+/* QUOTE */
+
+.editorial-quote {
+  margin:25px 0;
+  padding:18px;
+  border-inline-start:3px solid var(--gold);
+  border-radius:12px;
+  background:rgba(197,163,107,.09);
+}
+
+.editorial-quote p {
+  margin:0;
+  color:var(--gold-light);
+  font-family:var(--editorial-font);
+  font-size:20px;
+  font-style:italic;
+  line-height:1.5;
+}
+
+/* CONCLUSION */
+
+.tagline-conclusion {
+  margin-top:25px;
+  padding:20px;
+  border:1px solid var(--line-strong);
+  border-inline-start:4px solid var(--gold);
+  border-radius:var(--small-radius);
+  background:
+    linear-gradient(
+      120deg,
+      rgba(197,163,107,.13),
+      var(--background)
+    );
+}
+
+.tagline-label {
+  display:block;
+  margin-bottom:11px;
+  color:var(--bronze);
+  font-size:9px;
+  font-weight:850;
+  letter-spacing:1.8px;
+  text-transform:uppercase;
+}
+
+.final-tagline {
+  display:block;
+  color:var(--gold-light);
+  font-family:var(--editorial-font);
+  font-size:25px;
+  font-weight:700;
+  font-style:italic;
+  line-height:1.3;
+}
+
+/* SHARE */
+
+.share-card {
+  background:
+    radial-gradient(
+      circle at 91% 8%,
+      rgba(197,163,107,.13),
+      transparent 38%
+    ),
+    var(--surface);
+}
+
+.share-card .app-button {
+  width:100%;
+}
+
+.share-icon {
+  width:20px;
+  height:20px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.share-icon svg {
+  width:19px;
+  height:19px;
+  fill:currentColor;
+}
+
+.share-status {
+  min-height:18px;
+  display:block;
+  margin-top:11px;
+  color:var(--gold);
+  font-size:11px;
+  line-height:1.4;
+}
+
+/* COLLECTION */
+
+.collection-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin-top:18px;
+}
+
+.magazine-card {
+  min-width:0;
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:var(--small-radius);
+  background:var(--background);
+  touch-action:manipulation;
+}
+
+.magazine-card:active {
+  transform:scale(.98);
+}
+
+.magazine-card[aria-current="page"] {
+  border-color:var(--gold);
+  box-shadow:0 0 0 2px rgba(197,163,107,.13);
+}
+
+.magazine-card img {
+  width:100%;
+  height:auto;
+  aspect-ratio:3/4;
+  object-fit:cover;
+  background:#111;
+}
+
+.magazine-card-copy {
+  padding:11px;
+}
+
+.magazine-card-title {
+  display:block;
+  color:var(--ivory);
+  font-size:11px;
+  font-weight:800;
+  line-height:1.3;
+}
+
+.magazine-card-edition {
+  display:block;
+  margin-top:4px;
+  color:var(--gold);
+  font-size:8px;
+  font-weight:800;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+}
+
+/* HIDDEN GOOGLE TRANSLATE */
+
+#google_translate_element {
+  position:fixed !important;
+  top:-10000px !important;
+  left:-10000px !important;
+  width:1px !important;
+  height:1px !important;
+  overflow:hidden !important;
+  opacity:0 !important;
+  visibility:hidden !important;
+  pointer-events:none !important;
+  z-index:-1 !important;
+}
+
+.goog-te-banner-frame,
+iframe.goog-te-banner-frame,
+.goog-te-menu-frame,
+iframe.goog-te-menu-frame,
+.goog-te-balloon-frame,
+iframe.goog-te-balloon-frame,
+#goog-gt-tt,
+.goog-te-tooltip-container,
+.goog-tooltip,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-ORHb,
+.VIpgJd-ZVi9od-ORHb-KE6vqe,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+body > .skiptranslate {
+  display:none !important;
+  visibility:hidden !important;
+  opacity:0 !important;
+  pointer-events:none !important;
+}
+
+.goog-text-highlight {
+  background:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
+  color:inherit !important;
+}
+
+html,
+html.translated-ltr,
+html.translated-rtl,
+body,
+body.translated-ltr,
+body.translated-rtl {
+  top:0 !important;
+  margin-top:0 !important;
+  padding-top:0 !important;
+}
+
+/* RTL */
+
+html[dir="rtl"] body {
+  direction:rtl;
+  text-align:right;
+  line-height:1.68;
+}
+
+html[dir="rtl"] .section-heading,
+html[dir="rtl"] .section-intro,
+html[dir="rtl"] .hero-description,
+html[dir="rtl"] .article-intro,
+html[dir="rtl"] .article-section,
+html[dir="rtl"] .tagline-conclusion {
+  text-align:right;
+}
+
+html[dir="rtl"] .hero-content {
+  align-items:flex-start;
+}
+
+html[dir="rtl"] .hero-logo {
+  margin-right:0;
+  margin-left:auto;
+}
+
+html[dir="rtl"] .article-navigation a::after {
+  transform:scaleX(-1);
+}
+
+html[dir="rtl"] .section-label,
+html[dir="rtl"] .eyebrow,
+html[dir="rtl"] .hero-kicker,
+html[dir="rtl"] .hero-edition,
+html[dir="rtl"] .article-number,
+html[dir="rtl"] .tagline-label,
+html[dir="rtl"] .magazine-card-edition {
+  letter-spacing:.8px;
+}
+
+html[dir="rtl"] .takeover-hero h1,
+html[dir="rtl"] .section-heading,
+html[dir="rtl"] .article-intro h2,
+html[dir="rtl"] .article-section h3 {
+  letter-spacing:0;
+  line-height:1.18;
+}
+
+/* SMALL PHONES */
+
+@media (max-width:350px) {
+  :root {
+    --page-gap:11px;
+  }
+
+  .app-view {
+    padding-right:max(9px,env(safe-area-inset-right));
+    padding-left:max(9px,env(safe-area-inset-left));
+  }
+
+  .app-card {
+    padding:15px;
+  }
+
+  .hero-content {
+    min-height:min(560px,84svh);
+    padding:22px 16px 20px;
+  }
+
+  .hero-logo {
+    width:118px;
+    margin-bottom:13px;
+  }
+
+  .takeover-hero h1 {
+    font-size:36px;
+  }
+
+  .hero-tagline {
+    font-size:18px;
+  }
+
+  .article-intro {
+    padding:15px;
+  }
+
+  .article-intro h2 {
+    font-size:27px;
+  }
+
+  .article-section h3 {
+    font-size:23px;
+  }
+
+  .article-section h4 {
+    font-size:19px;
+  }
+
+  .article-section p {
+    font-size:14px;
+  }
+
+  .collection-grid {
+    gap:8px;
+  }
+
+  .magazine-card-copy {
+    padding:9px;
+  }
+
+  .app-button {
+    width:100%;
+  }
+}
+
+/* LANDSCAPE */
+
+@media (orientation:landscape) and (max-height:600px) {
+  .hero-content {
+    min-height:470px;
+    padding:21px 19px;
+  }
+
+  .hero-logo {
+    width:104px;
+    margin-bottom:11px;
+  }
+
+  .takeover-hero h1 {
+    font-size:clamp(38px,7vw,56px);
+  }
+
+  .hero-description {
+    max-width:590px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior:auto !important;
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div
+  id="google_translate_element"
+  aria-hidden="true"
+></div>
+
+<main class="app-view">
+
+<!-- HERO -->
+
+<section class="app-card takeover-hero">
+
+  <img
+    class="hero-background"
+    src="https://www.phrinusomyis.com/PHRINUSOMYIS-THE-TAKEOVER-Edition001.jpg"
+    alt=""
+    loading="eager"
+    fetchpriority="high"
+  >
+
+  <div class="hero-content">
+
+    <img
+      class="hero-logo"
+      src="https://www.phrinusomyis.com/phrinusomyis_logo.png"
+      alt="PHRINUSOMYIS"
+      width="140"
+      loading="eager"
+    >
+
+    <p class="hero-kicker">
+      <span class="phrinusomyis-spectrum">PHRINUSOMYIS™</span>
+      Magazine
+    </p>
+
+    <h1>
+      THE TAKEOVER
+    </h1>
+
+    <span class="hero-edition">
+      Edition 001
+    </span>
+
+    <p class="hero-tagline">
+      Every new era has a defining moment.
+    </p>
+
+    <p class="hero-description">
+      An editorial perspective on the forces, decisions and
+      changing perspectives shaping the future of sport.
+    </p>
+
+    <button
+      class="app-button"
+      type="button"
+      data-scroll-target="takeover-article"
+    >
+      Read The Takeover
+    </button>
+
+  </div>
+
+</section>
+
+<!-- COVER -->
+
+<section class="app-card cover-card">
+
+  <div class="cover-image-area">
+
+    <div class="cover-image-frame">
+
+      <img
+        src="https://www.phrinusomyis.com/PHRINUSOMYIS-THE-TAKEOVER-Edition001.jpg"
+        alt="THE TAKEOVER — PHRINUSOMYIS Magazine Edition 001"
+        loading="eager"
+      >
+
+    </div>
+
+  </div>
+
+  <div class="cover-caption">
+
+    <p>
+      Some changes announce themselves. Others reveal their
+      significance only when their consequences become
+      impossible to ignore.
+    </p>
+
+    <span>
+      Edition 001
+    </span>
+
+  </div>
+
+</section>
+
+<!-- STATEMENT -->
+
+<section class="app-statement">
+
+  <p>
+    THE TAKEOVER
+  </p>
+
+  <h2>
+    EVERY NEW ERA HAS A DEFINING MOMENT.
+  </h2>
+
+</section>
+
+<!-- ARTICLE INTRODUCTION -->
+
+<article
+  class="app-card"
+  id="takeover-article"
+>
+
+  <header class="article-intro">
+
+    <div class="eyebrow">
+      The Perspective
+    </div>
+
+    <h2>
+      What Changes Before the World Notices?
+    </h2>
+
+    <p>
+      The most important change is not always the one that
+      attracts the most attention. Sometimes, the real turning
+      point is already taking shape long before the world
+      recognises what it means.
+    </p>
+
+  </header>
+
+</article>
+
+<!-- ARTICLE NAVIGATION -->
+
+<section class="app-card app-card-dark">
+
+  <p class="section-label">
+    Inside The Takeover
+  </p>
+
+  <h2 class="section-heading">
+    Explore the defining moment.
+  </h2>
+
+  <div class="article-navigation">
+
+    <h3>
+      In This Edition
+    </h3>
+
+    <a href="#perspective">
+      What Changes Before the World Notices?
+    </a>
+
+    <a href="#result">
+      Reading More Than the Result
+    </a>
+
+    <a href="#forces">
+      The Forces Behind the Next Era
+    </a>
+
+    <a href="#structures">
+      Structures and Ownership
+    </a>
+
+    <a href="#investment">
+      Investment and Infrastructure
+    </a>
+
+    <a href="#audiences">
+      Audiences and Influence
+    </a>
+
+    <a href="#opportunity">
+      Opportunity and Direction
+    </a>
+
+    <a href="#defining-moment">
+      When the Future Becomes Visible
+    </a>
+
+  </div>
+
+</section>
+
+<!-- COMPLETE ARTICLE -->
+
+<article class="app-card">
+
+<!-- THE PERSPECTIVE -->
+
+<section
+  class="article-section"
+  id="perspective"
+>
+
+  <span class="article-number">
+    The Perspective
+  </span>
+
+  <h3>
+    What Changes Before the World Notices?
+  </h3>
+
+  <p class="lead">
+    The most important change is not always the one that
+    attracts the most attention. Sometimes, the real turning
+    point is already taking shape long before the world
+    recognises what it means.
+  </p>
+
+  <p>
+    Sport makes this particularly interesting. The public sees
+    the competition, the result, the celebration and the moment
+    that enters the record. But a sporting era is shaped by much
+    more than what happens during the event itself.
+  </p>
+
+  <p>
+    Behind every visible result are decisions, relationships,
+    structures and circumstances. Some determine who
+    participates. Others influence where competitions take
+    place, how they reach audiences, who holds the rights and
+    what possibilities become available next.
+  </p>
+
+  <p>
+    These details can appear separate. In reality, they are
+    connected. A decision made in one part of the sporting
+    world can alter the direction of another. A new structure
+    can change the value of an established property. A
+    different way of reaching an audience can change the
+    relationship between a competition and the people who
+    follow it.
+  </p>
+
+  <p>
+    What appears to be a single development may therefore
+    be part of a much larger movement.
+  </p>
+
+</section>
+
+<!-- READING THE RESULT -->
+
+<section
+  class="article-section"
+  id="result"
+>
+
+  <h3>
+    Reading More Than the Result
+  </h3>
+
+  <p>
+    A final score tells us what happened in a competition.
+    It does not explain everything that made the moment
+    possible, or everything that may follow from it.
+  </p>
+
+  <p>
+    The same is true of the wider sporting landscape. A new
+    stadium, a commercial agreement, an emerging competition
+    or a change in ownership can be understood as an isolated
+    event. Yet each may reveal something about the direction
+    in which the industry is moving.
+  </p>
+
+  <p>
+    The significance lies in recognising the relationship
+    between those developments. What is changing? What remains
+    unnoticed? Which decisions are beginning to influence the
+    next stage? And what might the present arrangement look
+    like when viewed from the future?
+  </p>
+
+  <blockquote class="editorial-quote">
+
+    <p>
+      The first sign of change is not always the change itself.
+      Sometimes, it is the detail that makes the future easier
+      to recognise.
+    </p>
+
+  </blockquote>
+
+</section>
+
+<!-- THE WIDER PICTURE -->
+
+<section
+  class="article-section article-section-dark"
+  id="forces"
+>
+
+  <span class="article-number">
+    The Wider Picture
+  </span>
+
+  <h3>
+    The Forces Behind the Next Era
+  </h3>
+
+  <p class="lead">
+    Every sporting era is shaped by forces that extend beyond
+    the field of play. Their influence becomes visible through
+    the decisions that define what sport can become.
+  </p>
+
+</section>
+
+<!-- STRUCTURES -->
+
+<section
+  class="article-section article-section-dark"
+  id="structures"
+>
+
+  <h3>
+    Structures and Ownership
+  </h3>
+
+  <p>
+    The organisation of sport matters. The way competitions
+    are established, administered and connected to their
+    audiences influences their identity and their long-term
+    possibilities.
+  </p>
+
+  <p>
+    Ownership also determines how rights, responsibilities
+    and value are organised. It affects who makes decisions,
+    how commercial relationships are formed and how the
+    benefits of a sporting property are distributed.
+  </p>
+
+</section>
+
+<!-- INVESTMENT -->
+
+<section
+  class="article-section article-section-dark"
+  id="investment"
+>
+
+  <h3>
+    Investment and Infrastructure
+  </h3>
+
+  <p>
+    Investment gives ideas a physical and commercial
+    foundation. Facilities, technology, transport, production
+    and professional services all influence the scale and
+    quality of sporting activity.
+  </p>
+
+  <p>
+    Their importance is not measured only by what they make
+    possible on the day of an event. It is also measured by
+    what remains useful afterwards: the capacity created, the
+    relationships established and the opportunities that
+    continue to exist.
+  </p>
+
+</section>
+
+<!-- AUDIENCE -->
+
+<section
+  class="article-section article-section-dark"
+  id="audiences"
+>
+
+  <h3>
+    Audiences and Influence
+  </h3>
+
+  <p>
+    The relationship between sport and its audience is
+    continually changing. People discover competitions through
+    different channels, follow stories across borders and
+    engage with sporting experiences in ways that extend
+    beyond the live event.
+  </p>
+
+  <p>
+    This changes the value of attention. It also changes the
+    responsibility of the organisations that create and
+    administer sporting properties. Relevance is not simply
+    gained by being seen. It is built through the quality of
+    the experience, the strength of the connection and the
+    ability to remain meaningful over time.
+  </p>
+
+</section>
+
+<!-- OPPORTUNITY -->
+
+<section
+  class="article-section article-section-dark"
+  id="opportunity"
+>
+
+  <h3>
+    Opportunity and Direction
+  </h3>
+
+  <p>
+    Where these forces meet, new opportunities emerge. They may
+    involve different markets, new forms of participation, new
+    commercial relationships or a different understanding of
+    what a sporting organisation can accomplish.
+  </p>
+
+  <p>
+    Not every opportunity becomes a defining development.
+    The distinction is often found in the decisions made early:
+    the ability to recognise what matters, understand how
+    separate developments connect and act with a clear sense
+    of direction.
+  </p>
+
+</section>
+
+<!-- DEFINING MOMENT -->
+
+<section
+  class="article-section article-section-gold"
+  id="defining-moment"
+>
+
+  <span class="article-number">
+    The Defining Moment
+  </span>
+
+  <h3>
+    When the Future Becomes Visible
+  </h3>
+
+  <p class="lead">
+    History often gives a defining moment a name only after
+    its significance has become clear. At the time, it may
+    have looked like one decision among many.
+  </p>
+
+  <p>
+    Looking back, the connections become easier to see.
+    A change in direction, an unfamiliar structure or a
+    decision that once seemed small can reveal itself as
+    the beginning of something much larger.
+  </p>
+
+  <p>
+    This is why the present deserves careful attention. The
+    next era is not formed in a single instant. It takes shape
+    through choices, ideas, relationships and developments
+    that gradually alter the landscape.
+  </p>
+
+  <p>
+    In sport, the defining moment may not be the final whistle,
+    the announcement or the first appearance of a new
+    competition. It may be the earlier point at which the
+    direction changed, the moment when a different possibility
+    became real.
+  </p>
+
+  <p>
+    Recognising that moment requires more than following events
+    as they happen. It requires understanding what they mean,
+    how they connect and what they make possible.
+  </p>
+
+  <p>
+    Every era has a point at which its direction becomes
+    unmistakable. The moment may arrive quietly, but its
+    consequences can shape everything that follows.
+  </p>
+
+  <div class="tagline-conclusion">
+
+    <span class="tagline-label">
+      The Takeover Perspective
+    </span>
+
+    <strong class="final-tagline">
+      Every new era has a defining moment.
+    </strong>
+
+  </div>
+
+</section>
+
+</article>
+
+<!-- SHARE -->
+
+<section
+  class="app-card share-card"
+  aria-label="Share The Takeover"
+>
+
+  <p class="section-label">
+    Share The Takeover
+  </p>
+
+  <h2 class="section-heading">
+    Share this story with friends and family.
+  </h2>
+
+  <p class="section-intro">
+    Share THE TAKEOVER — Edition 001 directly from the app.
+  </p>
+
+  <button
+    class="app-button"
+    id="shareArticle"
+    type="button"
+    aria-label="Share The Takeover Edition 001"
+  >
+
+    <span
+      class="share-icon"
+      aria-hidden="true"
+    >
+      <svg viewBox="0 0 24 24">
+        <path d="M18 16a3 3 0 0 0-2.4 1.2L8.9 13.8a3.2 3.2 0 0 0 0-3.6l6.7-3.4A3 3 0 1 0 15 5c0 .2 0 .4.1.6L8.4 9A3 3 0 1 0 6 15c1 0 1.8-.4 2.4-1l6.7 3.4A3 3 0 1 0 18 16Z"/>
+      </svg>
+    </span>
+
+    Share Article
+
+  </button>
+
+  <span
+    class="share-status"
+    id="shareStatus"
+    role="status"
+    aria-live="polite"
+  ></span>
+
+</section>
+
+<!-- EDITION 001 COLLECTION -->
+
+<section class="app-card app-card-dark">
+
+  <p class="section-label">
+    <span class="phrinusomyis-spectrum">PHRINUSOMYIS™</span>
+    Magazine
+  </p>
+
+  <h2 class="section-heading">
+    Edition 001 Collection.
+  </h2>
+
+  <p class="section-intro">
+    Continue through the ten editorial perspectives of Edition 001.
+  </p>
+
+  <div class="collection-grid">
+
+    <a
+      class="magazine-card"
+      href="https://www.phrinusomyis.com/magazine/the-edgewise"
+      data-app-link="internal"
+    >
+      <img
+        src="https://www.phrinusomyis.com/PHRINUSOMYIS-THE-EDGEWISE-Edition001.jpg"
+        alt="The Edgewise Edition 001"
+        loading="lazy"
+      >
+      <div class="magazine-card-copy">
+        <span class="magazine-card-title">THE EDGEWISE</span>
+        <span class="magazine-card-edition">Edition 001</span>
+      </div>
+    </a>
+
+    <a
+      class="magazine-card"
+      href="https://www.phrinusomyis.com/magazine/the-big-story"
+      data-app-link="internal"
+    >
+      <img
+        src="https://www.phrinusomyis.com/PHRINUSOMYIS-THE-BIG-STORY-Edition001.jpg"
+        alt="The Big Story Edition 001"
+        loading="lazy"
+      >
+      <div class="magazine-card-copy">
+        <span class="magazine-card-title">THE BIG STORY</span>
+        <span class="magazine-card-edition">Edition 001</span>
+      </div>
+    </a>
+
+    <a
+      class="magazine-card"
+      href="https://www.phrinusomyis.com/magazine/the-apex"
+      data-app-link="internal"
+    >
+      <img
+        src="https://www.phrinusomyis.com/PHRINUSOMYIS-THE-APEX-Edition001.jpg"
+        alt="The Apex Edition 001"
+        loading="lazy"
+      >
+      <div class="magazine-card-copy">
+        <span class="magazine-card-title">THE APEX</span>
+        <span class="magazine-card-edition">Edition 001</span>
+      </div>
+    </a>
+
+    <a
+      class="magazine-card"
+      href="https://www.phrinusomyis.com/magazine/the-chronicle"
+      data-app-link="internal"
+    >
+      <img
+        src="https://www.phrinusomyis.com/PHRINUSOMYIS-THE-CHRONICLE-Edition001.jpg"
+        alt="The Chronicle Edition 001"
+        loading="lazy"
+      >
+      <div class="magazine-card-copy">
+        <span class="magazine-card-title">THE CHRONICLE</span>
+        <span class="magazine-card-edition">Edition 001</span>
+      </div>
+    </a>
+
+    <a
+      class="magazine-card"
+      href="https://www.phrinusomyis.com/magazine/lifeline"
+      data-app-link="internal"
+    >
+      <img
+        src="https://www.phrinusomyis.com/PHRINUSOMYIS-LIFELINE-Edition001.jpg"
+        alt="Lifeline Edition 001"
+        loading="lazy"
+      >
+      <div class="magazine-card-copy">
+        <span class="magazine-card-title">LIFELINE</span>
+        <span class="magazine-card-edition">Edition 001</span>
+      </div>
+    </a>
+
+    <a
+      class="magazine-card"
+      href="https://www.phrinusomyis.com/magazine/the-world-pulse"
+      data-app-link="internal"
+    >
+      <img
+        src="https://www.phrinusomyis.com/PHRINUSOMYIS-THE-WORLD-PULSE-Edition001.jpg"
+        alt="The World Pulse Edition 001"
+        loading="lazy"
+      >
+      <div class="magazine-card-copy">
+        <span class="magazine-card-title">THE WORLD PULSE</span>
+        <span class="magazine-card-edition">Edition 001</span>
+      </div>
+    </a>
+
+    <a
+      class="magazine-card"
+      href="https://www.phrinusomyis.com/magazine/the-mominants"
+      data-app-link="internal"
+    >
+      <img
+        src="https://www.phrinusomyis.com/PHRINUSOMYIS-THE-MOMINANTS-Edition001.jpg"
+        alt="The Mominants Edition 001"
+        loading="lazy"
+      >
+      <div class="magazine-card-copy">
+        <span class="magazine-card-title">THE MOMINANTS™</span>
+        <span class="magazine-card-edition">Edition 001</span>
+      </div>
+    </a>
+
+    <a
+      class="magazine-card"
+      href="https://www.phrinusomyis.com/magazine/the-snow-journey"
+      data-app-link="internal"
+    >
+      <img
+        src="https://www.phrinusomyis.com/PHRINUSOMYIS-THE-SNOW-JOURNEY-Edition001.jpg"
+        alt="The Snow Journey Edition 001"
+        loading="lazy"
+      >
+      <div class="magazine-card-copy">
+        <span class="magazine-card-title">THE SNOW JOURNEY</span>
+        <span class="magazine-card-edition">Edition 001</span>
+      </div>
+    </a>
+
+    <a
+      class="magazine-card"
+      href="https://www.phrinusomyis.com/magazine/the-powershift"
+      data-app-link="internal"
+    >
+      <img
+        src="https://www.phrinusomyis.com/PHRINUSOMYIS-THE-POWERSHIFT-Edition001.jpg"
+        alt="The Powershift Edition 001"
+        loading="lazy"
+      >
+      <div class="magazine-card-copy">
+        <span class="magazine-card-title">THE POWERSHIFT</span>
+        <span class="magazine-card-edition">Edition 001</span>
+      </div>
+    </a>
+
+    <a
+      class="magazine-card"
+      href="https://www.phrinusomyis.com/magazine/the-takeover"
+      data-app-link="internal"
+      aria-current="page"
+    >
+      <img
+        src="https://www.phrinusomyis.com/PHRINUSOMYIS-THE-TAKEOVER-Edition001.jpg"
+        alt="The Takeover Edition 001"
+        loading="lazy"
+      >
+      <div class="magazine-card-copy">
+        <span class="magazine-card-title">THE TAKEOVER</span>
+        <span class="magazine-card-edition">Edition 001</span>
+      </div>
+    </a>
+
+  </div>
+
+</section>
+
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  const reducedMotion =
+    window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+
+  /* WITHIN-PAGE SCROLLING */
+
+  document
+    .querySelectorAll("[data-scroll-target]")
+    .forEach(function (control) {
+      control.addEventListener(
+        "click",
+        function () {
+          const target =
+            document.getElementById(
+              control.dataset.scrollTarget
+            );
+
+          if (!target) {
+            return;
+          }
+
+          target.scrollIntoView({
+            behavior:
+              reducedMotion.matches
+                ? "auto"
+                : "smooth",
+
+            block:"start"
+          });
+        }
+      );
+    });
+
+  /* INTERNAL COLLECTION LINKS */
+
+  document
+    .querySelectorAll(
+      'a[data-app-link="internal"]'
+    )
+    .forEach(function (link) {
+      link.addEventListener(
+        "click",
+        function () {
+          try {
+            sessionStorage.setItem(
+              "phrinusomyis_last_internal_page",
+              link.href
+            );
+          } catch (error) {
+            /* Storage is optional. */
+          }
+        }
+      );
+    });
+
+  /* LANGUAGE SYNCHRONISATION */
+
+  const parameters =
+    new URLSearchParams(
+      window.location.search
+    );
+
+  const DEFAULT_LANGUAGE =
+    "en";
+
+  const LANGUAGE_COOKIE =
+    "phrinusomyis_lang";
+
+  const INCLUDED_LANGUAGES =
+    "fr,es,de,ar,zh-CN,ru,pt,ja,ko,it,nl,tr,hi,id,vi,th,pl,sv,fi,da";
+
+  const SUPPORTED_LANGUAGES =
+    new Set([
+      "en",
+      "fr",
+      "es",
+      "de",
+      "ar",
+      "zh",
+      "zh-cn",
+      "ru",
+      "pt",
+      "ja",
+      "ko",
+      "it",
+      "nl",
+      "tr",
+      "hi",
+      "id",
+      "vi",
+      "th",
+      "pl",
+      "sv",
+      "fi",
+      "da"
+    ]);
+
+  const RTL_LANGUAGES =
+    new Set([
+      "ar",
+      "fa",
+      "he",
+      "ur"
+    ]);
+
+  function readCookie(name) {
+    const prefix =
+      name + "=";
+
+    const entry =
+      document.cookie
+        .split("; ")
+        .find(function (item) {
+          return item.indexOf(prefix) === 0;
+        });
+
+    if (!entry) {
+      return "";
+    }
+
+    try {
+      return decodeURIComponent(
+        entry.substring(prefix.length)
+      );
+    } catch (error) {
+      return "";
+    }
+  }
+
+  function normaliseLanguage(language) {
+    const value =
+      String(language || "")
+        .trim()
+        .toLowerCase();
+
+    if (!SUPPORTED_LANGUAGES.has(value)) {
+      return DEFAULT_LANGUAGE;
+    }
+
+    if (
+      value === "zh" ||
+      value === "zh-cn"
+    ) {
+      return "zh-CN";
+    }
+
+    return value;
+  }
+
+  function saveLanguage(language) {
+    try {
+      document.cookie =
+        LANGUAGE_COOKIE +
+        "=" +
+        encodeURIComponent(language) +
+        "; Path=/" +
+        "; Domain=.phrinusomyis.com" +
+        "; Max-Age=31536000" +
+        "; SameSite=Lax" +
+        "; Secure";
+    } catch (error) {
+      /* Cookie storage is optional. */
+    }
+  }
+
+  const URL_LANGUAGE =
+    parameters.get("lang");
+
+  const storedLanguage =
+    readCookie(LANGUAGE_COOKIE);
+
+  const requestedLanguage =
+    normaliseLanguage(
+      URL_LANGUAGE ||
+      storedLanguage ||
+      DEFAULT_LANGUAGE
+    );
+
+  if (URL_LANGUAGE) {
+    saveLanguage(requestedLanguage);
+  }
+
+  const baseLanguage =
+    requestedLanguage
+      .toLowerCase()
+      .split("-")[0];
+
+  document.documentElement.lang =
+    requestedLanguage;
+
+  document.documentElement.dir =
+    RTL_LANGUAGES.has(baseLanguage)
+      ? "rtl"
+      : "ltr";
+
+  /* GOOGLE TRANSLATE */
+
+  function applyGoogleLanguage() {
+    if (
+      requestedLanguage ===
+      DEFAULT_LANGUAGE
+    ) {
+      return true;
+    }
+
+    const googleSelect =
+      document.querySelector(
+        "#google_translate_element select.goog-te-combo"
+      );
+
+    if (!googleSelect) {
+      return false;
+    }
+
+    googleSelect.value =
+      requestedLanguage;
+
+    if (
+      googleSelect.value !==
+      requestedLanguage
+    ) {
+      return false;
+    }
+
+    googleSelect.dispatchEvent(
+      new Event(
+        "change",
+        {
+          bubbles:true
+        }
+      )
+    );
+
+    return true;
+  }
+
+  let translateAttempts = 0;
+  let translateTimer = null;
+
+  function waitForGoogleTranslate() {
+    if (translateTimer !== null) {
+      window.clearInterval(
+        translateTimer
+      );
+    }
+
+    translateAttempts = 0;
+
+    translateTimer =
+      window.setInterval(
+        function () {
+          translateAttempts++;
+
+          if (
+            applyGoogleLanguage() ||
+            translateAttempts >= 40
+          ) {
+            window.clearInterval(
+              translateTimer
+            );
+
+            translateTimer =
+              null;
+          }
+        },
+        500
+      );
+  }
+
+  window.googleTranslateElementInit =
+    function () {
+      if (
+        !window.google ||
+        !window.google.translate ||
+        !window.google.translate.TranslateElement
+      ) {
+        return;
+      }
+
+      new window.google.translate.TranslateElement(
+        {
+          pageLanguage:DEFAULT_LANGUAGE,
+          includedLanguages:INCLUDED_LANGUAGES,
+          autoDisplay:false
+        },
+        "google_translate_element"
+      );
+
+      if (
+        requestedLanguage !==
+        DEFAULT_LANGUAGE
+      ) {
+        waitForGoogleTranslate();
+      }
+    };
+
+  /* GOOGLE LAYOUT PROTECTION */
+
+  function restoreWebViewPosition() {
+    document.documentElement.style.setProperty(
+      "top",
+      "0",
+      "important"
+    );
+
+    document.documentElement.style.setProperty(
+      "margin-top",
+      "0",
+      "important"
+    );
+
+    document.documentElement.style.setProperty(
+      "padding-top",
+      "0",
+      "important"
+    );
+
+    document.body.style.setProperty(
+      "top",
+      "0",
+      "important"
+    );
+
+    document.body.style.setProperty(
+      "margin-top",
+      "0",
+      "important"
+    );
+
+    document.body.style.setProperty(
+      "padding-top",
+      "0",
+      "important"
+    );
+  }
+
+  if ("MutationObserver" in window) {
+    const translationObserver =
+      new MutationObserver(
+        restoreWebViewPosition
+      );
+
+    translationObserver.observe(
+      document.documentElement,
+      {
+        childList:true,
+        subtree:false,
+        attributes:true,
+        attributeFilter:[
+          "style",
+          "class"
+        ]
+      }
+    );
+  }
+
+  window.addEventListener(
+    "load",
+    restoreWebViewPosition,
+    {
+      once:true
+    }
+  );
+
+  /* SHARE */
+
+  const PUBLIC_ARTICLE_URL =
+    "https://www.phrinusomyis.com/magazine/the-takeover";
+
+  const SHARE_TITLE =
+    "THE TAKEOVER — Edition 001 | PHRINUSOMYIS™ Magazine";
+
+  const SHARE_TEXT =
+    "THE TAKEOVER — Every new era has a defining moment.";
+
+  const shareArticle =
+    document.getElementById(
+      "shareArticle"
+    );
+
+  const shareStatus =
+    document.getElementById(
+      "shareStatus"
+    );
+
+  function showShareStatus(message) {
+    if (shareStatus) {
+      shareStatus.textContent =
+        message;
+    }
+  }
+
+  async function copyPublicArticleLink() {
+    try {
+      await navigator.clipboard.writeText(
+        PUBLIC_ARTICLE_URL
+      );
+
+      showShareStatus(
+        "Article link copied."
+      );
+
+    } catch (error) {
+      const temporaryInput =
+        document.createElement(
+          "textarea"
+        );
+
+      temporaryInput.value =
+        PUBLIC_ARTICLE_URL;
+
+      temporaryInput.setAttribute(
+        "readonly",
+        ""
+      );
+
+      temporaryInput.style.position =
+        "fixed";
+
+      temporaryInput.style.opacity =
+        "0";
+
+      document.body.appendChild(
+        temporaryInput
+      );
+
+      temporaryInput.select();
+
+      const copied =
+        document.execCommand(
+          "copy"
+        );
+
+      temporaryInput.remove();
+
+      showShareStatus(
+        copied
+          ? "Article link copied."
+          : "Sharing is unavailable on this device."
+      );
+    }
+  }
+
+  if (shareArticle) {
+    shareArticle.addEventListener(
+      "click",
+      async function () {
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title:SHARE_TITLE,
+              text:SHARE_TEXT,
+              url:PUBLIC_ARTICLE_URL
+            });
+
+            showShareStatus("");
+
+          } catch (error) {
+            if (
+              error &&
+              error.name !==
+                "AbortError"
+            ) {
+              await copyPublicArticleLink();
+            }
+          }
+
+        } else {
+          await copyPublicArticleLink();
+        }
+      }
+    );
+  }
+
+})();
+</script>
+
+<script
+  src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
+  async
+></script>
+
+</body>
+</html>
