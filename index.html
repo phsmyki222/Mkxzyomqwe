@@ -1037,8 +1037,8 @@ img {
   position: absolute;
   top: -24px;
   left: var(--x, 50%);
-  width: var(--size, 3.5px);
-  height: var(--size, 3.5px);
+  width: var(--size, 8px);
+  height: var(--size, 8px);
   border-radius: 999px;
   background: radial-gradient(circle at 32% 32%, #ffffff 0%, #f0f8ff 60%, rgba(225,242,255,.85) 100%);
   box-shadow: 0 0 6px rgba(255,255,255,.85), 0 1px 3px rgba(0,0,0,.45);
@@ -2152,7 +2152,7 @@ html[dir="rtl"] .eyebrow {
       const flakeCount = 110;
       for (let s = 0; s < flakeCount; s++) {
         const flake = document.createElement("span");
-        const size = (3.5 + (s % 5) * 1.4).toFixed(1) + "px";
+        const size = (5 + (s % 5) * 2).toFixed(1) + "px";
         flake.className = "xmas-snowflake";
         flake.style.setProperty("--x", ((s * 19.7) % 99 + 0.5).toFixed(1) + "%");
         flake.style.setProperty("--size", size);
