@@ -3,20 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-
 <title>PHRINUSOMYIS™ Android App</title>
-
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="bingbot" content="noindex, nofollow">
-
 <meta name="theme-color" content="#171715">
 <meta name="color-scheme" content="dark">
 <meta name="application-name" content="PHRINUSOMYIS™">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-
 <link rel="icon" type="image/png" href="https://www.phrinusomyis.com/phrinusomyis_logo.png">
 
 <style>
@@ -36,6 +32,7 @@
   --body-font: "Aptos","Segoe UI",Arial,sans-serif;
   --content-width: 560px;
   --page-gap: 14px;
+  --nav-height: 70px;
 }
 
 * {
@@ -61,7 +58,7 @@ body {
   padding:
     env(safe-area-inset-top)
     0
-    env(safe-area-inset-bottom);
+    calc(var(--nav-height) + env(safe-area-inset-bottom) + 18px);
   overflow-x: hidden;
   background: var(--background);
   color: var(--ivory);
@@ -72,19 +69,193 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+body.translated-ltr,
+body.translated-rtl {
+  top: 0 !important;
+  position: static !important;
+}
+
+/* FULL GOOGLE TRANSLATE CSS FROM FIRST HTML */
+html, body {
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  margin-top: 0 !important;
+  transform: none !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: hidden !important;
+}
+
+#google_translate_element {
+  display: block !important;
+  position: fixed !important;
+  left: -10000px !important;
+  top: 0 !important;
+  width: 1px !important;
+  height: 1px !important;
+  max-width: 1px !important;
+  max-height: 1px !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  z-index: -1 !important;
+}
+
+.goog-te-banner-frame,
+.goog-te-banner-frame.skiptranslate,
+iframe.goog-te-banner-frame,
+.goog-te-gadget,
+.goog-te-gadget-icon,
+.goog-te-gadget-simple,
+.goog-te-menu-value,
+.goog-logo-link,
+.goog-te-balloon-frame,
+#goog-gt-tt,
+.goog-tooltip,
+.goog-tooltip:hover,
+.goog-te-spinner-pos,
+.goog-te-menu-frame,
+.goog-te-menu2,
+.goog-te-menu2-item,
+iframe[src*="translate.google"],
+iframe[src*="translate.googleapis"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  height: 0 !important;
+  max-height: 0 !important;
+  border: 0 !important;
+}
+
+.goog-te-banner-frame,
+iframe.goog-te-banner-frame,
+.goog-te-menu-frame,
+.goog-te-balloon-frame,
+#goog-gt-tt {
+  position: fixed !important;
+  top: -10000px !important;
+  left: -10000px !important;
+  width: 1px !important;
+  overflow: hidden !important;
+}
+
+.goog-text-highlight {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  color: inherit !important;
+}
+
+body > .skiptranslate {
+  display: none !important;
+  position: fixed !important;
+  top: -10000px !important;
+  left: -10000px !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+html.translated-ltr,
+html.translated-rtl,
+html body,
+body.translated-ltr,
+body.translated-rtl {
+  top: 0 !important;
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+#google_translate_element .goog-te-gadget {
+  display: block !important;
+  color: transparent !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+}
+
+#google_translate_element .goog-te-gadget .goog-te-combo {
+  display: block !important;
+  font-size: 14px !important;
+  line-height: normal !important;
+}
+
+.goog-te-menu-frame,
+iframe.goog-te-menu-frame,
+.goog-te-balloon-frame,
+iframe.goog-te-balloon-frame,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-ORHb,
+.VIpgJd-ZVi9od-ORHb-KE6vqe,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+.VIpgJd-ZVi9od-l4eHX,
+.VIpgJd-yAWNEb-L7lbkb,
+.VIpgJd-ZVi9od-vH1Gmf,
+.VIpgJd-ZVi9od-xl07Ob,
+.VIpgJd-ZVi9od-SmfZ {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  position: fixed !important;
+  left: -10000px !important;
+  top: -10000px !important;
+  width: 0 !important;
+  height: 0 !important;
+  max-width: 0 !important;
+  max-height: 0 !important;
+  z-index: -9999 !important;
+}
+
+.goog-logo-link,
+.goog-te-gadget-icon,
+.goog-te-spinner-pos,
+.goog-te-ftab,
+.goog-te-ftab-link,
+.goog-te-menu2,
+.goog-te-menu2-item {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+.goog-te-gadget {
+  color: transparent !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+}
+
+html,
+body,
+body.translated-ltr,
+body.translated-rtl {
+  top: 0 !important;
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+body {
+  position: relative !important;
+}
+
 a {
   color: inherit;
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
 }
 
-button {
+button, select {
   font: inherit;
   -webkit-tap-highlight-color: transparent;
 }
 
 button:focus-visible,
 a:focus-visible,
+select:focus-visible,
 [tabindex="0"]:focus-visible,
 summary:focus-visible {
   outline: 2px solid var(--gold);
@@ -148,12 +319,14 @@ img {
 
 /* ANDROID APPLICATION SHELL */
 .app-view {
+  position: relative;
+  z-index: 2;
   width: 100%;
   max-width: var(--content-width);
   margin: 0 auto;
   padding-top: 10px;
   padding-right: max(12px,env(safe-area-inset-right));
-  padding-bottom: max(30px,env(safe-area-inset-bottom));
+  padding-bottom: max(24px,env(safe-area-inset-bottom));
   padding-left: max(12px,env(safe-area-inset-left));
   display: grid;
   gap: var(--page-gap);
@@ -162,6 +335,7 @@ img {
 /* CARDS */
 .app-card,
 .app-statement {
+  position: relative;
   width: 100%;
   min-width: 0;
   margin: 0;
@@ -170,6 +344,7 @@ img {
   border-radius: var(--radius);
   background: var(--surface);
   box-shadow: var(--shadow);
+  scroll-margin-top: 14px;
 }
 
 .app-card {
@@ -224,6 +399,8 @@ img {
 
 /* BUTTONS */
 .app-button {
+  position: relative;
+  overflow: hidden;
   min-height: 48px;
   display: inline-flex;
   align-items: center;
@@ -248,11 +425,35 @@ img {
   background: var(--bronze);
 }
 
+.app-button::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 75%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 248, 220, .42),
+    transparent
+  );
+  transform: skewX(-22deg);
+  animation: xmasBtnShine 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes xmasBtnShine {
+  0%, 72%, 100% { left: -120%; }
+  88% { left: 145%; }
+}
+
 /* HERO */
 .app-hero {
   position: relative;
   min-height: 0;
   padding: 0;
+  overflow: visible;
   isolation: isolate;
 }
 
@@ -262,6 +463,7 @@ img {
   z-index: -2;
   width: 100%;
   height: 100%;
+  border-radius: var(--radius);
   object-fit: contain;
   object-position: center top;
   background: var(--background);
@@ -272,6 +474,7 @@ img {
   position: absolute;
   inset: 0;
   z-index: -1;
+  border-radius: var(--radius);
   background: linear-gradient(
     to top,
     rgba(23,23,21,.99) 3%,
@@ -288,6 +491,13 @@ img {
   flex-direction: column;
   justify-content: flex-end;
   padding: 28px 20px 24px;
+}
+
+.hero-logo-wrap {
+  position: relative;
+  display: inline-block;
+  width: fit-content;
+  overflow: visible;
 }
 
 .hero-logo {
@@ -418,6 +628,8 @@ img {
 }
 
 .app-statement p {
+  position: relative;
+  z-index: 3;
   margin: 0 0 8px;
   color: var(--gold);
   font-size: 10px;
@@ -426,6 +638,8 @@ img {
 }
 
 .app-statement h2 {
+  position: relative;
+  z-index: 3;
   margin: 0;
   font-family: var(--heading-font);
   font-size: 27px;
@@ -672,31 +886,383 @@ img {
   line-height: 1.6;
 }
 
-/* GOOGLE TRANSLATE */
-#google_translate_element {
-  position: fixed !important;
-  top: -10000px !important;
-  left: -10000px !important;
-  width: 1px !important;
-  height: 1px !important;
-  overflow: hidden !important;
-  opacity: 0 !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
+/* BOTTOM NAVIGATION BAR (INSPIRED BY REFERENCE SCREENSHOT) */
+.app-bottom-nav-wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1300;
+  padding: 6px max(10px, env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  background: rgba(20, 20, 18, 0.96);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(197, 163, 107, 0.22);
+  pointer-events: auto;
 }
 
-.goog-te-banner-frame,
-.goog-te-menu-frame,
-.goog-te-balloon-frame,
-#goog-gt-tt,
-body > .skiptranslate {
-  display: none !important;
+.app-bottom-nav {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 4px;
 }
 
-body.translated-ltr,
-body.translated-rtl {
-  top: 0 !important;
-  margin-top: 0 !important;
+.bottom-nav-btn {
+  position: relative;
+  min-height: 56px;
+  padding: 6px 4px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--ivory);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.14s ease;
+}
+
+.bottom-nav-btn:active {
+  transform: scale(0.96);
+}
+
+.bottom-nav-btn svg {
+  width: 21px;
+  height: 21px;
+  flex: 0 0 auto;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bottom-nav-dots {
+  height: 21px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
+.bottom-nav-dots span {
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.bottom-nav-label {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.bottom-nav-btn.is-active {
+  background: rgba(197, 163, 107, 0.24);
+  border-color: rgba(197, 163, 107, 0.42);
+  color: #e6c688;
+}
+
+.bottom-nav-btn.is-active .bottom-nav-label {
+  color: #f4dca6;
+  font-weight: 800;
+}
+
+/* MORE SHEET DRAWER */
+.more-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1400;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px 12px calc(var(--nav-height) + env(safe-area-inset-bottom) + 12px);
+}
+
+.more-sheet-backdrop.is-open {
+  display: flex;
+}
+
+.more-sheet {
+  width: 100%;
+  max-width: var(--content-width);
+  max-height: 75vh;
+  overflow-y: auto;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+}
+
+.more-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.more-sheet-title {
+  margin: 0;
+  font-family: var(--heading-font);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--ivory);
+}
+
+.more-sheet-close {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--background);
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.more-sheet-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.more-sheet-item {
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--background);
+  color: var(--ivory);
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  text-align: start;
+}
+
+.more-lang-box {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--background);
+}
+
+.more-lang-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+.more-lang-select {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ivory);
+  font-size: 14px;
+}
+
+/* CHRISTMAS CAP, WRAPPED LIGHTS, MULTI-SIZE TREES & REAL SNOWDROPS */
+.xmas-cap-svg {
+  position: absolute;
+  top: -24px;
+  right: -18px;
+  width: 78px;
+  height: 62px;
+  z-index: 8;
+  pointer-events: none;
+  transform: rotate(15deg);
+  filter: drop-shadow(0 5px 10px rgba(0,0,0,.55));
+}
+
+.xmas-tree-cap {
+  position: absolute;
+  top: -13px;
+  right: -10px;
+  width: 34px;
+  height: 27px;
+  z-index: 5;
+  pointer-events: none;
+  transform: rotate(18deg);
+  filter: drop-shadow(0 3px 6px rgba(0,0,0,.45));
+}
+
+.xmas-tree-item {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.xmas-tree-item.phase-a {
+  animation: xmasSwayA 4.6s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.xmas-tree-item.phase-b {
+  animation: xmasSwayB 5.2s ease-in-out infinite;
+  animation-delay: -2.1s;
+  transform-origin: bottom center;
+}
+
+.xmas-tree-item.phase-c {
+  animation: xmasSwayA 4.1s ease-in-out infinite reverse;
+  animation-delay: -1.1s;
+  transform-origin: bottom center;
+}
+
+@keyframes xmasSwayA {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(2deg); }
+}
+
+@keyframes xmasSwayB {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-2deg); }
+}
+
+.xmas-tree-svg {
+  display: block;
+  filter: drop-shadow(0 6px 14px rgba(0,0,0,.45));
+}
+
+.xmas-size-big .xmas-tree-svg {
+  width: 78px;
+  height: 104px;
+}
+
+.xmas-size-medium .xmas-tree-svg {
+  width: 58px;
+  height: 78px;
+}
+
+.xmas-size-small .xmas-tree-svg {
+  width: 42px;
+  height: 58px;
+}
+
+.xmas-size-big .xmas-tree-cap {
+  top: -13px;
+  right: -10px;
+  width: 34px;
+  height: 27px;
+}
+
+.xmas-size-medium .xmas-tree-cap {
+  top: -10px;
+  right: -8px;
+  width: 26px;
+  height: 21px;
+}
+
+.xmas-size-small .xmas-tree-cap {
+  top: -8px;
+  right: -6px;
+  width: 20px;
+  height: 16px;
+}
+
+.xmas-card-trees {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 8px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.xmas-card-trees.left-align {
+  justify-content: flex-start;
+}
+
+@keyframes xmasStarPulse {
+  0%, 100% { transform: scale(1); opacity: .92; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+
+.xmas-star-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: xmasStarPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes xmasLightChase {
+  0%, 100% { opacity: 1; transform: scale(1.12); }
+  50% { opacity: .22; transform: scale(.75); }
+}
+
+.xmas-bulb {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: xmasLightChase 1.5s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+.xmas-snow-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1200;
+  overflow: hidden;
+}
+
+.xmas-snowflake {
+  position: absolute;
+  top: -24px;
+  left: var(--x, 50%);
+  width: var(--size, 8px);
+  height: var(--size, 8px);
+  border-radius: 999px;
+  background: radial-gradient(circle at 32% 32%, #ffffff 0%, #f0f8ff 60%, rgba(225,242,255,.85) 100%);
+  box-shadow: 0 0 6px rgba(255,255,255,.85), 0 1px 3px rgba(0,0,0,.45);
+  opacity: var(--op, .85);
+  will-change: transform;
+  animation:
+    xmasSnowFall var(--fall-dur, 7.5s) linear infinite,
+    xmasSnowDrift var(--drift-dur, 2.8s) ease-in-out infinite alternate;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes xmasSnowFall {
+  0% { transform: translate3d(0, -24px, 0); }
+  100% { transform: translate3d(0, 105vh, 0); }
+}
+
+@keyframes xmasSnowDrift {
+  0% { margin-left: calc(var(--drift, 18px) * -1); }
+  100% { margin-left: var(--drift, 18px); }
 }
 
 /* RTL */
@@ -730,6 +1296,17 @@ html[dir="rtl"] .eyebrow {
 
   .app-slide {
     flex-basis: 94%;
+  }
+
+  .xmas-cap-svg {
+    top: -18px;
+    right: -14px;
+    width: 60px;
+    height: 48px;
+  }
+
+  .bottom-nav-label {
+    font-size: 10px;
   }
 }
 
@@ -880,6 +1457,11 @@ html[dir="rtl"] .eyebrow {
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
   }
+
+  .xmas-snow-layer,
+  .xmas-snowflake {
+    display: none !important;
+  }
 }
 </style>
 </head>
@@ -891,7 +1473,7 @@ html[dir="rtl"] .eyebrow {
 <main class="app-view">
 
 <!-- HERO -->
-<section class="app-card app-hero">
+<section class="app-card app-hero" id="home">
 
   <img
     class="hero-background"
@@ -903,13 +1485,15 @@ html[dir="rtl"] .eyebrow {
 
   <div class="hero-content">
 
-    <img
-      class="hero-logo"
-      src="https://www.phrinusomyis.com/phrinusomyis_logo.png"
-      alt="PHRINUSOMYIS"
-      width="145"
-      loading="eager"
-    >
+    <div class="hero-logo-wrap">
+      <img
+        class="hero-logo"
+        src="https://www.phrinusomyis.com/phrinusomyis_logo.png"
+        alt="PHRINUSOMYIS"
+        width="145"
+        loading="eager"
+      >
+    </div>
 
     <p class="hero-kicker">
       COMMANDING THE WORLD STAGE™
@@ -1076,13 +1660,13 @@ html[dir="rtl"] .eyebrow {
 </section>
 
 <!-- STATEMENT -->
-<section class="app-statement">
+<section class="app-statement" id="statement-band">
   <p><span class="phrinusomyis-spectrum">PHRINUSOMYIS™</span></p>
   <h2>THE RULES ARE NO LONGER THE SAME.</h2>
 </section>
 
 <!-- ZEAVIQ SPORTS -->
-<section class="app-card app-card-dark">
+<section class="app-card app-card-dark" id="zeaviq">
 
   <p class="section-label">A <span class="phrinusomyis-spectrum">PHRINUSOMYIS™</span> Concept</p>
 
@@ -1112,7 +1696,7 @@ html[dir="rtl"] .eyebrow {
 </section>
 
 <!-- ORIGINAL FORMATS -->
-<section class="app-card app-card-dark">
+<section class="app-card app-card-dark" id="formats">
 
   <p class="section-label">Original Sporting Formats</p>
 
@@ -1158,7 +1742,7 @@ html[dir="rtl"] .eyebrow {
 </section>
 
 <!-- VIKQUATHEL -->
-<section class="app-card vikquathel-card">
+<section class="app-card vikquathel-card" id="vikquathel">
 
   <p class="section-label">Within ZEAVIQ SPORTS™</p>
 
@@ -1511,6 +2095,114 @@ html[dir="rtl"] .eyebrow {
 
 </main>
 
+<!-- FIXED BOTTOM NAVIGATION BAR (5 TABS MATCHING SCREENSHOT LAYOUT) -->
+<nav class="app-bottom-nav-wrap" aria-label="Primary app navigation">
+  <div class="app-bottom-nav">
+
+    <button class="bottom-nav-btn is-active" type="button" data-bottom-nav="home" data-scroll-target="home" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/>
+      </svg>
+      <span class="bottom-nav-label">Home</span>
+    </button>
+
+    <button class="bottom-nav-btn" type="button" data-bottom-nav="sports" data-scroll-target="sports">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M7 4h10v3h3v2.5c0 2.7-1.9 4.9-4.5 5.4V17h2.5v2H6v-2h2.5v-2.1C5.9 14.4 4 12.2 4 9.5V7h3V4Z"/>
+      </svg>
+      <span class="bottom-nav-label">Sports</span>
+    </button>
+
+    <button class="bottom-nav-btn" type="button" data-bottom-nav="news" data-scroll-target="news">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="5" y="3" width="14" height="18" rx="2"/>
+        <path d="M9 8h6M9 12h6M9 16h4"/>
+      </svg>
+      <span class="bottom-nav-label">News</span>
+    </button>
+
+    <button class="bottom-nav-btn" type="button" data-bottom-nav="magazine" data-scroll-target="magazine">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="5" y="3" width="14" height="18" rx="2"/>
+        <path d="M8 3v18"/>
+      </svg>
+      <span class="bottom-nav-label">Magazine</span>
+    </button>
+
+    <button class="bottom-nav-btn" type="button" data-bottom-nav="more" id="openMoreSheetBtn" aria-expanded="false" aria-controls="moreSheetBackdrop">
+      <span class="bottom-nav-dots" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </span>
+      <span class="bottom-nav-label">More</span>
+    </button>
+
+  </div>
+</nav>
+
+<!-- MORE SHEET MODAL -->
+<div class="more-sheet-backdrop" id="moreSheetBackdrop" role="dialog" aria-modal="true" aria-labelledby="moreSheetTitle">
+  <div class="more-sheet">
+    <div class="more-sheet-head">
+      <h2 class="more-sheet-title" id="moreSheetTitle">More</h2>
+      <button class="more-sheet-close" type="button" id="closeMoreSheetBtn">Close</button>
+    </div>
+
+    <div class="more-sheet-grid">
+      <button class="more-sheet-item" type="button" data-scroll-target="organisation">
+        <span>Organisation</span>
+        <span>→</span>
+      </button>
+      <button class="more-sheet-item" type="button" data-scroll-target="zeaviq">
+        <span>ZEAVIQ SPORTS™</span>
+        <span>→</span>
+      </button>
+      <button class="more-sheet-item" type="button" data-scroll-target="vikquathel">
+        <span>VIKQUATHEL™</span>
+        <span>→</span>
+      </button>
+      <button class="more-sheet-item" type="button" data-scroll-target="competitions">
+        <span>Competitions</span>
+        <span>→</span>
+      </button>
+      <button class="more-sheet-item" type="button" data-scroll-target="perfume">
+        <span>Perfume Luxury</span>
+        <span>→</span>
+      </button>
+      <button class="more-sheet-item" type="button" data-scroll-target="faq">
+        <span>FAQ</span>
+        <span>→</span>
+      </button>
+    </div>
+
+    <div class="more-lang-box">
+      <label class="more-lang-label" for="appLanguagePicker">Language</label>
+      <select class="more-lang-select" id="appLanguagePicker" aria-label="Select language">
+        <option value="en">English (en)</option>
+        <option value="fr">Français (fr)</option>
+        <option value="es">Español (es)</option>
+        <option value="de">Deutsch (de)</option>
+        <option value="ar">العربية (ar)</option>
+        <option value="zh-CN">简体中文 (zh-CN)</option>
+        <option value="ru">Русский (ru)</option>
+        <option value="pt">Português (pt)</option>
+        <option value="ja">日本語 (ja)</option>
+        <option value="ko">한국어 (ko)</option>
+        <option value="it">Italiano (it)</option>
+        <option value="nl">Nederlands (nl)</option>
+        <option value="tr">Türkçe (tr)</option>
+        <option value="hi">हिन्दी (hi)</option>
+        <option value="id">Bahasa Indonesia (id)</option>
+        <option value="vi">Tiếng Việt (vi)</option>
+        <option value="th">ไทย (th)</option>
+        <option value="pl">Polski (pl)</option>
+        <option value="sv">Svenska (sv)</option>
+        <option value="fi">Suomi (fi)</option>
+        <option value="da">Dansk (da)</option>
+      </select>
+    </div>
+  </div>
+</div>
+
 <script>
 (function () {
   "use strict";
@@ -1534,6 +2226,325 @@ html[dir="rtl"] .eyebrow {
 
   /* REDUCED MOTION */
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* APP STUDIO / WEBVIEW CONNECTION BRIDGE */
+  function sendToAppHost(payload) {
+    try {
+      const serialized = JSON.stringify(payload);
+      if (window.AppStudioBridge && typeof window.AppStudioBridge.postMessage === "function") {
+        window.AppStudioBridge.postMessage(serialized);
+      } else if (window.AndroidInterface && typeof window.AndroidInterface.onWebEvent === "function") {
+        window.AndroidInterface.onWebEvent(serialized);
+      } else if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.appBridge) {
+        window.webkit.messageHandlers.appBridge.postMessage(payload);
+      }
+    } catch (e) {
+      /* Safe no-op outside native host */
+    }
+  }
+
+  window.PhrinusomyisApp = {
+    version: "1.0.2-xmas-nav",
+    brand: "PHRINUSOMYIS™",
+    notifyHost: sendToAppHost,
+    scrollTo: function (id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({
+          behavior: reducedMotion.matches ? "auto" : "smooth",
+          block: "start"
+        });
+      }
+    }
+  };
+
+  sendToAppHost({ type: "APP_READY", brand: "PHRINUSOMYIS™" });
+
+  /* BOTTOM NAVIGATION & MORE SHEET */
+  const bottomNavButtons = Array.from(document.querySelectorAll("[data-bottom-nav]"));
+  const moreSheetBackdrop = document.getElementById("moreSheetBackdrop");
+  const openMoreSheetBtn = document.getElementById("openMoreSheetBtn");
+  const closeMoreSheetBtn = document.getElementById("closeMoreSheetBtn");
+
+  function setActiveBottomTab(tabKey) {
+    bottomNavButtons.forEach(function (btn) {
+      const active = btn.dataset.bottomNav === tabKey;
+      btn.classList.toggle("is-active", active);
+      if (active) {
+        btn.setAttribute("aria-current", "page");
+      } else {
+        btn.removeAttribute("aria-current");
+      }
+    });
+  }
+
+  function openMoreSheet() {
+    if (!moreSheetBackdrop) return;
+    moreSheetBackdrop.classList.add("is-open");
+    if (openMoreSheetBtn) openMoreSheetBtn.setAttribute("aria-expanded", "true");
+    setActiveBottomTab("more");
+    sendToAppHost({ type: "MORE_SHEET_OPENED" });
+  }
+
+  function closeMoreSheet() {
+    if (!moreSheetBackdrop) return;
+    moreSheetBackdrop.classList.remove("is-open");
+    if (openMoreSheetBtn) openMoreSheetBtn.setAttribute("aria-expanded", "false");
+  }
+
+  if (openMoreSheetBtn) {
+    openMoreSheetBtn.addEventListener("click", function (event) {
+      event.preventDefault();
+      if (moreSheetBackdrop && moreSheetBackdrop.classList.contains("is-open")) {
+        closeMoreSheet();
+      } else {
+        openMoreSheet();
+      }
+    });
+  }
+
+  if (closeMoreSheetBtn) {
+    closeMoreSheetBtn.addEventListener("click", closeMoreSheet);
+  }
+
+  if (moreSheetBackdrop) {
+    moreSheetBackdrop.addEventListener("click", function (event) {
+      if (event.target === moreSheetBackdrop) {
+        closeMoreSheet();
+      }
+    });
+  }
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && moreSheetBackdrop && moreSheetBackdrop.classList.contains("is-open")) {
+      closeMoreSheet();
+    }
+  });
+
+  /* CHRISTMAS TREES, WRAPPED LIGHTS, CAPS & REAL SNOWDROPS */
+  (function initChristmasDecorations() {
+    const SVG_NS = "http://www.w3.org/2000/svg";
+
+    function createSvgEl(tag, attrs) {
+      const el = document.createElementNS(SVG_NS, tag);
+      Object.keys(attrs || {}).forEach(function (key) {
+        el.setAttribute(key, String(attrs[key]));
+      });
+      return el;
+    }
+
+    function createCapSvg(className, pomRadius) {
+      const svg = createSvgEl("svg", {
+        viewBox: "0 0 96 76",
+        class: className,
+        "aria-hidden": "true"
+      });
+
+      svg.appendChild(createSvgEl("path", {
+        d: "M14 54 C18 20, 44 6, 76 14 C68 27, 67 41, 70 54 Z",
+        fill: "#b81422",
+        stroke: "#690810",
+        "stroke-width": "2"
+      }));
+
+      svg.appendChild(createSvgEl("path", {
+        d: "M28 36 C39 22, 54 16, 70 18",
+        fill: "none",
+        stroke: "#e0be7c",
+        "stroke-width": "3",
+        "stroke-linecap": "round"
+      }));
+
+      svg.appendChild(createSvgEl("rect", {
+        x: "9",
+        y: "49",
+        width: "68",
+        height: "13",
+        rx: "6.5",
+        fill: "#fbf8f2",
+        stroke: "#d8cebd",
+        "stroke-width": "1.5"
+      }));
+
+      svg.appendChild(createSvgEl("circle", {
+        cx: "78",
+        cy: "16",
+        r: String(pomRadius || 9.5),
+        fill: "#fbf8f2",
+        stroke: "#c5a36b",
+        "stroke-width": "1.8"
+      }));
+
+      return svg;
+    }
+
+    function createLitChristmasTree(sizeClass, phaseClass, hasCap, phaseOffset) {
+      const wrap = document.createElement("div");
+      wrap.className = "xmas-tree-item xmas-size-" + sizeClass + " " + phaseClass;
+      wrap.setAttribute("aria-hidden", "true");
+
+      if (hasCap) {
+        wrap.appendChild(createCapSvg("xmas-tree-cap", 9));
+      }
+
+      const svg = createSvgEl("svg", {
+        viewBox: "0 0 100 136",
+        class: "xmas-tree-svg"
+      });
+
+      svg.appendChild(createSvgEl("rect", {
+        x: "44",
+        y: "110",
+        width: "12",
+        height: "18",
+        rx: "2",
+        fill: "#5c3a21"
+      }));
+
+      svg.appendChild(createSvgEl("polygon", {
+        points: "50,18 22,56 78,56",
+        fill: "#195c36"
+      }));
+
+      svg.appendChild(createSvgEl("polygon", {
+        points: "50,38 16,82 84,82",
+        fill: "#144b2c"
+      }));
+
+      svg.appendChild(createSvgEl("polygon", {
+        points: "50,62 11,110 89,110",
+        fill: "#0f3b22"
+      }));
+
+      svg.appendChild(createSvgEl("path", {
+        d: "M28 45 Q50 55 70 45",
+        fill: "none",
+        stroke: "#2b2a26",
+        "stroke-width": "1.6"
+      }));
+
+      svg.appendChild(createSvgEl("path", {
+        d: "M21 72 Q50 84 78 72",
+        fill: "none",
+        stroke: "#2b2a26",
+        "stroke-width": "1.6"
+      }));
+
+      svg.appendChild(createSvgEl("path", {
+        d: "M16 99 Q50 112 83 99",
+        fill: "none",
+        stroke: "#2b2a26",
+        "stroke-width": "1.6"
+      }));
+
+      const bulbs = [
+        { cx: 33, cy: 47, color: "#ff4d5a" },
+        { cx: 45, cy: 50, color: "#ffd859" },
+        { cx: 56, cy: 50, color: "#56b4ff" },
+        { cx: 66, cy: 47, color: "#ff9e44" },
+        { cx: 26, cy: 74, color: "#ffd859" },
+        { cx: 38, cy: 77, color: "#ff4d5a" },
+        { cx: 50, cy: 79, color: "#6eff9e" },
+        { cx: 62, cy: 77, color: "#56b4ff" },
+        { cx: 73, cy: 74, color: "#ffd859" },
+        { cx: 21, cy: 101, color: "#ff4d5a" },
+        { cx: 34, cy: 104, color: "#56b4ff" },
+        { cx: 47, cy: 106, color: "#ffd859" },
+        { cx: 60, cy: 105, color: "#ff69b4" },
+        { cx: 72, cy: 102, color: "#6eff9e" },
+        { cx: 80, cy: 100, color: "#ffd859" }
+      ];
+
+      bulbs.forEach(function (b, i) {
+        const bulb = createSvgEl("circle", {
+          cx: b.cx,
+          cy: b.cy,
+          r: "3.2",
+          fill: b.color,
+          class: "xmas-bulb"
+        });
+        bulb.style.animationDelay = ((phaseOffset + i * 0.18) % 1.5).toFixed(2) + "s";
+        svg.appendChild(bulb);
+      });
+
+      if (!hasCap) {
+        const star = createSvgEl("polygon", {
+          points: "50,4 53.5,12 62,12.8 55.5,18.4 57.5,26.8 50,22.3 42.5,26.8 44.5,18.4 38,12.8 46.5,12",
+          fill: "#ffd86b",
+          stroke: "#a9824d",
+          "stroke-width": "1",
+          class: "xmas-star-glow"
+        });
+        svg.appendChild(star);
+      }
+
+      wrap.appendChild(svg);
+      return wrap;
+    }
+
+    const heroLogoWrap = document.querySelector(".hero-logo-wrap");
+    if (heroLogoWrap && !heroLogoWrap.querySelector(".xmas-cap-svg")) {
+      heroLogoWrap.appendChild(createCapSvg("xmas-cap-svg", 10.5));
+    }
+
+    const statementEl = document.getElementById("statement-band");
+    if (statementEl && !statementEl.querySelector(".xmas-card-trees")) {
+      const stTrees = document.createElement("div");
+      stTrees.className = "xmas-card-trees";
+      stTrees.appendChild(createLitChristmasTree("small", "phase-b", false, 0.5));
+      stTrees.appendChild(createLitChristmasTree("medium", "phase-c", false, 1.0));
+      stTrees.appendChild(createLitChristmasTree("big", "phase-a", true, 0.15));
+      statementEl.appendChild(stTrees);
+    }
+
+    const cardConfigs = [
+      { id: "organisation", trees: [["medium", "phase-a", true, 0.2], ["small", "phase-b", false, 0.8]], left: false },
+      { id: "sports", trees: [["big", "phase-b", false, 0.4], ["small", "phase-a", true, 1.1]], left: false },
+      { id: "zeaviq", trees: [["medium", "phase-c", true, 0.6], ["small", "phase-b", false, 0.2]], left: false },
+      { id: "formats", trees: [["small", "phase-a", false, 0.7], ["big", "phase-b", true, 0.3]], left: true },
+      { id: "vikquathel", trees: [["big", "phase-a", true, 0.1], ["medium", "phase-c", false, 0.9]], left: false },
+      { id: "competitions", trees: [["medium", "phase-b", true, 0.4], ["small", "phase-a", false, 1.0]], left: true },
+      { id: "news", trees: [["big", "phase-c", false, 0.2], ["small", "phase-b", true, 0.7]], left: false },
+      { id: "magazine", trees: [["medium", "phase-a", true, 0.5], ["small", "phase-c", false, 1.2]], left: true },
+      { id: "perfume", trees: [["small", "phase-b", true, 0.3], ["medium", "phase-a", false, 0.8]], left: false },
+      { id: "faq", trees: [["medium", "phase-c", false, 0.6], ["big", "phase-a", true, 0.1]], left: false }
+    ];
+
+    cardConfigs.forEach(function (cfg) {
+      const card = document.getElementById(cfg.id);
+      if (card && !card.querySelector(".xmas-card-trees")) {
+        const box = document.createElement("div");
+        box.className = "xmas-card-trees" + (cfg.left ? " left-align" : "");
+        cfg.trees.forEach(function (t) {
+          box.appendChild(createLitChristmasTree(t[0], t[1], t[2], t[3]));
+        });
+        card.appendChild(box);
+      }
+    });
+
+    if (!reducedMotion.matches && !document.querySelector(".xmas-snow-layer")) {
+      const snowLayer = document.createElement("div");
+      snowLayer.className = "xmas-snow-layer";
+      snowLayer.setAttribute("aria-hidden", "true");
+
+      const flakeCount = 110;
+      for (let s = 0; s < flakeCount; s++) {
+        const flake = document.createElement("span");
+        const size = (5 + (s % 5) * 2).toFixed(1) + "px";
+        flake.className = "xmas-snowflake";
+        flake.style.setProperty("--x", ((s * 19.7) % 99 + 0.5).toFixed(1) + "%");
+        flake.style.setProperty("--size", size);
+        flake.style.setProperty("--fall-dur", (6.5 + (s % 6) * 1.2).toFixed(1) + "s");
+        flake.style.setProperty("--drift-dur", (2.2 + (s % 4) * 0.65).toFixed(2) + "s");
+        flake.style.setProperty("--drift", (10 + (s % 4) * 5.5).toFixed(1) + "px");
+        flake.style.setProperty("--delay", ((s * 0.24) % 8.5).toFixed(2) + "s");
+        flake.style.setProperty("--op", (0.58 + (s % 4) * 0.12).toFixed(2));
+        snowLayer.appendChild(flake);
+      }
+
+      document.body.appendChild(snowLayer);
+    }
+  })();
 
   /* AUTOMATICALLY WRAP ANY REMAINING OR TRANSLATED PHRINUSOMYIS TEXT NODES */
   function wrapPhrinusomyisText(container) {
@@ -1588,38 +2599,53 @@ html[dir="rtl"] .eyebrow {
 
   wrapPhrinusomyisText(document.body);
 
-  /* KEEP BREATHING SPECTRUM ACTIVE EVEN IF GOOGLE TRANSLATE UPDATES DOM */
-  if ("MutationObserver" in window) {
-    const brandObserver = new MutationObserver(function (mutations) {
-      mutations.forEach(function (mutation) {
-        mutation.addedNodes.forEach(function (node) {
-          if (node.nodeType === Node.ELEMENT_NODE) {
-            wrapPhrinusomyisText(node);
-          } else if (node.nodeType === Node.TEXT_NODE && node.parentElement) {
-            wrapPhrinusomyisText(node.parentElement);
-          }
-        });
-      });
-    });
-
-    brandObserver.observe(document.body, {
-      childList: true,
-      subtree: true
-    });
-  }
-
-  /* CONTENT SHORTCUTS */
+  /* CONTENT SHORTCUTS & BOTTOM TAB NAVIGATION */
   document.querySelectorAll("[data-scroll-target]").forEach(function (control) {
     control.addEventListener("click", function () {
-      const target = document.getElementById(control.dataset.scrollTarget);
+      const targetId = control.dataset.scrollTarget;
+      const target = document.getElementById(targetId);
+      closeMoreSheet();
+
+      if (control.dataset.bottomNav) {
+        setActiveBottomTab(control.dataset.bottomNav);
+      } else if (targetId === "home" || targetId === "sports" || targetId === "news" || targetId === "magazine") {
+        setActiveBottomTab(targetId);
+      }
+
       if (!target) return;
 
       target.scrollIntoView({
         behavior: reducedMotion.matches ? "auto" : "smooth",
         block: "start"
       });
+      sendToAppHost({ type: "SCROLL_SECTION", target: targetId });
     });
   });
+
+  /* SYNC ACTIVE BOTTOM TAB ON SCROLL */
+  const trackedTabs = [
+    { id: "home", tab: "home" },
+    { id: "sports", tab: "sports" },
+    { id: "news", tab: "news" },
+    { id: "magazine", tab: "magazine" }
+  ];
+
+  function updateActiveTabOnScroll() {
+    if (moreSheetBackdrop && moreSheetBackdrop.classList.contains("is-open")) return;
+    const scrollPos = window.scrollY + window.innerHeight * 0.35;
+    let activeTab = "home";
+
+    trackedTabs.forEach(function (item) {
+      const el = document.getElementById(item.id);
+      if (el && el.offsetTop <= scrollPos) {
+        activeTab = item.tab;
+      }
+    });
+
+    setActiveBottomTab(activeTab);
+  }
+
+  window.addEventListener("scroll", updateActiveTabOnScroll, { passive: true });
 
   /* INTERNAL LINKS */
   document.querySelectorAll('a[data-app-link="internal"]').forEach(function (link) {
@@ -1632,6 +2658,7 @@ html[dir="rtl"] .eyebrow {
       } catch (error) {
         /* Storage is optional. */
       }
+      sendToAppHost({ type: "OPEN_INTERNAL_LINK", url: destination });
     });
   });
 
@@ -1861,7 +2888,7 @@ html[dir="rtl"] .eyebrow {
     reducedMotion.addListener(handleMotionChange);
   }
 
-  /* LANGUAGE SYNCHRONISATION */
+  /* FULL GOOGLE TRANSLATE & COOKIE SYNCHRONISATION FROM FIRST HTML */
   const parameters = new URLSearchParams(window.location.search);
   const DEFAULT_LANGUAGE = "en";
   const LANGUAGE_COOKIE = "phrinusomyis_lang";
@@ -1876,6 +2903,10 @@ html[dir="rtl"] .eyebrow {
   ]);
 
   const RTL_LANGUAGES = new Set(["ar","fa","he","ur"]);
+
+  let selectedLanguage = DEFAULT_LANGUAGE;
+  let translateWaitTimer = null;
+  let translateAttempts = 0;
 
   function readCookie(name) {
     const prefix = name + "=";
@@ -1892,6 +2923,13 @@ html[dir="rtl"] .eyebrow {
     }
   }
 
+  function readGoogTransCookie() {
+    const raw = readCookie("googtrans");
+    if (!raw) return "";
+    const parts = raw.split("/").filter(Boolean);
+    return parts.length >= 2 ? parts[parts.length - 1] : "";
+  }
+
   function normaliseLanguage(language) {
     const value = String(language || "").trim().toLowerCase();
 
@@ -1899,73 +2937,230 @@ html[dir="rtl"] .eyebrow {
       return DEFAULT_LANGUAGE;
     }
 
-    if (value === "zh") return "zh-CN";
+    if (value === "zh" || value === "zh-cn") return "zh-CN";
     return value;
   }
 
-  function saveLanguage(language) {
-    document.cookie =
-      LANGUAGE_COOKIE + "=" +
-      encodeURIComponent(language) +
-      "; Path=/" +
-      "; Domain=.phrinusomyis.com" +
-      "; Max-Age=31536000" +
-      "; SameSite=Lax" +
-      "; Secure";
+  function clearGoogleTranslateCookies() {
+    const hostname = window.location.hostname || "";
+    const hostnameParts = hostname ? hostname.split(".") : [];
+    const domains = hostname ? [hostname] : [];
+
+    if (hostnameParts.length > 1) {
+      domains.push("." + hostnameParts.slice(-2).join("."));
+    }
+
+    const cookieNames = ["googtrans", LANGUAGE_COOKIE];
+    const expiry = "expires=Thu, 01 Jan 1970 00:00:00 GMT";
+
+    cookieNames.forEach(function (cookieName) {
+      try {
+        document.cookie = cookieName + "=; " + expiry + "; path=/";
+      } catch (e) {}
+
+      domains.forEach(function (domain) {
+        try {
+          document.cookie = cookieName + "=; " + expiry + "; path=/; domain=" + domain;
+        } catch (e) {}
+      });
+    });
   }
 
-  const URL_LANGUAGE = parameters.get("lang");
-  const storedLanguage = readCookie(LANGUAGE_COOKIE);
+  function saveLanguageCookies(language) {
+    const maxAge = "; Max-Age=31536000; SameSite=Lax";
+    const host = window.location.hostname || "";
+    const isSecure = window.location.protocol === "https:" ? "; Secure" : "";
+    const domainAttr =
+      host && host.indexOf("phrinusomyis.com") !== -1
+        ? "; Domain=.phrinusomyis.com"
+        : "";
 
-  const requestedLanguage = normaliseLanguage(
-    URL_LANGUAGE || storedLanguage || DEFAULT_LANGUAGE
-  );
+    try {
+      document.cookie =
+        LANGUAGE_COOKIE + "=" + encodeURIComponent(language) + "; Path=/" + domainAttr + maxAge + isSecure;
+    } catch (e) {}
 
-  if (URL_LANGUAGE) saveLanguage(requestedLanguage);
+    try {
+      document.cookie =
+        LANGUAGE_COOKIE + "=" + encodeURIComponent(language) + "; Path=/" + maxAge + isSecure;
+    } catch (e) {}
 
-  const baseLanguage = requestedLanguage.toLowerCase().split("-")[0];
+    if (language !== DEFAULT_LANGUAGE) {
+      const gtVal = "/en/" + language;
+      try {
+        document.cookie = "googtrans=" + gtVal + "; Path=/" + domainAttr + maxAge + isSecure;
+      } catch (e) {}
+      try {
+        document.cookie = "googtrans=" + gtVal + "; Path=/" + maxAge + isSecure;
+      } catch (e) {}
+    }
+  }
 
-  document.documentElement.lang = requestedLanguage;
-  document.documentElement.dir =
-    RTL_LANGUAGES.has(baseLanguage) ? "rtl" : "ltr";
+  function restorePagePosition() {
+    const htmlEl = document.documentElement;
+    const bodyEl = document.body;
 
-  /* GOOGLE TRANSLATE */
-  function getGoogleLanguageSelect() {
+    if (!htmlEl || !bodyEl) return;
+
+    if (htmlEl.style.top !== "0px") {
+      htmlEl.style.setProperty("top", "0px", "important");
+    }
+    if (htmlEl.style.marginTop !== "0px") {
+      htmlEl.style.setProperty("margin-top", "0px", "important");
+    }
+    if (htmlEl.style.paddingTop !== "0px") {
+      htmlEl.style.setProperty("padding-top", "0px", "important");
+    }
+    if (bodyEl.style.top !== "0px") {
+      bodyEl.style.setProperty("top", "0px", "important");
+    }
+    if (bodyEl.style.marginTop !== "0px") {
+      bodyEl.style.setProperty("margin-top", "0px", "important");
+    }
+    if (bodyEl.style.paddingTop !== "0px") {
+      bodyEl.style.setProperty("padding-top", "0px", "important");
+    }
+  }
+
+  function removeGooglePopouts() {
+    const unwantedSelectors = [
+      "iframe.goog-te-banner-frame",
+      ".goog-te-banner-frame",
+      ".goog-te-balloon-frame",
+      "#goog-gt-tt",
+      ".goog-tooltip"
+    ];
+
+    unwantedSelectors.forEach(function (selector) {
+      document.querySelectorAll(selector).forEach(function (element) {
+        if (!element.closest("#google_translate_element")) {
+          element.remove();
+        }
+      });
+    });
+
+    restorePagePosition();
+  }
+
+  removeGooglePopouts();
+
+  if ("MutationObserver" in window) {
+    const googleInterfaceObserver = new MutationObserver(function (mutations) {
+      removeGooglePopouts();
+      mutations.forEach(function (mutation) {
+        mutation.addedNodes.forEach(function (node) {
+          if (node.nodeType === Node.ELEMENT_NODE) {
+            wrapPhrinusomyisText(node);
+          } else if (node.nodeType === Node.TEXT_NODE && node.parentElement) {
+            wrapPhrinusomyisText(node.parentElement);
+          }
+        });
+      });
+    });
+
+    googleInterfaceObserver.observe(document.documentElement, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["style", "class"]
+    });
+  }
+
+  window.addEventListener("load", removeGooglePopouts);
+  window.addEventListener("resize", removeGooglePopouts);
+  window.addEventListener("scroll", restorePagePosition);
+
+  function getGoogleSelect() {
     return document.querySelector("#google_translate_element select.goog-te-combo");
   }
 
-  function applyGoogleLanguage() {
-    if (requestedLanguage === DEFAULT_LANGUAGE) return true;
+  function setGoogleLanguage(language) {
+    const googleSelect = getGoogleSelect();
+    if (!googleSelect) return false;
 
-    const select = getGoogleLanguageSelect();
-    if (!select) return false;
+    googleSelect.value = language;
+    if (googleSelect.value !== language) return false;
 
-    select.value = requestedLanguage;
-    if (select.value !== requestedLanguage) return false;
-
-    select.dispatchEvent(new Event("change", { bubbles: true }));
+    googleSelect.dispatchEvent(new Event("change", { bubbles: true }));
+    window.setTimeout(removeGooglePopouts, 150);
     return true;
   }
 
-  let translateAttempts = 0;
-  let translateTimer = null;
-
-  function waitForGoogleTranslate() {
-    if (translateTimer !== null) {
-      window.clearInterval(translateTimer);
+  function waitForGoogleTranslate(language) {
+    if (translateWaitTimer) {
+      window.clearInterval(translateWaitTimer);
     }
 
     translateAttempts = 0;
 
-    translateTimer = window.setInterval(function () {
+    translateWaitTimer = window.setInterval(function () {
       translateAttempts++;
 
-      if (applyGoogleLanguage() || translateAttempts >= 40) {
-        window.clearInterval(translateTimer);
-        translateTimer = null;
+      if (setGoogleLanguage(language)) {
+        window.clearInterval(translateWaitTimer);
+        translateWaitTimer = null;
+        return;
+      }
+
+      if (translateAttempts >= 40) {
+        window.clearInterval(translateWaitTimer);
+        translateWaitTimer = null;
       }
     }, 500);
   }
+
+  function applyDirectionForLang(language) {
+    const baseLang = String(language || DEFAULT_LANGUAGE).toLowerCase().split("-")[0];
+    document.documentElement.lang = language;
+    document.documentElement.dir = RTL_LANGUAGES.has(baseLang) ? "rtl" : "ltr";
+  }
+
+  function syncLangPicker(language) {
+    const picker = document.getElementById("appLanguagePicker");
+    if (picker && picker.value !== language) {
+      picker.value = language;
+    }
+  }
+
+  function changeWebsiteLanguage(language) {
+    const norm = normaliseLanguage(language);
+    selectedLanguage = norm;
+    applyDirectionForLang(norm);
+    syncLangPicker(norm);
+    window.PhrinusomyisApp.language = norm;
+
+    if (norm === DEFAULT_LANGUAGE) {
+      const wasTranslated =
+        document.cookie.indexOf("googtrans=") !== -1 ||
+        document.body.classList.contains("translated-ltr") ||
+        document.body.classList.contains("translated-rtl") ||
+        document.documentElement.classList.contains("translated-ltr") ||
+        document.documentElement.classList.contains("translated-rtl");
+
+      clearGoogleTranslateCookies();
+
+      if (wasTranslated) {
+        window.location.reload();
+      }
+      return;
+    }
+
+    saveLanguageCookies(norm);
+
+    if (!setGoogleLanguage(norm)) {
+      waitForGoogleTranslate(norm);
+    }
+  }
+
+  const langPicker = document.getElementById("appLanguagePicker");
+  if (langPicker) {
+    langPicker.addEventListener("change", function () {
+      changeWebsiteLanguage(langPicker.value);
+      closeMoreSheet();
+    });
+  }
+
+  window.PhrinusomyisApp.setLanguage = changeWebsiteLanguage;
 
   window.googleTranslateElementInit = function () {
     if (
@@ -1982,10 +3177,30 @@ html[dir="rtl"] .eyebrow {
       autoDisplay: false
     }, "google_translate_element");
 
-    if (requestedLanguage !== DEFAULT_LANGUAGE) {
-      waitForGoogleTranslate();
+    if (selectedLanguage !== DEFAULT_LANGUAGE) {
+      waitForGoogleTranslate(selectedLanguage);
+    } else {
+      removeGooglePopouts();
     }
   };
+
+  const URL_LANGUAGE = parameters.get("lang");
+  const storedLanguage = readCookie(LANGUAGE_COOKIE);
+  const googTransLanguage = readGoogTransCookie();
+
+  const initialLanguage = normaliseLanguage(
+    URL_LANGUAGE || storedLanguage || googTransLanguage || DEFAULT_LANGUAGE
+  );
+
+  selectedLanguage = initialLanguage;
+  applyDirectionForLang(initialLanguage);
+  syncLangPicker(initialLanguage);
+  window.PhrinusomyisApp.language = initialLanguage;
+
+  if (initialLanguage !== DEFAULT_LANGUAGE) {
+    saveLanguageCookies(initialLanguage);
+    waitForGoogleTranslate(initialLanguage);
+  }
 
 })();
 </script>
