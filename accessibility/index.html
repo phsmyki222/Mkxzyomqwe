@@ -70,7 +70,10 @@ html {
   color-scheme:dark;
   scroll-behavior:smooth;
   scroll-padding-top:12px;
-  overscroll-behavior-y:contain;
+  overflow-y:auto;
+  overflow-x:clip;
+  touch-action:pan-y pinch-zoom;
+  -webkit-overflow-scrolling:touch;
   -webkit-text-size-adjust:100%;
   text-size-adjust:100%;
 }
@@ -85,7 +88,10 @@ body {
     env(safe-area-inset-top)
     0
     calc(76px + env(safe-area-inset-bottom));
-  overflow-x:hidden;
+  overflow-x:clip;
+  overflow-y:visible;
+  touch-action:pan-y pinch-zoom;
+  -webkit-overflow-scrolling:touch;
   background:var(--background);
   color:var(--ivory);
   font-family:var(--body-font);
@@ -93,7 +99,6 @@ body {
   line-height:1.55;
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
-  overscroll-behavior:contain;
 }
 
 a {
@@ -183,6 +188,7 @@ img {
   display:grid;
   grid-template-columns:minmax(0,1fr);
   gap:var(--page-gap);
+  touch-action:pan-y pinch-zoom;
 }
 
 /* CARDS */
@@ -484,7 +490,7 @@ img {
 }
 
 .content-section + .content-section {
-  margin-top:24px;
+  margin-top:38px;
 }
 
 .section-number {
@@ -524,9 +530,11 @@ img {
 
 .content-section-dark,
 .content-section-gold {
-  padding:22px 16px;
-  border:1px solid var(--line);
-  border-radius:var(--small-radius);
+  margin-right:-18px;
+  margin-left:-18px;
+  padding:25px 18px;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
 }
 
 .content-section-dark {
@@ -948,6 +956,7 @@ html[dir="rtl"] .viewing-list li::before {
   display:flex;
   flex-direction:column;
   overflow-y:auto;
+  touch-action:pan-y;
   -webkit-overflow-scrolling:touch;
 }
 
@@ -1260,7 +1269,7 @@ html, body {
   transform: none !important;
   width: 100% !important;
   max-width: 100% !important;
-  overflow-x: hidden !important;
+  overflow-x: clip !important;
 }
 
 #google_translate_element {
@@ -1411,6 +1420,17 @@ body.translated-ltr,
 body.translated-rtl {
   top: 0 !important;
   margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+body {
+  position: relative !important;
+}
+
+body.translated-ltr,
+body.translated-rtl {
+  top: 0 !important;
+  position: relative !important;
 }
 
 /* RTL */
@@ -2749,7 +2769,7 @@ html[dir="rtl"] .content-section h2 {
 
   /* FULL GOOGLE TRANSLATE & LANGUAGE SYNCHRONISATION JAVASCRIPT */
 
-  const gtSearchParams = new URLSearchParams(window.location.search);
+  const parameters = new URLSearchParams(window.location.search);
   const DEFAULT_LANGUAGE = "en";
   const LANGUAGE_COOKIE = "phrinusomyis_lang";
 
@@ -3019,7 +3039,7 @@ html[dir="rtl"] .content-section h2 {
     }
   };
 
-  const URL_LANGUAGE = gtSearchParams.get("lang");
+  const URL_LANGUAGE = parameters.get("lang");
   const storedLanguage = readCookie(LANGUAGE_COOKIE);
   const googTransLanguage = readGoogTransCookie();
 
