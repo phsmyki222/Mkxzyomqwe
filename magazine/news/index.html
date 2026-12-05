@@ -107,7 +107,7 @@ body {
   padding:
     env(safe-area-inset-top)
     0
-    env(safe-area-inset-bottom);
+    calc(76px + env(safe-area-inset-bottom));
 
   overflow-x: hidden;
 
@@ -526,7 +526,7 @@ img {
 }
 
 /* =====================================================
-   MAGAZINE SLIDESHOW
+   MAGAZINE SLIDESHOW (FULL UNCROPPED DISPLAY)
 ===================================================== */
 
 .magazine-showcase {
@@ -578,15 +578,17 @@ img {
   align-items: center;
 
   padding:
-    22px
-    18px
+    20px
+    14px
     24px;
 
   text-align: center;
 }
 
 .slide-cover {
-  width: min(76vw,290px);
+  display: block;
+  width: 100%;
+  max-width: 560px;
 
   filter:
     drop-shadow(
@@ -596,12 +598,19 @@ img {
 }
 
 .slide-cover img {
+  display: block;
   width: 100%;
+  max-width: 100%;
   height: auto;
+  max-height: none;
 
+  object-fit: contain;
+  object-position: center;
+
+  border-radius: 10px;
   border:
     1px solid
-    rgba(228,197,140,.20);
+    rgba(228,197,140,.24);
 
   background: #111;
 }
@@ -663,7 +672,7 @@ img {
 
   z-index: 4;
 
-  top: 38%;
+  top: 34%;
 
   width: 42px;
   height: 42px;
@@ -1115,25 +1124,290 @@ img {
 }
 
 /* =====================================================
-   HIDDEN GOOGLE TRANSLATE
+   BOTTOM MOBILE TAP MENU
+===================================================== */
+
+.bottom-tab-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 950;
+  width: 100%;
+  background: rgba(18, 18, 16, 0.97);
+  border-top: 1px solid rgba(197, 163, 107, 0.22);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding-bottom: env(safe-area-inset-bottom);
+  box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.55);
+}
+
+.bottom-tab-inner {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 4px;
+  padding: 6px 8px;
+}
+
+.bottom-tab-btn {
+  position: relative;
+  min-width: 0;
+  min-height: 54px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 4px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  background: transparent;
+  color: var(--ivory);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.bottom-tab-btn:active {
+  transform: scale(0.95);
+}
+
+.bottom-tab-btn.is-active {
+  background: rgba(197, 163, 107, 0.20);
+  border-color: rgba(197, 163, 107, 0.34);
+  color: var(--gold);
+}
+
+.bottom-tab-icon {
+  width: 21px;
+  height: 21px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bottom-tab-icon svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bottom-tab-label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: inherit;
+}
+
+/* =====================================================
+   DRAWER SHEET (SECTIONS + 21 LANGUAGES)
+===================================================== */
+
+.more-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 940;
+  background: rgba(0, 0, 0, 0.68);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+
+.more-drawer-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.more-drawer-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(66px + env(safe-area-inset-bottom));
+  z-index: 945;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 12px 10px;
+  transform: translateY(24px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 0.24s ease, opacity 0.24s ease, visibility 0.24s ease;
+}
+
+.more-drawer-sheet.is-open {
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.more-drawer-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: 0 -10px 36px rgba(0, 0, 0, 0.65);
+  max-height: 66vh;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+}
+
+.more-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex: 0 0 auto;
+}
+
+.more-drawer-title {
+  margin: 0;
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.more-drawer-close {
+  min-width: 34px;
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--background);
+  color: var(--ivory);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.more-drawer-sections-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.more-section-btn {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--background);
+  color: var(--ivory);
+  font-size: 12px;
+  font-weight: 750;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.more-section-btn:active {
+  background: rgba(197, 163, 107, 0.18);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.more-section-chevron {
+  color: var(--gold);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.more-drawer-subtitle {
+  margin: 4px 0 10px;
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+.more-drawer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.more-drawer-item {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--background);
+  color: var(--ivory);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.more-drawer-item:active,
+.more-drawer-item.is-selected {
+  background: rgba(197, 163, 107, 0.18);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.more-drawer-item-sub {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.more-drawer-item.is-selected .more-drawer-item-sub {
+  color: var(--gold);
+}
+
+/* =====================================================
+   GOOGLE TRANSLATE (OFF-SCREEN & CLEAN)
 ===================================================== */
 
 #google_translate_element {
+  display: block !important;
   position: fixed !important;
-
-  top: -10000px !important;
+  top: 0 !important;
   left: -10000px !important;
-
   width: 1px !important;
   height: 1px !important;
-
+  max-width: 1px !important;
+  max-height: 1px !important;
   overflow: hidden !important;
-
-  opacity: 0 !important;
-  visibility: hidden !important;
-
+  opacity: 0.001 !important;
   pointer-events: none !important;
-
   z-index: -1 !important;
 }
 
@@ -1253,6 +1527,11 @@ html[dir="rtl"] .article-section h3 {
   line-height: 1.16;
 }
 
+html[dir="rtl"] .more-section-btn,
+html[dir="rtl"] .more-drawer-item {
+  text-align: right;
+}
+
 /* =====================================================
    VERY SMALL PHONES
 ===================================================== */
@@ -1316,7 +1595,8 @@ html[dir="rtl"] .article-section h3 {
   }
 
   .slide-cover {
-    width: min(72vw,230px);
+    width: 100%;
+    max-width: 100%;
   }
 
   .slide-copy h2 {
@@ -1334,6 +1614,15 @@ html[dir="rtl"] .article-section h3 {
 
   .app-button {
     width: 100%;
+  }
+
+  .bottom-tab-label {
+    font-size: 10px;
+  }
+
+  .more-drawer-sections-grid,
+  .more-drawer-grid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -1370,7 +1659,7 @@ html[dir="rtl"] .article-section h3 {
 
     grid-template-columns:
       minmax(0,1fr)
-      minmax(180px,.8fr);
+      minmax(200px,.9fr);
 
     gap: 20px;
 
@@ -1380,7 +1669,8 @@ html[dir="rtl"] .article-section h3 {
   .slide-cover {
     grid-column: 2;
 
-    width: min(38vw,230px);
+    width: 100%;
+    max-width: 100%;
   }
 
   .slide-copy {
@@ -1417,6 +1707,8 @@ html[dir="rtl"] .article-section h3 {
 <!-- Hidden translation engine. -->
 <div
   id="google_translate_element"
+  class="notranslate"
+  translate="no"
   aria-hidden="true"
 ></div>
 
@@ -1426,7 +1718,7 @@ html[dir="rtl"] .article-section h3 {
      MAGAZINE HERO
 ====================================================== -->
 
-<section class="app-card magazine-hero">
+<section class="app-card magazine-hero" id="home">
 
   <img
     class="hero-background"
@@ -1451,14 +1743,14 @@ html[dir="rtl"] .article-section h3 {
     </p>
 
     <h1>
-      <span class="phrinusomyis-spectrum">PHRINUSOMYIS™</span>
+      <span class="phrinusomyis-spectrum notranslate" translate="no">PHRINUSOMYIS™</span>
       <span>MAGAZINE</span>
     </h1>
 
     <p class="hero-description">
       Ten editions. Ten perspectives. One editorial experience.
       Discover the stories, ideas and subjects presented across
-      <span class="phrinusomyis-spectrum">PHRINUSOMYIS™</span>
+      <span class="phrinusomyis-spectrum notranslate" translate="no">PHRINUSOMYIS™</span>
       Magazine Edition 001.
     </p>
 
@@ -1478,7 +1770,7 @@ html[dir="rtl"] .article-section h3 {
      INTRODUCTION
 ====================================================== -->
 
-<section class="app-card app-card-dark">
+<section class="app-card app-card-dark" id="intro-section">
 
   <p class="section-label">
     Edition 001
@@ -1529,7 +1821,7 @@ html[dir="rtl"] .article-section h3 {
 
         <a
           class="slide-cover"
-          href="https://www.phrinusomyis.com/magazine/the-edgewise"
+          href="https://khyvv.phrinusomyis.com/magazine/the-edgewise"
           data-app-link="internal"
           aria-label="Read The Edgewise"
         >
@@ -1557,7 +1849,7 @@ html[dir="rtl"] .article-section h3 {
 
           <a
             class="app-button"
-            href="https://www.phrinusomyis.com/magazine/the-edgewise"
+            href="https://khyvv.phrinusomyis.com/magazine/the-edgewise"
             data-app-link="internal"
           >
             Read This Edition
@@ -1575,7 +1867,7 @@ html[dir="rtl"] .article-section h3 {
 
         <a
           class="slide-cover"
-          href="https://www.phrinusomyis.com/magazine/the-big-story"
+          href="https://khyvv.phrinusomyis.com/magazine/the-big-story"
           data-app-link="internal"
           aria-label="Read The Big Story"
         >
@@ -1602,7 +1894,7 @@ html[dir="rtl"] .article-section h3 {
 
           <a
             class="app-button"
-            href="https://www.phrinusomyis.com/magazine/the-big-story"
+            href="https://khyvv.phrinusomyis.com/magazine/the-big-story"
             data-app-link="internal"
           >
             Read This Edition
@@ -1620,7 +1912,7 @@ html[dir="rtl"] .article-section h3 {
 
         <a
           class="slide-cover"
-          href="https://www.phrinusomyis.com/magazine/the-apex"
+          href="https://khyvv.phrinusomyis.com/magazine/the-apex"
           data-app-link="internal"
           aria-label="Read The Apex"
         >
@@ -1647,7 +1939,7 @@ html[dir="rtl"] .article-section h3 {
 
           <a
             class="app-button"
-            href="https://www.phrinusomyis.com/magazine/the-apex"
+            href="https://khyvv.phrinusomyis.com/magazine/the-apex"
             data-app-link="internal"
           >
             Read This Edition
@@ -1665,7 +1957,7 @@ html[dir="rtl"] .article-section h3 {
 
         <a
           class="slide-cover"
-          href="https://www.phrinusomyis.com/magazine/the-chronicle"
+          href="https://khyvv.phrinusomyis.com/magazine/the-chronicle"
           data-app-link="internal"
           aria-label="Read The Chronicle"
         >
@@ -1692,7 +1984,7 @@ html[dir="rtl"] .article-section h3 {
 
           <a
             class="app-button"
-            href="https://www.phrinusomyis.com/magazine/the-chronicle"
+            href="https://khyvv.phrinusomyis.com/magazine/the-chronicle"
             data-app-link="internal"
           >
             Read This Edition
@@ -1710,7 +2002,7 @@ html[dir="rtl"] .article-section h3 {
 
         <a
           class="slide-cover"
-          href="https://www.phrinusomyis.com/magazine/lifeline"
+          href="https://khyvv.phrinusomyis.com/magazine/lifeline"
           data-app-link="internal"
           aria-label="Read Lifeline"
         >
@@ -1737,7 +2029,7 @@ html[dir="rtl"] .article-section h3 {
 
           <a
             class="app-button"
-            href="https://www.phrinusomyis.com/magazine/lifeline"
+            href="https://khyvv.phrinusomyis.com/magazine/lifeline"
             data-app-link="internal"
           >
             Read This Edition
@@ -1755,7 +2047,7 @@ html[dir="rtl"] .article-section h3 {
 
         <a
           class="slide-cover"
-          href="https://www.phrinusomyis.com/magazine/the-world-pulse"
+          href="https://khyvv.phrinusomyis.com/magazine/the-world-pulse"
           data-app-link="internal"
           aria-label="Read The World Pulse"
         >
@@ -1782,7 +2074,7 @@ html[dir="rtl"] .article-section h3 {
 
           <a
             class="app-button"
-            href="https://www.phrinusomyis.com/magazine/the-world-pulse"
+            href="https://khyvv.phrinusomyis.com/magazine/the-world-pulse"
             data-app-link="internal"
           >
             Read This Edition
@@ -1800,7 +2092,7 @@ html[dir="rtl"] .article-section h3 {
 
         <a
           class="slide-cover"
-          href="https://www.phrinusomyis.com/magazine/the-mominants"
+          href="https://khyvv.phrinusomyis.com/magazine/the-mominants"
           data-app-link="internal"
           aria-label="Read The Mominants"
         >
@@ -1827,7 +2119,7 @@ html[dir="rtl"] .article-section h3 {
 
           <a
             class="app-button"
-            href="https://www.phrinusomyis.com/magazine/the-mominants"
+            href="https://khyvv.phrinusomyis.com/magazine/the-mominants"
             data-app-link="internal"
           >
             Read This Edition
@@ -1845,7 +2137,7 @@ html[dir="rtl"] .article-section h3 {
 
         <a
           class="slide-cover"
-          href="https://www.phrinusomyis.com/magazine/the-snow-journey"
+          href="https://khyvv.phrinusomyis.com/magazine/the-snow-journey"
           data-app-link="internal"
           aria-label="Read The Snow Journey"
         >
@@ -1872,7 +2164,7 @@ html[dir="rtl"] .article-section h3 {
 
           <a
             class="app-button"
-            href="https://www.phrinusomyis.com/magazine/the-snow-journey"
+            href="https://khyvv.phrinusomyis.com/magazine/the-snow-journey"
             data-app-link="internal"
           >
             Read This Edition
@@ -1890,7 +2182,7 @@ html[dir="rtl"] .article-section h3 {
 
         <a
           class="slide-cover"
-          href="https://www.phrinusomyis.com/magazine/the-powershift"
+          href="https://khyvv.phrinusomyis.com/magazine/the-powershift"
           data-app-link="internal"
           aria-label="Read The Powershift"
         >
@@ -1917,7 +2209,7 @@ html[dir="rtl"] .article-section h3 {
 
           <a
             class="app-button"
-            href="https://www.phrinusomyis.com/magazine/the-powershift"
+            href="https://khyvv.phrinusomyis.com/magazine/the-powershift"
             data-app-link="internal"
           >
             Read This Edition
@@ -1935,7 +2227,7 @@ html[dir="rtl"] .article-section h3 {
 
         <a
           class="slide-cover"
-          href="https://www.phrinusomyis.com/magazine/the-takeover"
+          href="https://khyvv.phrinusomyis.com/magazine/the-takeover"
           data-app-link="internal"
           aria-label="Read The Takeover"
         >
@@ -1962,7 +2254,7 @@ html[dir="rtl"] .article-section h3 {
 
           <a
             class="app-button"
-            href="https://www.phrinusomyis.com/magazine/the-takeover"
+            href="https://khyvv.phrinusomyis.com/magazine/the-takeover"
             data-app-link="internal"
           >
             Read This Edition
@@ -2021,7 +2313,7 @@ html[dir="rtl"] .article-section h3 {
      TEN EDITIONS
 ====================================================== -->
 
-<section class="app-card app-card-dark">
+<section class="app-card app-card-dark" id="editions">
 
   <p class="section-label">
     Explore the Collection
@@ -2039,7 +2331,7 @@ html[dir="rtl"] .article-section h3 {
 
     <a
       class="edition-link"
-      href="https://www.phrinusomyis.com/magazine/the-edgewise"
+      href="https://khyvv.phrinusomyis.com/magazine/the-edgewise"
       data-app-link="internal"
     >
       <span class="edition-number">01</span>
@@ -2049,7 +2341,7 @@ html[dir="rtl"] .article-section h3 {
 
     <a
       class="edition-link"
-      href="https://www.phrinusomyis.com/magazine/the-big-story"
+      href="https://khyvv.phrinusomyis.com/magazine/the-big-story"
       data-app-link="internal"
     >
       <span class="edition-number">02</span>
@@ -2059,7 +2351,7 @@ html[dir="rtl"] .article-section h3 {
 
     <a
       class="edition-link"
-      href="https://www.phrinusomyis.com/magazine/the-apex"
+      href="https://khyvv.phrinusomyis.com/magazine/the-apex"
       data-app-link="internal"
     >
       <span class="edition-number">03</span>
@@ -2069,7 +2361,7 @@ html[dir="rtl"] .article-section h3 {
 
     <a
       class="edition-link"
-      href="https://www.phrinusomyis.com/magazine/the-chronicle"
+      href="https://khyvv.phrinusomyis.com/magazine/the-chronicle"
       data-app-link="internal"
     >
       <span class="edition-number">04</span>
@@ -2079,7 +2371,7 @@ html[dir="rtl"] .article-section h3 {
 
     <a
       class="edition-link"
-      href="https://www.phrinusomyis.com/magazine/lifeline"
+      href="https://khyvv.phrinusomyis.com/magazine/lifeline"
       data-app-link="internal"
     >
       <span class="edition-number">05</span>
@@ -2089,7 +2381,7 @@ html[dir="rtl"] .article-section h3 {
 
     <a
       class="edition-link"
-      href="https://www.phrinusomyis.com/magazine/the-world-pulse"
+      href="https://khyvv.phrinusomyis.com/magazine/the-world-pulse"
       data-app-link="internal"
     >
       <span class="edition-number">06</span>
@@ -2099,7 +2391,7 @@ html[dir="rtl"] .article-section h3 {
 
     <a
       class="edition-link"
-      href="https://www.phrinusomyis.com/magazine/the-mominants"
+      href="https://khyvv.phrinusomyis.com/magazine/the-mominants"
       data-app-link="internal"
     >
       <span class="edition-number">07</span>
@@ -2109,7 +2401,7 @@ html[dir="rtl"] .article-section h3 {
 
     <a
       class="edition-link"
-      href="https://www.phrinusomyis.com/magazine/the-snow-journey"
+      href="https://khyvv.phrinusomyis.com/magazine/the-snow-journey"
       data-app-link="internal"
     >
       <span class="edition-number">08</span>
@@ -2119,7 +2411,7 @@ html[dir="rtl"] .article-section h3 {
 
     <a
       class="edition-link"
-      href="https://www.phrinusomyis.com/magazine/the-powershift"
+      href="https://khyvv.phrinusomyis.com/magazine/the-powershift"
       data-app-link="internal"
     >
       <span class="edition-number">09</span>
@@ -2129,7 +2421,7 @@ html[dir="rtl"] .article-section h3 {
 
     <a
       class="edition-link"
-      href="https://www.phrinusomyis.com/magazine/the-takeover"
+      href="https://khyvv.phrinusomyis.com/magazine/the-takeover"
       data-app-link="internal"
     >
       <span class="edition-number">10</span>
@@ -2145,10 +2437,10 @@ html[dir="rtl"] .article-section h3 {
      EDITORIAL STATEMENT
 ====================================================== -->
 
-<section class="app-statement">
+<section class="app-statement" id="statement-section">
 
   <p>
-    <span class="phrinusomyis-spectrum">PHRINUSOMYIS™</span>
+    <span class="phrinusomyis-spectrum notranslate" translate="no">PHRINUSOMYIS™</span>
     Magazine
   </p>
 
@@ -2174,7 +2466,7 @@ html[dir="rtl"] .article-section h3 {
     </p>
 
     <h2 class="section-heading">
-      <span class="phrinusomyis-spectrum">PHRINUSOMYIS™</span>:
+      <span class="phrinusomyis-spectrum notranslate" translate="no">PHRINUSOMYIS™</span>:
       The Next Chapter of Competitive Sport
     </h2>
 
@@ -2348,7 +2640,7 @@ html[dir="rtl"] .article-section h3 {
 
       <p>
         <strong>
-          <span class="phrinusomyis-spectrum">PHRINUSOMYIS™</span>
+          <span class="phrinusomyis-spectrum notranslate" translate="no">PHRINUSOMYIS™</span>
           is an international sports organization
         </strong>
         that develops, owns and administers sports competitions
@@ -2383,7 +2675,7 @@ html[dir="rtl"] .article-section h3 {
 
       <p>
         ZEAVIQ SPORTS™ is a
-        <span class="phrinusomyis-spectrum">PHRINUSOMYIS™</span>
+        <span class="phrinusomyis-spectrum notranslate" translate="no">PHRINUSOMYIS™</span>
         sports concept that brings athletic performance and live
         presentation into a distinctive competitive environment.
         It places emphasis on endurance, control, decision-making
@@ -2430,7 +2722,7 @@ html[dir="rtl"] .article-section h3 {
       </p>
 
       <p>
-        <span class="phrinusomyis-spectrum">PHRINUSOMYIS™</span>
+        <span class="phrinusomyis-spectrum notranslate" translate="no">PHRINUSOMYIS™</span>
         forms part of that continuing story through its original
         sports formats, competitions and ZEAVIQ SPORTS™. Its work
         gives competitive sport another direction to explore while
@@ -2479,7 +2771,7 @@ html[dir="rtl"] .article-section h3 {
      BEYOND THE COVER
 ====================================================== -->
 
-<section class="app-card app-card-dark">
+<section class="app-card app-card-dark" id="beyond-cover">
 
   <p class="section-label">
     Beyond the Cover
@@ -2518,6 +2810,7 @@ html[dir="rtl"] .article-section h3 {
 
 <section
   class="app-card share-magazine-card"
+  id="share-section"
   aria-label="Share Magazine"
 >
 
@@ -2531,7 +2824,7 @@ html[dir="rtl"] .article-section h3 {
 
   <p class="section-intro">
     Share
-    <span class="phrinusomyis-spectrum">PHRINUSOMYIS™</span>
+    <span class="phrinusomyis-spectrum notranslate" translate="no">PHRINUSOMYIS™</span>
     Magazine Edition 001 directly from the app.
   </p>
 
@@ -2565,6 +2858,111 @@ html[dir="rtl"] .article-section h3 {
 </section>
 
 </main>
+
+<!-- DRAWER SHEET: SECTIONS + 21 LANGUAGES -->
+<div class="more-drawer-backdrop" id="moreDrawerBackdrop" aria-hidden="true"></div>
+<aside class="more-drawer-sheet" id="moreDrawerSheet" aria-label="Sections and language selection menu" aria-hidden="true">
+  <div class="more-drawer-panel">
+    <div class="more-drawer-header">
+      <p class="more-drawer-title" id="drawerMainTitle">SECTIONS &amp; 21 LANGUAGES</p>
+      <button type="button" class="more-drawer-close" id="closeMoreDrawer" aria-label="Close menu">✕</button>
+    </div>
+
+    <div class="more-drawer-sections-grid" id="drawerSectionsGrid">
+      <button type="button" class="more-section-btn" data-drawer-target="intro-section">
+        <span>01 · Overview</span>
+        <span class="more-section-chevron">›</span>
+      </button>
+      <button type="button" class="more-section-btn" data-drawer-target="magazine-collection">
+        <span>02 · Slideshow</span>
+        <span class="more-section-chevron">›</span>
+      </button>
+      <button type="button" class="more-section-btn" data-drawer-target="editions">
+        <span>03 · All 10 Editions</span>
+        <span class="more-section-chevron">›</span>
+      </button>
+      <button type="button" class="more-section-btn" data-drawer-target="feature">
+        <span>04 · Feature Story</span>
+        <span class="more-section-chevron">›</span>
+      </button>
+      <button type="button" class="more-section-btn" data-drawer-target="zeaviq-sports">
+        <span>05 · ZEAVIQ SPORTS™</span>
+        <span class="more-section-chevron">›</span>
+      </button>
+      <button type="button" class="more-section-btn" data-drawer-target="next-chapter">
+        <span>06 · Next Chapter</span>
+        <span class="more-section-chevron">›</span>
+      </button>
+      <button type="button" class="more-section-btn" data-drawer-target="beyond-cover">
+        <span>07 · Beyond the Cover</span>
+        <span class="more-section-chevron">›</span>
+      </button>
+      <button type="button" class="more-section-btn" data-drawer-target="share-section">
+        <span>08 · Share Magazine</span>
+        <span class="more-section-chevron">›</span>
+      </button>
+    </div>
+
+    <p class="more-drawer-subtitle" id="langMenuTitle">21 LANGUAGES</p>
+    <div class="more-drawer-grid" id="languageMenuGrid" role="listbox" aria-label="Select language"></div>
+  </div>
+</aside>
+
+<!-- MOBILE BOTTOM TAP NAVIGATION BAR -->
+<nav class="bottom-tab-bar" aria-label="Mobile app navigation">
+  <div class="bottom-tab-inner">
+
+    <button type="button" class="bottom-tab-btn is-active" data-tab-target="home" aria-label="Home">
+      <span class="bottom-tab-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/>
+        </svg>
+      </span>
+      <span class="bottom-tab-label">Home</span>
+    </button>
+
+    <button type="button" class="bottom-tab-btn" data-tab-target="magazine-collection" aria-label="Slideshow">
+      <span class="bottom-tab-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <rect x="4" y="3" width="16" height="18" rx="2"/>
+          <path d="M8 7h8M8 11h8M8 15h5"/>
+        </svg>
+      </span>
+      <span class="bottom-tab-label">Slides</span>
+    </button>
+
+    <button type="button" class="bottom-tab-btn" data-tab-target="editions" aria-label="Editions">
+      <span class="bottom-tab-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>
+        </svg>
+      </span>
+      <span class="bottom-tab-label">Editions</span>
+    </button>
+
+    <button type="button" class="bottom-tab-btn" data-tab-target="feature" aria-label="Feature">
+      <span class="bottom-tab-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </span>
+      <span class="bottom-tab-label">Feature</span>
+    </button>
+
+    <button type="button" class="bottom-tab-btn" id="moreTabBtn" data-tab-more="true" aria-label="More" aria-expanded="false">
+      <span class="bottom-tab-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <circle cx="6" cy="12" r="1.5"/>
+          <circle cx="12" cy="12" r="1.5"/>
+          <circle cx="18" cy="12" r="1.5"/>
+        </svg>
+      </span>
+      <span class="bottom-tab-label" id="moreTabLabel">More</span>
+    </button>
+
+  </div>
+</nav>
 
 <script>
 (function () {
@@ -2656,7 +3054,9 @@ html[dir="rtl"] .article-section h3 {
                 );
 
               span.className =
-                "phrinusomyis-spectrum";
+                "phrinusomyis-spectrum notranslate";
+
+              span.setAttribute("translate", "no");
 
               span.textContent =
                 part;
@@ -3028,7 +3428,218 @@ html[dir="rtl"] .article-section h3 {
   updateAutoplay();
 
   /* ===================================================
-     LANGUAGE SYNCHRONISATION
+     21 LANGUAGES DATA
+  =================================================== */
+
+  const TWENTY_ONE_LANGUAGES = [
+    { code: "en", name: "English", native: "English", menuTitle: "21 LANGUAGES", moreLabel: "More" },
+    { code: "fr", name: "French", native: "Français", menuTitle: "21 LANGUES", moreLabel: "Plus" },
+    { code: "es", name: "Spanish", native: "Español", menuTitle: "21 IDIOMAS", moreLabel: "Más" },
+    { code: "de", name: "German", native: "Deutsch", menuTitle: "21 SPRACHEN", moreLabel: "Mehr" },
+    { code: "ar", name: "Arabic", native: "العربية", menuTitle: "21 لغة", moreLabel: "المزيد" },
+    { code: "zh-CN", name: "Chinese", native: "简体中文", menuTitle: "21 种语言", moreLabel: "更多" },
+    { code: "ru", name: "Russian", native: "Русский", menuTitle: "21 ЯЗЫК", moreLabel: "Ещё" },
+    { code: "pt", name: "Portuguese", native: "Português", menuTitle: "21 IDIOMAS", moreLabel: "Mais" },
+    { code: "ja", name: "Japanese", native: "日本語", menuTitle: "21言語", moreLabel: "その他" },
+    { code: "ko", name: "Korean", native: "한국어", menuTitle: "21개 언어", moreLabel: "더보기" },
+    { code: "it", name: "Italian", native: "Italiano", menuTitle: "21 LINGUE", moreLabel: "Altro" },
+    { code: "nl", name: "Dutch", native: "Nederlands", menuTitle: "21 TALEN", moreLabel: "Meer" },
+    { code: "tr", name: "Turkish", native: "Türkçe", menuTitle: "21 DİL", moreLabel: "Daha" },
+    { code: "hi", name: "Hindi", native: "हिन्दी", menuTitle: "21 भाषाएं", moreLabel: "अधिक" },
+    { code: "id", name: "Indonesian", native: "Bahasa Indonesia", menuTitle: "21 BAHASA", moreLabel: "Lainnya" },
+    { code: "vi", name: "Vietnamese", native: "Tiếng Việt", menuTitle: "21 NGÔN NGỮ", moreLabel: "Thêm" },
+    { code: "th", name: "Thai", native: "ไทย", menuTitle: "21 ภาษา", moreLabel: "เพิ่มเติม" },
+    { code: "pl", name: "Polish", native: "Polski", menuTitle: "21 JĘZYKÓW", moreLabel: "Więcej" },
+    { code: "sv", name: "Swedish", native: "Svenska", menuTitle: "21 SPRÅK", moreLabel: "Mer" },
+    { code: "fi", name: "Finnish", native: "Suomi", menuTitle: "21 KIELTÄ", moreLabel: "Lisää" },
+    { code: "da", name: "Danish", native: "Dansk", menuTitle: "21 SPROG", moreLabel: "Mere" }
+  ];
+
+  function updateLanguageMenuUI(langCode) {
+    const activeLang = TWENTY_ONE_LANGUAGES.find(function (l) {
+      return l.code === langCode;
+    }) || TWENTY_ONE_LANGUAGES[0];
+
+    const titleEl = document.getElementById("langMenuTitle");
+    if (titleEl) {
+      titleEl.textContent = activeLang.menuTitle;
+    }
+
+    const moreLabelEl = document.getElementById("moreTabLabel");
+    if (moreLabelEl) {
+      moreLabelEl.textContent = activeLang.moreLabel;
+    }
+
+    const gridEl = document.getElementById("languageMenuGrid");
+    if (gridEl) {
+      Array.from(gridEl.querySelectorAll(".more-drawer-item")).forEach(function (btn) {
+        const selected = btn.dataset.langCode === activeLang.code;
+        btn.classList.toggle("is-selected", selected);
+        btn.setAttribute("aria-selected", selected ? "true" : "false");
+      });
+    }
+  }
+
+  /* ===================================================
+     MOBILE BOTTOM TAP NAVIGATION & DRAWER
+  =================================================== */
+
+  (function initBottomTapMenu() {
+    const tabButtons = Array.from(document.querySelectorAll(".bottom-tab-btn[data-tab-target]"));
+    const moreBtn = document.getElementById("moreTabBtn");
+    const backdrop = document.getElementById("moreDrawerBackdrop");
+    const drawer = document.getElementById("moreDrawerSheet");
+    const closeBtn = document.getElementById("closeMoreDrawer");
+    const gridEl = document.getElementById("languageMenuGrid");
+
+    if (gridEl && !gridEl.children.length) {
+      TWENTY_ONE_LANGUAGES.forEach(function (lang) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "more-drawer-item notranslate";
+        btn.setAttribute("translate", "no");
+        btn.setAttribute("role", "option");
+        btn.dataset.langCode = lang.code;
+
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = lang.native;
+
+        const subSpan = document.createElement("span");
+        subSpan.className = "more-drawer-item-sub";
+        subSpan.textContent = lang.name;
+
+        btn.appendChild(nameSpan);
+        btn.appendChild(subSpan);
+
+        btn.addEventListener("click", function () {
+          closeMoreDrawer();
+          updateLanguageMenuUI(lang.code);
+          if (typeof window.changeWebsiteLanguage === "function") {
+            window.changeWebsiteLanguage(lang.code);
+          }
+        });
+
+        gridEl.appendChild(btn);
+      });
+    }
+
+    function setActiveTab(targetId) {
+      tabButtons.forEach(function (btn) {
+        const match = btn.dataset.tabTarget === targetId;
+        btn.classList.toggle("is-active", match);
+        btn.setAttribute("aria-pressed", match ? "true" : "false");
+      });
+    }
+
+    function openMoreDrawer() {
+      if (!backdrop || !drawer) return;
+      backdrop.classList.add("is-open");
+      drawer.classList.add("is-open");
+      backdrop.setAttribute("aria-hidden", "false");
+      drawer.setAttribute("aria-hidden", "false");
+      if (moreBtn) {
+        moreBtn.setAttribute("aria-expanded", "true");
+        moreBtn.classList.add("is-active");
+      }
+    }
+
+    function closeMoreDrawer() {
+      if (!backdrop || !drawer) return;
+      backdrop.classList.remove("is-open");
+      drawer.classList.remove("is-open");
+      backdrop.setAttribute("aria-hidden", "true");
+      drawer.setAttribute("aria-hidden", "true");
+      if (moreBtn) {
+        moreBtn.setAttribute("aria-expanded", "false");
+        moreBtn.classList.remove("is-active");
+      }
+    }
+
+    tabButtons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const targetId = btn.dataset.tabTarget;
+        closeMoreDrawer();
+        setActiveTab(targetId);
+
+        if (targetId === "home") {
+          window.scrollTo({
+            top: 0,
+            behavior: reducedMotion.matches ? "auto" : "smooth"
+          });
+          return;
+        }
+
+        const targetEl = document.getElementById(targetId);
+        if (targetEl) {
+          targetEl.scrollIntoView({
+            behavior: reducedMotion.matches ? "auto" : "smooth",
+            block: "start"
+          });
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-drawer-target]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const targetId = btn.dataset.drawerTarget;
+        closeMoreDrawer();
+        const targetEl = document.getElementById(targetId);
+        if (targetEl) {
+          targetEl.scrollIntoView({
+            behavior: reducedMotion.matches ? "auto" : "smooth",
+            block: "start"
+          });
+        }
+      });
+    });
+
+    if (moreBtn) {
+      moreBtn.addEventListener("click", function () {
+        const isOpen = drawer && drawer.classList.contains("is-open");
+        if (isOpen) {
+          closeMoreDrawer();
+        } else {
+          openMoreDrawer();
+        }
+      });
+    }
+
+    if (closeBtn) {
+      closeBtn.addEventListener("click", closeMoreDrawer);
+    }
+
+    if (backdrop) {
+      backdrop.addEventListener("click", closeMoreDrawer);
+    }
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && drawer && drawer.classList.contains("is-open")) {
+        closeMoreDrawer();
+      }
+    });
+
+    const trackedSections = ["home", "magazine-collection", "editions", "feature"];
+    if ("IntersectionObserver" in window) {
+      const tabObserver = new IntersectionObserver(function (entries) {
+        if (drawer && drawer.classList.contains("is-open")) return;
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.2) {
+            setActiveTab(entry.target.id);
+          }
+        });
+      }, {
+        threshold: [0.2]
+      });
+
+      trackedSections.forEach(function (id) {
+        const section = document.getElementById(id);
+        if (section) tabObserver.observe(section);
+      });
+    }
+  })();
+
+  /* ===================================================
+     LANGUAGE SYNCHRONISATION & GOOGLE TRANSLATE
   =================================================== */
 
   const parameters =
@@ -3043,7 +3654,7 @@ html[dir="rtl"] .article-section h3 {
     "phrinusomyis_lang";
 
   const INCLUDED_LANGUAGES =
-    "fr,es,de,ar,zh-CN,ru,pt,ja,ko,it,nl,tr,hi,id,vi,th,pl,sv,fi,da";
+    "en,fr,es,de,ar,zh-CN,ru,pt,ja,ko,it,nl,tr,hi,id,vi,th,pl,sv,fi,da";
 
   const SUPPORTED_LANGUAGES =
     new Set([
@@ -3079,6 +3690,10 @@ html[dir="rtl"] .article-section h3 {
       "ur"
     ]);
 
+  let selectedLanguage = DEFAULT_LANGUAGE;
+  let translateAttempts = 0;
+  let translateTimer = null;
+
   function readCookie(name) {
     const prefix =
       name + "=";
@@ -3109,6 +3724,13 @@ html[dir="rtl"] .article-section h3 {
     }
   }
 
+  function readGoogTransCookie() {
+    const raw = readCookie("googtrans");
+    if (!raw) return "";
+    const parts = raw.split("/").filter(Boolean);
+    return parts.length >= 2 ? parts[parts.length - 1] : "";
+  }
+
   function normaliseLanguage(
     language
   ) {
@@ -3137,114 +3759,104 @@ html[dir="rtl"] .article-section h3 {
     return value;
   }
 
+  function getCookieDomains() {
+    const domains = [""];
+    const host = window.location.hostname || "";
+    if (!host) return domains;
+
+    domains.push(host);
+    const parts = host.split(".");
+    if (parts.length > 1) {
+      domains.push("." + parts.slice(-2).join("."));
+    }
+    if (host.indexOf("phrinusomyis.com") !== -1) {
+      domains.push(".phrinusomyis.com");
+    }
+    return Array.from(new Set(domains));
+  }
+
+  function setCookieAcrossDomains(name, value, maxAgeSeconds) {
+    const isSecure = window.location.protocol === "https:" ? "; Secure" : "";
+    const ageClause = typeof maxAgeSeconds === "number"
+      ? "; Max-Age=" + maxAgeSeconds
+      : "; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+
+    getCookieDomains().forEach(function (domain) {
+      const domainClause = domain ? "; Domain=" + domain : "";
+      try {
+        document.cookie =
+          name + "=" + encodeURIComponent(value) + "; Path=/" + domainClause + ageClause + "; SameSite=Lax" + isSecure;
+      } catch (e) {}
+    });
+  }
+
   function saveLanguage(
     language
   ) {
-    try {
-      document.cookie =
-        LANGUAGE_COOKIE +
-        "=" +
-        encodeURIComponent(language) +
-        "; Path=/" +
-        "; Domain=.phrinusomyis.com" +
-        "; Max-Age=31536000" +
-        "; SameSite=Lax" +
-        "; Secure";
-
-    } catch (error) {
-      /* Cookie storage is optional. */
+    setCookieAcrossDomains(LANGUAGE_COOKIE, language, 31536000);
+    if (language !== DEFAULT_LANGUAGE) {
+      setCookieAcrossDomains("googtrans", "/en/" + language, 31536000);
+    } else {
+      setCookieAcrossDomains("googtrans", "", null);
     }
   }
 
-  const URL_LANGUAGE =
-    parameters.get("lang");
+  function applyDirection(lang) {
+    const baseLanguage =
+      String(lang || DEFAULT_LANGUAGE)
+        .toLowerCase()
+        .split("-")[0];
 
-  const storedLanguage =
-    readCookie(
-      LANGUAGE_COOKIE
-    );
+    document.documentElement.lang =
+      lang;
 
-  const requestedLanguage =
-    normaliseLanguage(
-      URL_LANGUAGE ||
-      storedLanguage ||
-      DEFAULT_LANGUAGE
-    );
+    document.documentElement.dir =
+      RTL_LANGUAGES.has(
+        baseLanguage
+      )
+        ? "rtl"
+        : "ltr";
 
-  if (URL_LANGUAGE) {
-    saveLanguage(
-      requestedLanguage
-    );
+    showSlide(current);
   }
 
-  const baseLanguage =
-    requestedLanguage
-      .toLowerCase()
-      .split("-")[0];
-
-  document.documentElement.lang =
-    requestedLanguage;
-
-  document.documentElement.dir =
-    RTL_LANGUAGES.has(
-      baseLanguage
-    )
-      ? "rtl"
-      : "ltr";
-
-  showSlide(current);
-
-  /* ===================================================
-     GOOGLE TRANSLATE
-  =================================================== */
-
-  function getGoogleLanguageSelect() {
-    return document.querySelector(
-      "#google_translate_element select.goog-te-combo"
-    );
-  }
-
-  function applyGoogleLanguage() {
-    if (
-      requestedLanguage ===
-      DEFAULT_LANGUAGE
-    ) {
-      return true;
-    }
-
+  function applyGoogleLanguage(lang) {
     const select =
-      getGoogleLanguageSelect();
+      document.querySelector(
+        "#google_translate_element select.goog-te-combo"
+      );
 
     if (!select) {
       return false;
     }
 
-    select.value =
-      requestedLanguage;
+    const targetValue = lang === DEFAULT_LANGUAGE ? "en" : lang;
+    const optionExists = Array.from(select.options || []).some(function (opt) {
+      return opt.value === targetValue;
+    });
 
-    if (
-      select.value !==
-      requestedLanguage
-    ) {
+    if (!optionExists) {
       return false;
     }
+
+    select.value =
+      targetValue;
 
     select.dispatchEvent(
       new Event(
         "change",
         {
-          bubbles: true
+          bubbles: true,
+          cancelable: true
         }
       )
     );
 
+    window.setTimeout(restoreWebViewPosition, 120);
     return true;
   }
 
-  let translateAttempts = 0;
-  let translateTimer = null;
-
-  function waitForGoogleTranslate() {
+  function waitForGoogleTranslate(lang) {
     if (
       translateTimer !== null
     ) {
@@ -3261,7 +3873,7 @@ html[dir="rtl"] .article-section h3 {
           translateAttempts++;
 
           if (
-            applyGoogleLanguage() ||
+            applyGoogleLanguage(lang) ||
             translateAttempts >= 40
           ) {
             window.clearInterval(
@@ -3271,9 +3883,66 @@ html[dir="rtl"] .article-section h3 {
             translateTimer = null;
           }
         },
-        500
+        250
       );
   }
+
+  function changeWebsiteLanguage(language) {
+    const norm = normaliseLanguage(language);
+    selectedLanguage = norm;
+    applyDirection(norm);
+    updateLanguageMenuUI(norm);
+    saveLanguage(norm);
+
+    if (norm === DEFAULT_LANGUAGE) {
+      const switched = applyGoogleLanguage(DEFAULT_LANGUAGE);
+      if (
+        !switched &&
+        (document.body.classList.contains("translated-ltr") ||
+          document.body.classList.contains("translated-rtl") ||
+          document.documentElement.classList.contains("translated-ltr") ||
+          document.documentElement.classList.contains("translated-rtl"))
+      ) {
+        window.location.reload();
+      }
+      window.setTimeout(restoreWebViewPosition, 120);
+      return;
+    }
+
+    if (!applyGoogleLanguage(norm)) {
+      waitForGoogleTranslate(norm);
+    }
+  }
+
+  window.changeWebsiteLanguage = changeWebsiteLanguage;
+
+  const URL_LANGUAGE =
+    parameters.get("lang");
+
+  const storedLanguage =
+    readCookie(
+      LANGUAGE_COOKIE
+    );
+
+  const googTransLanguage =
+    readGoogTransCookie();
+
+  const requestedLanguage =
+    normaliseLanguage(
+      URL_LANGUAGE ||
+      storedLanguage ||
+      googTransLanguage ||
+      DEFAULT_LANGUAGE
+    );
+
+  selectedLanguage = requestedLanguage;
+
+  saveLanguage(
+    requestedLanguage
+  );
+
+  applyDirection(requestedLanguage);
+  updateLanguageMenuUI(requestedLanguage);
 
   window.googleTranslateElementInit =
     function () {
@@ -3301,10 +3970,12 @@ html[dir="rtl"] .article-section h3 {
       );
 
       if (
-        requestedLanguage !==
+        selectedLanguage !==
         DEFAULT_LANGUAGE
       ) {
-        waitForGoogleTranslate();
+        waitForGoogleTranslate(selectedLanguage);
+      } else {
+        restoreWebViewPosition();
       }
     };
 
@@ -3372,7 +4043,7 @@ html[dir="rtl"] .article-section h3 {
       document.documentElement,
       {
         childList: true,
-        subtree: false,
+        subtree: true,
         attributes: true,
 
         attributeFilter: [
@@ -3396,7 +4067,7 @@ html[dir="rtl"] .article-section h3 {
   =================================================== */
 
   const PUBLIC_MAGAZINE_URL =
-    "https://www.phrinusomyis.com/magazine/news";
+    "https://khyvv.phrinusomyis.com/magazine/news";
 
   const SHARE_TITLE =
     "PHRINUSOMYIS™ Magazine | Edition 001";
