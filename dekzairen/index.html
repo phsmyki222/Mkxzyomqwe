@@ -984,6 +984,7 @@ img {
   font-weight:850;
   letter-spacing:1px;
   text-transform:uppercase;
+  cursor:pointer;
 }
 
 /* =========================================
@@ -1235,10 +1236,10 @@ html[dir="rtl"] .editorial-section h2 {
 
     <p class="hero-description">
       DEKZAIREN™ is an independent international media and
-      editorial organisation established in 2010. MIRROR HOUSE
-      is its monthly international magazine, presenting
-      headlines, featured stories, interviews, articles and
-      photography across six currents.
+      editorial organisation. MIRROR HOUSE is its monthly
+      international magazine, presenting headlines, featured
+      stories, interviews, articles and photography across
+      six currents.
     </p>
 
     <div class="hero-publisher">
@@ -1958,7 +1959,7 @@ html[dir="rtl"] .editorial-section h2 {
     DEKZAIREN™ is an independent international media and
     editorial organisation. Its monthly international magazine,
     MIRROR HOUSE, is published under PHRINUSOMYIS™, an
-    independent international sports organisation.
+    international sports organisation.
   </p>
 
   <div class="publisher-lockup">
@@ -2291,7 +2292,9 @@ html[dir="rtl"] .editorial-section h2 {
       "open"
     );
 
-    activeCover.focus?.();
+    if (typeof activeCover.focus === "function") {
+      activeCover.focus();
+    }
 
   }
 
@@ -2371,22 +2374,26 @@ html[dir="rtl"] .editorial-section h2 {
         "novemberAction"
       );
 
-    novemberStatus.classList.remove(
-      "upcoming"
-    );
+    if (novemberStatus) {
+      novemberStatus.classList.remove(
+        "upcoming"
+      );
 
-    novemberStatus.textContent =
-      "November 2026 · Free PDF Active";
+      novemberStatus.textContent =
+        "November 2026 · Free PDF Active";
+    }
 
-    novemberAction.innerHTML =
-      '<a class="release-action available" ' +
-      'href="https://www.phrinusomyis.com/downloads/MIRROR-HOUSE-Dekzairen-November-2026-EN.pdf" ' +
-      'download>' +
-      'Download November 2026 PDF' +
-      '</a>' +
-      '<span class="release-note">' +
-      'Free digital edition of MIRROR HOUSE.' +
-      '</span>';
+    if (novemberAction) {
+      novemberAction.innerHTML =
+        '<a class="release-action available" ' +
+        'href="https://www.phrinusomyis.com/downloads/MIRROR-HOUSE-Dekzairen-November-2026-EN.pdf" ' +
+        'download>' +
+        'Download November 2026 PDF' +
+        '</a>' +
+        '<span class="release-note">' +
+        'Free digital edition of MIRROR HOUSE.' +
+        '</span>';
+    }
 
   }
 
@@ -2405,22 +2412,26 @@ html[dir="rtl"] .editorial-section h2 {
         "decemberAction"
       );
 
-    decemberStatus.classList.remove(
-      "upcoming"
-    );
+    if (decemberStatus) {
+      decemberStatus.classList.remove(
+        "upcoming"
+      );
 
-    decemberStatus.textContent =
-      "December 2026 · Free PDF Active";
+      decemberStatus.textContent =
+        "December 2026 · Free PDF Active";
+    }
 
-    decemberAction.innerHTML =
-      '<a class="release-action available" ' +
-      'href="https://www.phrinusomyis.com/downloads/MIRROR-HOUSE-Dekzairen-December-2026-EN.pdf" ' +
-      'download>' +
-      'Download December 2026 PDF' +
-      '</a>' +
-      '<span class="release-note">' +
-      'Free digital edition of MIRROR HOUSE.' +
-      '</span>';
+    if (decemberAction) {
+      decemberAction.innerHTML =
+        '<a class="release-action available" ' +
+        'href="https://www.phrinusomyis.com/downloads/MIRROR-HOUSE-Dekzairen-December-2026-EN.pdf" ' +
+        'download>' +
+        'Download December 2026 PDF' +
+        '</a>' +
+        '<span class="release-note">' +
+        'Free digital edition of MIRROR HOUSE.' +
+        '</span>';
+    }
 
   }
 
