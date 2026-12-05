@@ -1640,28 +1640,21 @@ img {
 }
 
 /* =========================================
-   GOOGLE TRANSLATE
+   GOOGLE TRANSLATE (OFF-SCREEN & CLEAN)
 ========================================= */
 
 #google_translate_element {
+  display:block !important;
   position:fixed !important;
-
-  top:-10000px !important;
+  top:0 !important;
   left:-10000px !important;
-
   width:1px !important;
   height:1px !important;
-
   max-width:1px !important;
   max-height:1px !important;
-
   overflow:hidden !important;
-
-  opacity:0 !important;
-  visibility:hidden !important;
-
+  opacity:0.001 !important;
   pointer-events:none !important;
-
   z-index:-1 !important;
 }
 
@@ -1879,6 +1872,8 @@ html[dir="rtl"] .policy-section h2 {
 
 <div
   id="google_translate_element"
+  class="notranslate"
+  translate="no"
   aria-hidden="true"
 ></div>
 
@@ -1903,7 +1898,7 @@ html[dir="rtl"] .policy-section h2 {
     </div>
 
     <p class="hero-kicker">
-      <span class="phrinusomyis-spectrum">PHRINUSOMYIS™</span>
+      <span class="phrinusomyis-spectrum notranslate" translate="no">PHRINUSOMYIS™</span>
       Official Policy
     </p>
 
@@ -1934,7 +1929,11 @@ html[dir="rtl"] .policy-section h2 {
 
   </div>
 
-  <div class="hero-index" aria-hidden="true">
+  <div
+    class="hero-index notranslate"
+    translate="no"
+    aria-hidden="true"
+  >
     P/01
   </div>
 
@@ -1963,7 +1962,7 @@ html[dir="rtl"] .policy-section h2 {
 
     <div class="meta-item">
       <span>Organisation</span>
-      <strong>PHRINUSOMYIS™</strong>
+      <strong class="notranslate" translate="no">PHRINUSOMYIS™</strong>
     </div>
 
     <div class="meta-item">
@@ -2949,7 +2948,7 @@ html[dir="rtl"] .policy-section h2 {
 <section class="app-card contact-card" id="contact-card">
 
   <span class="section-label">
-    <span class="phrinusomyis-spectrum">PHRINUSOMYIS™</span>
+    <span class="phrinusomyis-spectrum notranslate" translate="no">PHRINUSOMYIS™</span>
     Official Correspondence
   </span>
 
@@ -2980,7 +2979,7 @@ html[dir="rtl"] .policy-section h2 {
 <section class="app-card closing-card" id="closing-section">
 
   <span class="section-label">
-    <span class="phrinusomyis-spectrum">PHRINUSOMYIS™</span>
+    <span class="phrinusomyis-spectrum notranslate" translate="no">PHRINUSOMYIS™</span>
     Privacy
   </span>
 
@@ -3623,7 +3622,7 @@ html[dir="rtl"] .policy-section h2 {
     "phrinusomyis_lang";
 
   const INCLUDED_LANGUAGES =
-    "fr,es,de,ar,zh-CN,ru,pt,ja,ko,it,nl,tr,hi,id,vi,th,pl,sv,fi,da";
+    "en,fr,es,de,ar,zh-CN,ru,pt,ja,ko,it,nl,tr,hi,id,vi,th,pl,sv,fi,da";
 
   const SUPPORTED_LANGUAGES =
     new Set([
@@ -3693,6 +3692,13 @@ html[dir="rtl"] .policy-section h2 {
 
   }
 
+  function readGoogTransCookie() {
+    const raw = readCookie("googtrans");
+    if (!raw) return "";
+    const parts = raw.split("/").filter(Boolean);
+    return parts.length >= 2 ? parts[parts.length - 1] : "";
+  }
+
   function normaliseLanguage(language) {
 
     const value =
@@ -3714,24 +3720,44 @@ html[dir="rtl"] .policy-section h2 {
     return value;
   }
 
-  function saveLanguage(language) {
+  function getCookieDomains() {
+    const domains = [""];
+    const host = window.location.hostname || "";
+    if (!host) return domains;
 
-    try {
-
-      document.cookie =
-        LANGUAGE_COOKIE +
-        "=" +
-        encodeURIComponent(language) +
-        "; Path=/" +
-        "; Domain=.phrinusomyis.com" +
-        "; Max-Age=31536000" +
-        "; SameSite=Lax" +
-        "; Secure";
-
-    } catch (error) {
-      /* Cookie storage is optional. */
+    domains.push(host);
+    const parts = host.split(".");
+    if (parts.length > 1) {
+      domains.push("." + parts.slice(-2).join("."));
     }
+    if (host.indexOf("phrinusomyis.com") !== -1) {
+      domains.push(".phrinusomyis.com");
+    }
+    return Array.from(new Set(domains));
+  }
 
+  function setCookieAcrossDomains(name, value, maxAgeSeconds) {
+    const isSecure = window.location.protocol === "https:" ? "; Secure" : "";
+    const ageClause = typeof maxAgeSeconds === "number"
+      ? "; Max-Age=" + maxAgeSeconds
+      : "; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+
+    getCookieDomains().forEach(function (domain) {
+      const domainClause = domain ? "; Domain=" + domain : "";
+      try {
+        document.cookie =
+          name + "=" + encodeURIComponent(value) + "; Path=/" + domainClause + ageClause + "; SameSite=Lax" + isSecure;
+      } catch (e) {}
+    });
+  }
+
+  function saveLanguage(language) {
+    setCookieAcrossDomains(LANGUAGE_COOKIE, language, 31536000);
+    if (language !== DEFAULT_LANGUAGE) {
+      setCookieAcrossDomains("googtrans", "/en/" + language, 31536000);
+    } else {
+      setCookieAcrossDomains("googtrans", "", null);
+    }
   }
 
   function applyDirection(lang) {
@@ -3753,13 +3779,6 @@ html[dir="rtl"] .policy-section h2 {
 
   function applyGoogleLanguage(lang) {
 
-    if (
-      lang ===
-      DEFAULT_LANGUAGE
-    ) {
-      return true;
-    }
-
     const googleSelect =
       document.querySelector(
         "#google_translate_element select.goog-te-combo"
@@ -3769,25 +3788,28 @@ html[dir="rtl"] .policy-section h2 {
       return false;
     }
 
-    googleSelect.value =
-      lang;
+    const targetValue = lang === DEFAULT_LANGUAGE ? "en" : lang;
+    const optionExists = Array.from(googleSelect.options || []).some(function (opt) {
+      return opt.value === targetValue;
+    });
 
-    if (
-      googleSelect.value !==
-      lang
-    ) {
+    if (!optionExists) {
       return false;
     }
+
+    googleSelect.value = targetValue;
 
     googleSelect.dispatchEvent(
       new Event(
         "change",
         {
-          bubbles:true
+          bubbles:true,
+          cancelable:true
         }
       )
     );
 
+    window.setTimeout(restoreWebViewPosition, 120);
     return true;
   }
 
@@ -3827,7 +3849,7 @@ html[dir="rtl"] .policy-section h2 {
           }
 
         },
-        500
+        250
       );
 
   }
@@ -3837,22 +3859,23 @@ html[dir="rtl"] .policy-section h2 {
     selectedLanguage = norm;
     applyDirection(norm);
     updateLanguageMenuUI(norm);
+    saveLanguage(norm);
 
     if (norm === DEFAULT_LANGUAGE) {
-      try {
-        document.cookie = "googtrans=; Path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
-        document.cookie = "googtrans=; Path=/; Domain=.phrinusomyis.com; expires=Thu, 01 Jan 1970 00:00:00 GMT";
-      } catch (e) {}
+      const switched = applyGoogleLanguage(DEFAULT_LANGUAGE);
       if (
-        document.body.classList.contains("translated-ltr") ||
-        document.body.classList.contains("translated-rtl")
+        !switched &&
+        (document.body.classList.contains("translated-ltr") ||
+          document.body.classList.contains("translated-rtl") ||
+          document.documentElement.classList.contains("translated-ltr") ||
+          document.documentElement.classList.contains("translated-rtl"))
       ) {
         window.location.reload();
       }
+      window.setTimeout(restoreWebViewPosition, 120);
       return;
     }
 
-    saveLanguage(norm);
     if (!applyGoogleLanguage(norm)) {
       waitForGoogleTranslate(norm);
     }
@@ -3868,22 +3891,22 @@ html[dir="rtl"] .policy-section h2 {
       LANGUAGE_COOKIE
     );
 
+  const googTransLanguage =
+    readGoogTransCookie();
+
   const requestedLanguage =
     normaliseLanguage(
       URL_LANGUAGE ||
       storedLanguage ||
+      googTransLanguage ||
       DEFAULT_LANGUAGE
     );
 
   selectedLanguage = requestedLanguage;
 
-  if (URL_LANGUAGE) {
-
-    saveLanguage(
-      requestedLanguage
-    );
-
-  }
+  saveLanguage(
+    requestedLanguage
+  );
 
   applyDirection(requestedLanguage);
   updateLanguageMenuUI(requestedLanguage);
@@ -3921,6 +3944,8 @@ html[dir="rtl"] .policy-section h2 {
 
         waitForGoogleTranslate(selectedLanguage);
 
+      } else {
+        restoreWebViewPosition();
       }
 
     };
@@ -3980,7 +4005,7 @@ html[dir="rtl"] .policy-section h2 {
       document.documentElement,
       {
         childList:true,
-        subtree:false,
+        subtree:true,
         attributes:true,
 
         attributeFilter:[
