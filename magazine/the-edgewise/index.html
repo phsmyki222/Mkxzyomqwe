@@ -117,7 +117,7 @@ body {
   padding:
     env(safe-area-inset-top)
     0
-    env(safe-area-inset-bottom);
+    calc(76px + env(safe-area-inset-bottom));
 
   overflow-x: hidden;
 
@@ -1467,6 +1467,148 @@ img {
 }
 
 /* =====================================================
+   BOTTOM NAVIGATION BAR & MORE SHEET
+===================================================== */
+
+.app-bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1300;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+  background: rgba(20, 19, 16, 0.96);
+  border-top: 1px solid var(--line);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.app-nav-btn {
+  position: relative;
+  min-height: 54px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 4px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ivory);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.app-nav-btn svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: 0 0 auto;
+}
+
+.app-nav-btn span {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.app-nav-btn.is-active {
+  background: rgba(169, 130, 77, 0.34);
+  border-color: rgba(197, 163, 107, 0.28);
+  color: var(--ivory);
+}
+
+.app-nav-btn.is-active svg {
+  stroke: var(--gold);
+}
+
+.app-more-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1400;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px 12px calc(76px + env(safe-area-inset-bottom));
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.app-more-backdrop.is-open {
+  display: flex;
+}
+
+.app-more-sheet {
+  width: 100%;
+  max-width: 640px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.app-more-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.app-more-title {
+  margin: 0;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+.app-more-close {
+  min-width: 36px;
+  min-height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--background);
+  color: var(--ivory);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.app-more-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.app-more-item {
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--background);
+  color: var(--ivory);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: start;
+  cursor: pointer;
+}
+
+/* =====================================================
    HIDDEN GOOGLE TRANSLATE
 ===================================================== */
 
@@ -1802,7 +1944,7 @@ html[dir="rtl"] .article-section h3 {
      THE EDGEWISE HERO
 ====================================================== -->
 
-<section class="app-card edgewise-hero">
+<section class="app-card edgewise-hero" id="top">
 
   <img
     class="hero-background"
@@ -1861,7 +2003,7 @@ html[dir="rtl"] .article-section h3 {
      COVER
 ====================================================== -->
 
-<section class="app-card cover-card">
+<section class="app-card cover-card" id="cover-section">
 
   <div class="cover-image-area">
 
@@ -1895,7 +2037,7 @@ html[dir="rtl"] .article-section h3 {
      STATEMENT
 ====================================================== -->
 
-<section class="app-statement">
+<section class="app-statement" id="statement-section">
 
   <p>
     THE EDGEWISE
@@ -1942,7 +2084,7 @@ html[dir="rtl"] .article-section h3 {
      ARTICLE NAVIGATION
 ====================================================== -->
 
-<section class="app-card app-card-dark">
+<section class="app-card app-card-dark" id="article-nav-card">
 
   <p class="section-label">
     Inside The Edgewise
@@ -1990,7 +2132,7 @@ html[dir="rtl"] .article-section h3 {
      COMPLETE ARTICLE
 ====================================================== -->
 
-<article class="app-card">
+<article class="app-card" id="full-story">
 
   <section
     class="article-section"
@@ -2229,6 +2371,7 @@ html[dir="rtl"] .article-section h3 {
 
 <section
   class="app-card share-card"
+  id="share-section"
   aria-label="Share The Edgewise"
 >
 
@@ -2277,7 +2420,7 @@ html[dir="rtl"] .article-section h3 {
      EDITION 001 COLLECTION
 ====================================================== -->
 
-<section class="app-card app-card-dark">
+<section class="app-card app-card-dark" id="collection-section">
 
   <p class="section-label">
     <span class="phrinusomyis-spectrum">PHRINUSOMYIS™</span>
@@ -2542,6 +2685,71 @@ html[dir="rtl"] .article-section h3 {
 
 </main>
 
+<!-- BOTTOM NAVIGATION BAR -->
+<nav class="app-bottom-nav" aria-label="Primary navigation">
+  <button class="app-nav-btn" type="button" data-nav-target="top" aria-label="بيت">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/>
+    </svg>
+    <span>بيت</span>
+  </button>
+
+  <button class="app-nav-btn is-active" type="button" data-nav-target="edgewise-article" aria-label="يقود">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M6 3h9l4 4v14H6V3Z"/>
+      <path d="M15 3v4h4"/>
+      <path d="M9 12h6M9 16h6"/>
+    </svg>
+    <span>يقود</span>
+  </button>
+
+  <button class="app-nav-btn" type="button" data-nav-target="full-story" aria-label="قصص">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M6 3h12v18H6V3Z"/>
+      <path d="M9 8h6M9 12h6M9 16h4"/>
+    </svg>
+    <span>قصص</span>
+  </button>
+
+  <button class="app-nav-btn" type="button" data-nav-target="collection-section" aria-label="المجلات">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 0-3 3V4Z"/>
+      <path d="M5 17h14"/>
+    </svg>
+    <span>المجلات</span>
+  </button>
+
+  <button class="app-nav-btn" type="button" id="more-menu-btn" data-nav-more aria-label="أكثر" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor;stroke:none;">
+      <circle cx="6.5" cy="12" r="1.7"/>
+      <circle cx="12" cy="12" r="1.7"/>
+      <circle cx="17.5" cy="12" r="1.7"/>
+    </svg>
+    <span>أكثر</span>
+  </button>
+</nav>
+
+<!-- MORE SHEET -->
+<div class="app-more-backdrop" id="more-menu-backdrop" aria-hidden="true">
+  <div class="app-more-sheet" role="dialog" aria-modal="true" aria-label="More sections">
+    <div class="app-more-header">
+      <p class="app-more-title">أكثر • MORE</p>
+      <button class="app-more-close" type="button" id="more-menu-close" aria-label="Close">✕</button>
+    </div>
+    <div class="app-more-list">
+      <button class="app-more-item" type="button" data-scroll-target="cover-section">Cover</button>
+      <button class="app-more-item" type="button" data-scroll-target="statement-section">Statement</button>
+      <button class="app-more-item" type="button" data-scroll-target="article-nav-card">In This Edition</button>
+      <button class="app-more-item" type="button" data-scroll-target="beyond-visible">Beyond the Visible</button>
+      <button class="app-more-item" type="button" data-scroll-target="competition">Other Side of Competition</button>
+      <button class="app-more-item" type="button" data-scroll-target="closer-view">What Moment Doesn't Show</button>
+      <button class="app-more-item" type="button" data-scroll-target="perspective">Value of Perspective</button>
+      <button class="app-more-item" type="button" data-scroll-target="final-perspective">Final Perspective</button>
+      <button class="app-more-item" type="button" data-scroll-target="share-section">Share Story</button>
+    </div>
+  </div>
+</div>
+
 <script>
 (function () {
   "use strict";
@@ -2669,6 +2877,71 @@ html[dir="rtl"] .article-section h3 {
     document.body
   );
 
+  /* ===================================================
+     BOTTOM NAVIGATION BAR & MORE SHEET
+  =================================================== */
+
+  const navButtons = Array.from(document.querySelectorAll(".app-bottom-nav .app-nav-btn"));
+  const moreBtn = document.getElementById("more-menu-btn");
+  const moreBackdrop = document.getElementById("more-menu-backdrop");
+  const moreCloseBtn = document.getElementById("more-menu-close");
+
+  function setActiveNavButton(activeBtn) {
+    navButtons.forEach(function (btn) {
+      btn.classList.toggle("is-active", btn === activeBtn);
+    });
+  }
+
+  function closeMoreMenu() {
+    if (!moreBackdrop) return;
+    moreBackdrop.classList.remove("is-open");
+    moreBackdrop.setAttribute("aria-hidden", "true");
+    if (moreBtn) moreBtn.setAttribute("aria-expanded", "false");
+  }
+
+  function openMoreMenu() {
+    if (!moreBackdrop) return;
+    moreBackdrop.classList.add("is-open");
+    moreBackdrop.setAttribute("aria-hidden", "false");
+    if (moreBtn) moreBtn.setAttribute("aria-expanded", "true");
+  }
+
+  navButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (btn.hasAttribute("data-nav-more")) {
+        const isOpen = moreBackdrop && moreBackdrop.classList.contains("is-open");
+        if (isOpen) {
+          closeMoreMenu();
+        } else {
+          openMoreMenu();
+        }
+        return;
+      }
+
+      closeMoreMenu();
+      setActiveNavButton(btn);
+      const target = document.getElementById(btn.dataset.navTarget);
+      if (target) {
+        target.scrollIntoView({
+          behavior: reducedMotion.matches ? "auto" : "smooth",
+          block: "start"
+        });
+      }
+    });
+  });
+
+  if (moreCloseBtn) {
+    moreCloseBtn.addEventListener("click", closeMoreMenu);
+  }
+
+  if (moreBackdrop) {
+    moreBackdrop.addEventListener("click", function (e) {
+      if (e.target === moreBackdrop) {
+        closeMoreMenu();
+      }
+    });
+  }
+
   /*
     Google Translate changes text nodes after loading.
     Restore the PHRINUSOMYIS™ spectrum treatment.
@@ -2730,6 +3003,7 @@ html[dir="rtl"] .article-section h3 {
         control.addEventListener(
           "click",
           function () {
+            closeMoreMenu();
             const target =
               document.getElementById(
                 control.dataset.scrollTarget
