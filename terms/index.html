@@ -1665,28 +1665,21 @@ img {
 }
 
 /* =========================================
-   GOOGLE TRANSLATE
+   GOOGLE TRANSLATE (OFF-SCREEN & CLEAN)
 ========================================= */
 
 #google_translate_element {
+  display:block !important;
   position:fixed !important;
-
-  top:-10000px !important;
+  top:0 !important;
   left:-10000px !important;
-
   width:1px !important;
   height:1px !important;
-
   max-width:1px !important;
   max-height:1px !important;
-
   overflow:hidden !important;
-
-  opacity:0 !important;
-  visibility:hidden !important;
-
+  opacity:0.001 !important;
   pointer-events:none !important;
-
   z-index:-1 !important;
 }
 
@@ -1705,21 +1698,15 @@ iframe.goog-te-balloon-frame,
 .VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
 body > .skiptranslate {
   display:none !important;
-
   visibility:hidden !important;
-
   opacity:0 !important;
-
   pointer-events:none !important;
 }
 
 .goog-text-highlight {
   background:transparent !important;
-
   border:0 !important;
-
   box-shadow:none !important;
-
   color:inherit !important;
 }
 
@@ -1730,9 +1717,7 @@ body,
 body.translated-ltr,
 body.translated-rtl {
   top:0 !important;
-
   margin-top:0 !important;
-
   padding-top:0 !important;
 }
 
@@ -1955,6 +1940,8 @@ and
 
 <div
   id="google_translate_element"
+  class="notranslate"
+  translate="no"
   aria-hidden="true"
 ></div>
 
@@ -1979,7 +1966,7 @@ and
     </div>
 
     <p class="hero-kicker">
-      <span class="phrinusomyis-spectrum">
+      <span class="phrinusomyis-spectrum notranslate" translate="no">
         PHRINUSOMYIS™
       </span>
       Official Organisational Framework
@@ -2011,7 +1998,8 @@ and
   </div>
 
   <div
-    class="hero-index"
+    class="hero-index notranslate"
+    translate="no"
     aria-hidden="true"
   >
     T/01
@@ -2042,7 +2030,7 @@ and
 
     <div class="meta-item">
       <span>Organisation</span>
-      <strong>PHRINUSOMYIS™</strong>
+      <strong class="notranslate" translate="no">PHRINUSOMYIS™</strong>
     </div>
 
     <div class="meta-item">
@@ -2268,7 +2256,8 @@ and
 
   <p>
     PHRINUSOMYIS™ is an international sports organisation
-    operating worldwide across global markets.
+    headquartered in New York, United States, operating
+    across 21 countries.
   </p>
 
   <p>
@@ -2487,7 +2476,7 @@ and
     </li>
 
     <li>
-      Impersonate PHRINUSOMYIS™, its Chief Executive Officer,
+      Impersonate PHRINUSOMYIS™, its President,
       representatives or authorised personnel;
     </li>
 
@@ -3258,7 +3247,7 @@ and
 <section class="app-card contact-card" id="contact">
 
   <span class="section-label">
-    <span class="phrinusomyis-spectrum">
+    <span class="phrinusomyis-spectrum notranslate" translate="no">
       PHRINUSOMYIS™
     </span>
     Official Contact
@@ -3291,7 +3280,7 @@ and
 <section class="app-card closing-card" id="closing-section">
 
   <span class="section-label">
-    <span class="phrinusomyis-spectrum">
+    <span class="phrinusomyis-spectrum notranslate" translate="no">
       PHRINUSOMYIS™
     </span>
     Terms of Use
@@ -3939,7 +3928,7 @@ and
     "phrinusomyis_lang";
 
   const INCLUDED_LANGUAGES =
-    "fr,es,de,ar,zh-CN,ru,pt,ja,ko,it,nl,tr,hi,id,vi,th,pl,sv,fi,da";
+    "en,fr,es,de,ar,zh-CN,ru,pt,ja,ko,it,nl,tr,hi,id,vi,th,pl,sv,fi,da";
 
   const SUPPORTED_LANGUAGES =
     new Set([
@@ -4015,6 +4004,13 @@ and
 
   }
 
+  function readGoogTransCookie() {
+    const raw = readCookie("googtrans");
+    if (!raw) return "";
+    const parts = raw.split("/").filter(Boolean);
+    return parts.length >= 2 ? parts[parts.length - 1] : "";
+  }
+
   function normaliseLanguage(
     language
   ) {
@@ -4048,30 +4044,46 @@ and
     return value;
   }
 
+  function getCookieDomains() {
+    const domains = [""];
+    const host = window.location.hostname || "";
+    if (!host) return domains;
+
+    domains.push(host);
+    const parts = host.split(".");
+    if (parts.length > 1) {
+      domains.push("." + parts.slice(-2).join("."));
+    }
+    if (host.indexOf("phrinusomyis.com") !== -1) {
+      domains.push(".phrinusomyis.com");
+    }
+    return Array.from(new Set(domains));
+  }
+
+  function setCookieAcrossDomains(name, value, maxAgeSeconds) {
+    const isSecure = window.location.protocol === "https:" ? "; Secure" : "";
+    const ageClause = typeof maxAgeSeconds === "number"
+      ? "; Max-Age=" + maxAgeSeconds
+      : "; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+
+    getCookieDomains().forEach(function (domain) {
+      const domainClause = domain ? "; Domain=" + domain : "";
+      try {
+        document.cookie =
+          name + "=" + encodeURIComponent(value) + "; Path=/" + domainClause + ageClause + "; SameSite=Lax" + isSecure;
+      } catch (e) {}
+    });
+  }
+
   function saveLanguage(
     language
   ) {
-
-    try {
-
-      document.cookie =
-        LANGUAGE_COOKIE +
-        "=" +
-        encodeURIComponent(
-          language
-        ) +
-        "; Path=/" +
-        "; Domain=.phrinusomyis.com" +
-        "; Max-Age=31536000" +
-        "; SameSite=Lax" +
-        "; Secure";
-
-    } catch (error) {
-
-      /* Cookie storage is optional. */
-
+    setCookieAcrossDomains(LANGUAGE_COOKIE, language, 31536000);
+    if (language !== DEFAULT_LANGUAGE) {
+      setCookieAcrossDomains("googtrans", "/en/" + language, 31536000);
+    } else {
+      setCookieAcrossDomains("googtrans", "", null);
     }
-
   }
 
   function applyDirection(lang) {
@@ -4093,15 +4105,6 @@ and
 
   function applyGoogleLanguage(lang) {
 
-    if (
-      lang ===
-      DEFAULT_LANGUAGE
-    ) {
-
-      return true;
-
-    }
-
     const googleSelect =
       document.querySelector(
         "#google_translate_element select.goog-te-combo"
@@ -4113,27 +4116,27 @@ and
 
     }
 
-    googleSelect.value =
-      lang;
+    const targetValue = lang === DEFAULT_LANGUAGE ? "en" : lang;
+    const optionExists = Array.from(googleSelect.options || []).some(function (opt) {
+      return opt.value === targetValue;
+    });
 
-    if (
-      googleSelect.value !==
-      lang
-    ) {
-
+    if (!optionExists) {
       return false;
-
     }
 
+    googleSelect.value = targetValue;
     googleSelect.dispatchEvent(
       new Event(
         "change",
         {
-          bubbles:true
+          bubbles:true,
+          cancelable:true
         }
       )
     );
 
+    window.setTimeout(restoreWebViewPosition, 120);
     return true;
   }
 
@@ -4175,7 +4178,7 @@ and
 
         },
 
-        500
+        250
 
       );
 
@@ -4186,22 +4189,23 @@ and
     selectedLanguage = norm;
     applyDirection(norm);
     updateLanguageMenuUI(norm);
+    saveLanguage(norm);
 
     if (norm === DEFAULT_LANGUAGE) {
-      try {
-        document.cookie = "googtrans=; Path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
-        document.cookie = "googtrans=; Path=/; Domain=.phrinusomyis.com; expires=Thu, 01 Jan 1970 00:00:00 GMT";
-      } catch (e) {}
+      const switched = applyGoogleLanguage(DEFAULT_LANGUAGE);
       if (
-        document.body.classList.contains("translated-ltr") ||
-        document.body.classList.contains("translated-rtl")
+        !switched &&
+        (document.body.classList.contains("translated-ltr") ||
+          document.body.classList.contains("translated-rtl") ||
+          document.documentElement.classList.contains("translated-ltr") ||
+          document.documentElement.classList.contains("translated-rtl"))
       ) {
         window.location.reload();
       }
+      window.setTimeout(restoreWebViewPosition, 120);
       return;
     }
 
-    saveLanguage(norm);
     if (!applyGoogleLanguage(norm)) {
       waitForGoogleTranslate(norm);
     }
@@ -4219,6 +4223,9 @@ and
       LANGUAGE_COOKIE
     );
 
+  const googTransLanguage =
+    readGoogTransCookie();
+
   const requestedLanguage =
     normaliseLanguage(
 
@@ -4226,19 +4233,17 @@ and
 
       storedLanguage ||
 
+      googTransLanguage ||
+
       DEFAULT_LANGUAGE
 
     );
 
   selectedLanguage = requestedLanguage;
 
-  if (URL_LANGUAGE) {
-
-    saveLanguage(
-      requestedLanguage
-    );
-
-  }
+  saveLanguage(
+    requestedLanguage
+  );
 
   applyDirection(requestedLanguage);
   updateLanguageMenuUI(requestedLanguage);
@@ -4282,6 +4287,8 @@ and
 
         waitForGoogleTranslate(selectedLanguage);
 
+      } else {
+        restoreWebViewPosition();
       }
 
     };
@@ -4348,7 +4355,7 @@ and
 
         childList:true,
 
-        subtree:false,
+        subtree:true,
 
         attributes:true,
 
