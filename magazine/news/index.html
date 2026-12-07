@@ -1147,7 +1147,7 @@ img {
   max-width: 760px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   align-items: stretch;
   gap: 4px;
   padding: 6px 8px;
@@ -1180,6 +1180,17 @@ img {
   background: rgba(197, 163, 107, 0.20);
   border-color: rgba(197, 163, 107, 0.34);
   color: var(--gold);
+}
+
+.bottom-tab-btn.back-tab-btn {
+  border-radius: 999px;
+  border: 1px solid var(--gold);
+  background: rgba(197, 163, 107, 0.12);
+  color: var(--gold-light);
+}
+
+.bottom-tab-btn.back-tab-btn:active {
+  background: rgba(197, 163, 107, 0.26);
 }
 
 .bottom-tab-icon {
@@ -1530,6 +1541,10 @@ html[dir="rtl"] .article-section h3 {
 html[dir="rtl"] .more-section-btn,
 html[dir="rtl"] .more-drawer-item {
   text-align: right;
+}
+
+html[dir="rtl"] .back-tab-btn .bottom-tab-icon svg {
+  transform: scaleX(-1);
 }
 
 /* =====================================================
@@ -3432,27 +3447,27 @@ html[dir="rtl"] .more-drawer-item {
   =================================================== */
 
   const TWENTY_ONE_LANGUAGES = [
-    { code: "en", name: "English", native: "English", menuTitle: "21 LANGUAGES", moreLabel: "More" },
-    { code: "fr", name: "French", native: "Français", menuTitle: "21 LANGUES", moreLabel: "Plus" },
-    { code: "es", name: "Spanish", native: "Español", menuTitle: "21 IDIOMAS", moreLabel: "Más" },
-    { code: "de", name: "German", native: "Deutsch", menuTitle: "21 SPRACHEN", moreLabel: "Mehr" },
-    { code: "ar", name: "Arabic", native: "العربية", menuTitle: "21 لغة", moreLabel: "المزيد" },
-    { code: "zh-CN", name: "Chinese", native: "简体中文", menuTitle: "21 种语言", moreLabel: "更多" },
-    { code: "ru", name: "Russian", native: "Русский", menuTitle: "21 ЯЗЫК", moreLabel: "Ещё" },
-    { code: "pt", name: "Portuguese", native: "Português", menuTitle: "21 IDIOMAS", moreLabel: "Mais" },
-    { code: "ja", name: "Japanese", native: "日本語", menuTitle: "21言語", moreLabel: "その他" },
-    { code: "ko", name: "Korean", native: "한국어", menuTitle: "21개 언어", moreLabel: "더보기" },
-    { code: "it", name: "Italian", native: "Italiano", menuTitle: "21 LINGUE", moreLabel: "Altro" },
-    { code: "nl", name: "Dutch", native: "Nederlands", menuTitle: "21 TALEN", moreLabel: "Meer" },
-    { code: "tr", name: "Turkish", native: "Türkçe", menuTitle: "21 DİL", moreLabel: "Daha" },
-    { code: "hi", name: "Hindi", native: "हिन्दी", menuTitle: "21 भाषाएं", moreLabel: "अधिक" },
-    { code: "id", name: "Indonesian", native: "Bahasa Indonesia", menuTitle: "21 BAHASA", moreLabel: "Lainnya" },
-    { code: "vi", name: "Vietnamese", native: "Tiếng Việt", menuTitle: "21 NGÔN NGỮ", moreLabel: "Thêm" },
-    { code: "th", name: "Thai", native: "ไทย", menuTitle: "21 ภาษา", moreLabel: "เพิ่มเติม" },
-    { code: "pl", name: "Polish", native: "Polski", menuTitle: "21 JĘZYKÓW", moreLabel: "Więcej" },
-    { code: "sv", name: "Swedish", native: "Svenska", menuTitle: "21 SPRÅK", moreLabel: "Mer" },
-    { code: "fi", name: "Finnish", native: "Suomi", menuTitle: "21 KIELTÄ", moreLabel: "Lisää" },
-    { code: "da", name: "Danish", native: "Dansk", menuTitle: "21 SPROG", moreLabel: "Mere" }
+    { code: "en", name: "English", native: "English", menuTitle: "21 LANGUAGES", moreLabel: "More", backLabel: "Back" },
+    { code: "fr", name: "French", native: "Français", menuTitle: "21 LANGUES", moreLabel: "Plus", backLabel: "Retour" },
+    { code: "es", name: "Spanish", native: "Español", menuTitle: "21 IDIOMAS", moreLabel: "Más", backLabel: "Atrás" },
+    { code: "de", name: "German", native: "Deutsch", menuTitle: "21 SPRACHEN", moreLabel: "Mehr", backLabel: "Zurück" },
+    { code: "ar", name: "Arabic", native: "العربية", menuTitle: "21 لغة", moreLabel: "المزيد", backLabel: "رجوع" },
+    { code: "zh-CN", name: "Chinese", native: "简体中文", menuTitle: "21 种语言", moreLabel: "更多", backLabel: "返回" },
+    { code: "ru", name: "Russian", native: "Русский", menuTitle: "21 ЯЗЫК", moreLabel: "Ещё", backLabel: "Назад" },
+    { code: "pt", name: "Portuguese", native: "Português", menuTitle: "21 IDIOMAS", moreLabel: "Mais", backLabel: "Voltar" },
+    { code: "ja", name: "Japanese", native: "日本語", menuTitle: "21言語", moreLabel: "その他", backLabel: "戻る" },
+    { code: "ko", name: "Korean", native: "한국어", menuTitle: "21개 언어", moreLabel: "더보기", backLabel: "뒤로" },
+    { code: "it", name: "Italian", native: "Italiano", menuTitle: "21 LINGUE", moreLabel: "Altro", backLabel: "Indietro" },
+    { code: "nl", name: "Dutch", native: "Nederlands", menuTitle: "21 TALEN", moreLabel: "Meer", backLabel: "Terug" },
+    { code: "tr", name: "Turkish", native: "Türkçe", menuTitle: "21 DİL", moreLabel: "Daha", backLabel: "Geri" },
+    { code: "hi", name: "Hindi", native: "हिन्दी", menuTitle: "21 भाषाएं", moreLabel: "अधिक", backLabel: "वापस" },
+    { code: "id", name: "Indonesian", native: "Bahasa Indonesia", menuTitle: "21 BAHASA", moreLabel: "Lainnya", backLabel: "Kembali" },
+    { code: "vi", name: "Vietnamese", native: "Tiếng Việt", menuTitle: "21 NGÔN NGỮ", moreLabel: "Thêm", backLabel: "Quay lại" },
+    { code: "th", name: "Thai", native: "ไทย", menuTitle: "21 ภาษา", moreLabel: "เพิ่มเติม", backLabel: "กลับ" },
+    { code: "pl", name: "Polish", native: "Polski", menuTitle: "21 JĘZYKÓW", moreLabel: "Więcej", backLabel: "Wstecz" },
+    { code: "sv", name: "Swedish", native: "Svenska", menuTitle: "21 SPRÅK", moreLabel: "Mer", backLabel: "Tillbaka" },
+    { code: "fi", name: "Finnish", native: "Suomi", menuTitle: "21 KIELTÄ", moreLabel: "Lisää", backLabel: "Takaisin" },
+    { code: "da", name: "Danish", native: "Dansk", menuTitle: "21 SPROG", moreLabel: "Mere", backLabel: "Tilbage" }
   ];
 
   function updateLanguageMenuUI(langCode) {
@@ -3468,6 +3483,11 @@ html[dir="rtl"] .more-drawer-item {
     const moreLabelEl = document.getElementById("moreTabLabel");
     if (moreLabelEl) {
       moreLabelEl.textContent = activeLang.moreLabel;
+    }
+
+    const backLabelEl = document.getElementById("backTabLabel");
+    if (backLabelEl) {
+      backLabelEl.textContent = activeLang.backLabel;
     }
 
     const gridEl = document.getElementById("languageMenuGrid");
@@ -3487,6 +3507,7 @@ html[dir="rtl"] .more-drawer-item {
   (function initBottomTapMenu() {
     const tabButtons = Array.from(document.querySelectorAll(".bottom-tab-btn[data-tab-target]"));
     const moreBtn = document.getElementById("moreTabBtn");
+    const backBtn = document.getElementById("backTabBtn");
     const backdrop = document.getElementById("moreDrawerBackdrop");
     const drawer = document.getElementById("moreDrawerSheet");
     const closeBtn = document.getElementById("closeMoreDrawer");
@@ -3600,6 +3621,17 @@ html[dir="rtl"] .more-drawer-item {
           closeMoreDrawer();
         } else {
           openMoreDrawer();
+        }
+      });
+    }
+
+    if (backBtn) {
+      backBtn.addEventListener("click", function () {
+        closeMoreDrawer();
+        if (window.history.length > 1) {
+          window.history.back();
+        } else {
+          window.location.href = "https://www.phrinusomyis.com/";
         }
       });
     }
@@ -4067,7 +4099,7 @@ html[dir="rtl"] .more-drawer-item {
   =================================================== */
 
   const PUBLIC_MAGAZINE_URL =
-    "https://khyvv.phrinusomyis.com/magazine/news";
+    "https://phrinusomyis.com/magazine/news/";
 
   const SHARE_TITLE =
     "PHRINUSOMYIS™ Magazine | Edition 001";
