@@ -8,7 +8,7 @@
   content="width=device-width, initial-scale=1, viewport-fit=cover"
 >
 
-<title>Accessibility &amp; Captions | PHRINUSOMYIS™</title>
+<title>Accessibility &amp; Inclusive Participation | PHRINUSOMYIS™</title>
 
 <meta
   name="robots"
@@ -388,6 +388,23 @@ img {
   font-size:21px;
   font-style:italic;
   line-height:1.35;
+}
+
+.hero-meta {
+  margin:14px 0 0;
+  padding:12px 14px;
+  border:1px solid var(--line);
+  border-inline-start:3px solid var(--gold);
+  border-radius:12px;
+  background:rgba(16,16,15,.55);
+  color:var(--text-soft);
+  font-size:12px;
+  line-height:1.65;
+}
+
+.hero-meta strong {
+  color:var(--gold-light);
+  font-weight:800;
 }
 
 .hero-description {
@@ -839,8 +856,8 @@ html[dir="rtl"] .viewing-list li::before {
   max-width:760px;
   margin:0 auto;
   display:grid;
-  grid-template-columns:repeat(5, minmax(0, 1fr));
-  align-items:stretch;
+  grid-template-columns:repeat(6, minmax(0, 1fr));
+  align-items:center;
   gap:4px;
   padding:6px 8px;
 }
@@ -872,6 +889,37 @@ html[dir="rtl"] .viewing-list li::before {
   background:rgba(197, 163, 107, 0.20);
   border-color:rgba(197, 163, 107, 0.34);
   color:var(--gold);
+}
+
+.bottom-tab-btn.back-tab-btn {
+  width:52px;
+  height:52px;
+  min-width:52px;
+  min-height:52px;
+  margin:0 auto;
+  padding:0;
+  border-radius:50%;
+  border:1px solid var(--gold);
+  background:radial-gradient(circle at 35% 30%, rgba(197, 163, 107, 0.22), rgba(16, 16, 15, 0.95));
+  color:var(--gold);
+  box-shadow:0 4px 14px rgba(0, 0, 0, 0.45);
+  gap:2px;
+}
+
+.bottom-tab-btn.back-tab-btn .bottom-tab-icon {
+  width:18px;
+  height:18px;
+}
+
+.bottom-tab-btn.back-tab-btn .bottom-tab-icon svg {
+  width:17px;
+  height:17px;
+}
+
+.bottom-tab-btn.back-tab-btn .bottom-tab-label {
+  font-size:9.5px;
+  font-weight:800;
+  color:var(--muted);
 }
 
 .bottom-tab-icon {
@@ -1528,7 +1576,14 @@ html[dir="rtl"] .content-section h2 {
   }
 
   .bottom-tab-label {
-    font-size:10px;
+    font-size:9.5px;
+  }
+
+  .bottom-tab-btn.back-tab-btn {
+    width:46px;
+    height:46px;
+    min-width:46px;
+    min-height:46px;
   }
 
   .more-drawer-sections-grid,
@@ -1617,24 +1672,43 @@ html[dir="rtl"] .content-section h2 {
 
     <p class="hero-kicker">
       <span class="phrinusomyis-spectrum">PHRINUSOMYIS™</span>
-      Organisational Information
+      Official Organisational Policy
     </p>
 
     <h1>
-      Accessibility
-      <span>&amp; Captions</span>
+      Accessibility &amp; Inclusive
+      <span>Participation</span>
     </h1>
 
     <p class="hero-tagline">
-      Accessible media. Greater audience access.
+      Access. Dignity. Participation.
+    </p>
+
+    <div class="hero-meta">
+      <div><strong>DOCUMENT REFERENCE:</strong> AIP/01</div>
+      <div><strong>ISSUING ORGANISATION:</strong> PHRINUSOMYIS™</div>
+      <div><strong>DOCUMENT STATUS:</strong> Official Organisational Policy</div>
+      <div><strong>EFFECTIVE DATE:</strong> 6 December 2026</div>
+    </div>
+
+    <p class="hero-description">
+      Accessibility forms part of the responsible planning, administration and presentation of activities conducted by PHRINUSOMYIS™.
     </p>
 
     <p class="hero-description">
-      Access to information is an essential part of
-      international communication. PHRINUSOMYIS™ considers
-      the different ways audiences experience, understand and
-      engage with organisational information and audiovisual
-      material.
+      The Organisation recognises that individuals may have different mobility, sensory, communication and other access requirements. These requirements shall receive appropriate consideration in the planning and delivery of activities within the Organisation's authority, having regard to individual circumstances, the nature of the activity, safety, operational requirements and applicable law.
+    </p>
+
+    <p class="hero-description">
+      Accessibility extends beyond physical entry. It concerns the ability of individuals to receive information, navigate environments, participate in activities and experience organisational properties with dignity and appropriate consideration.
+    </p>
+
+    <p class="hero-description">
+      PHRINUSOMYIS™ applies these principles across sporting activities, competitions, events, spectator experiences, communications, publications, audiovisual productions and other activities for which the Organisation has relevant responsibility.
+    </p>
+
+    <p class="hero-description">
+      This policy establishes the principles governing the Organisation's approach to accessibility and inclusive participation. Its application shall be determined according to the circumstances of each activity, the authority of the Organisation, the facilities and arrangements available, the responsibilities of other parties and applicable legal requirements.
     </p>
 
     <button
@@ -1642,13 +1716,13 @@ html[dir="rtl"] .content-section h2 {
       type="button"
       data-scroll-target="accessibility-content"
     >
-      Explore Accessibility
+      Explore Policy
     </button>
 
   </div>
 
   <div class="hero-index" aria-hidden="true">
-    A/01
+    AIP/01
   </div>
 
 </header>
@@ -1658,36 +1732,33 @@ html[dir="rtl"] .content-section h2 {
 <section class="app-card app-card-dark" id="overview">
 
   <p class="section-label">
-    Accessibility Overview
+    Policy Overview
   </p>
 
   <h2 class="section-heading">
-    Communication designed around audience access.
+    Access. Dignity. Participation.
   </h2>
 
   <div class="overview-grid">
 
     <div class="overview-item">
-      <span>01 · Communication</span>
+      <span>01 · Principles &amp; Participation</span>
       <p>
-        Clear organisational information and considered
-        presentation.
+        Equal consideration, dignity and responsible accessibility across sporting activities, athletes, officials and events.
       </p>
     </div>
 
     <div class="overview-item">
-      <span>02 · Media</span>
+      <span>02 · Audiovisual &amp; Language Access</span>
       <p>
-        Captions, subtitles and available audiovisual
-        resources.
+        Captions, subtitles, transcripts and multilingual communication across publications, broadcasts and productions.
       </p>
     </div>
 
     <div class="overview-item">
-      <span>03 · Access</span>
+      <span>03 · Venues, Safety &amp; Correspondence</span>
       <p>
-        Language resources and consideration of different
-        viewing needs.
+        Reasonable adjustments, venue coordination, emergency access and official organisational enquiries.
       </p>
     </div>
 
@@ -1703,11 +1774,11 @@ html[dir="rtl"] .content-section h2 {
 >
 
   <p class="section-label">
-    Inside Accessibility &amp; Captions
+    Inside Accessibility &amp; Inclusive Participation
   </p>
 
   <h2 class="section-heading">
-    Explore available information and support.
+    Explore policy sections and enquiries.
   </h2>
 
   <div class="page-navigation">
@@ -1716,39 +1787,71 @@ html[dir="rtl"] .content-section h2 {
       On This Page
     </h3>
 
-    <a href="https://khyvv.phrinusomyis.com/#accessibility">
-      01 · Accessibility Commitment
+    <a href="#sec-01">
+      01 · Organisational Principles
     </a>
 
-    <a href="https://khyvv.phrinusomyis.com/#captions">
-      02 · Closed Captions &amp; Subtitles
+    <a href="#sec-02">
+      02 · Sporting Participation
     </a>
 
-    <a href="https://khyvv.phrinusomyis.com/#languages">
-      03 · Language Access
+    <a href="#sec-03">
+      03 · Competitions and Events
     </a>
 
-    <a href="https://khyvv.phrinusomyis.com/#viewing">
-      04 · Viewing &amp; Display Options
+    <a href="#sec-04">
+      04 · Accessible Spectator Experience
     </a>
 
-    <a href="https://khyvv.phrinusomyis.com/#digital-accessibility">
-      05 · Accessibility of Organisational Information
+    <a href="#sec-05">
+      05 · Communication and Information
     </a>
 
-    <a href="https://khyvv.phrinusomyis.com/#requests">
-      06 · Accessibility Requests &amp; Feedback
+    <a href="#sec-06">
+      06 · Audiovisual Accessibility
     </a>
 
-    <a href="https://khyvv.phrinusomyis.com/#contact">
-      Accessibility Support
+    <a href="#sec-07">
+      07 · International and Language Access
+    </a>
+
+    <a href="#sec-08">
+      08 · Accessibility in Productions and Publications
+    </a>
+
+    <a href="#sec-09">
+      09 · Reasonable Adjustments and Individual Requirements
+    </a>
+
+    <a href="#sec-10">
+      10 · Host Venues and External Partners
+    </a>
+
+    <a href="#sec-11">
+      11 · Safety, Emergency and Operational Access
+    </a>
+
+    <a href="#sec-12">
+      12 · Accessibility Enquiries, Requests and Feedback
+    </a>
+
+    <a href="#sec-13">
+      13 · Administration, Application and Review
+    </a>
+
+    <a href="#final-declaration">
+      Final Declaration
+    </a>
+
+    <a href="#contact">
+      Official Organisational Enquiries
     </a>
 
   </div>
 
 </section>
 
-<!-- MAIN INFORMATION -->
+<!-- SECTIONS 01 TO 05 -->
 
 <article class="app-card" id="commitment-article">
 
@@ -1756,36 +1859,226 @@ html[dir="rtl"] .content-section h2 {
 
 <section
   class="content-section"
-  id="accessibility"
+  id="sec-01"
 >
 
   <span class="section-number">
-    01 · Organisational Standard
+    01 · Organisational Principles
   </span>
 
   <h2>
-    Accessibility Commitment
+    Access, Dignity and Equal Consideration
   </h2>
 
   <p>
-    PHRINUSOMYIS™ recognises accessibility as an important
-    part of how the organisation communicates information
-    and presents its activities to audiences with different
-    communication and viewing needs.
+    PHRINUSOMYIS™ recognises dignity, independence, equal consideration and meaningful access as central principles in its approach to accessibility.
   </p>
 
   <p>
-    Accessibility is considered in the presentation of
-    organisational information, official publications and
-    audiovisual material. This includes attention to readable
-    text, clear navigation, caption availability and
-    compatibility with commonly used viewing devices.
+    The Organisation's approach shall be guided by:
+  </p>
+
+  <ul class="viewing-list">
+    <li>Respect for individual dignity and independence.</li>
+    <li>Equal consideration in access to organisational activities.</li>
+    <li>Recognition of different mobility, sensory and communication requirements.</li>
+    <li>Appropriate consideration of reasonable adjustments.</li>
+    <li>Identification and reduction of avoidable barriers.</li>
+    <li>Clear communication concerning established accessibility arrangements.</li>
+    <li>Responsible consideration of individual accessibility requirements.</li>
+    <li>Compliance with applicable accessibility, equality and non-discrimination requirements.</li>
+  </ul>
+
+  <p>
+    Equal consideration does not require every person, activity or environment to be treated or operated identically. Accessibility measures may differ according to individual circumstances, the nature of the activity, available facilities, safety requirements and the legal and operational conditions governing delivery.
   </p>
 
   <p>
-    The availability of a particular accessibility feature
-    may depend on the content, media format, device or external
-    platform through which it is accessed.
+    PHRINUSOMYIS™ shall administer accessibility matters within its authority in a manner consistent with these principles.
+  </p>
+
+</section>
+
+<!-- 02 -->
+
+<section
+  class="content-section content-section-dark"
+  id="sec-02"
+>
+
+  <span class="section-number">
+    02 · Sporting Participation
+  </span>
+
+  <h2>
+    Athletes, Officials and Sporting Personnel
+  </h2>
+
+  <p>
+    Accessibility considerations extend to athletes, officials and other sporting personnel participating in activities administered by PHRINUSOMYIS™.
+  </p>
+
+  <p>
+    Relevant considerations may include access to sporting and operational areas, movement within designated facilities, communication, supporting personnel, equipment requirements and reasonable adjustments directly related to participation.
+  </p>
+
+  <p>
+    The Organisation recognises that sporting activities may involve distinct physical, sensory, functional, technical and safety requirements.
+  </p>
+
+  <p>
+    Participation remains governed by the rules applicable to the relevant sporting property or competition, including eligibility provisions, technical regulations, competition requirements and safety standards.
+  </p>
+
+  <p>
+    Where an accessibility requirement affects participation, the matter shall be considered in accordance with the circumstances concerned, the applicable sporting rules, the Organisation's authority and applicable law.
+  </p>
+
+  <p>
+    Accessibility shall be administered consistently with legitimate competition, technical and safety requirements and shall not, by itself, alter sporting eligibility or the rules governing a competition.
+  </p>
+
+</section>
+
+<!-- 03 -->
+
+<section
+  class="content-section"
+  id="sec-03"
+>
+
+  <span class="section-number">
+    03 · Competitions and Events
+  </span>
+
+  <h2>
+    Accessibility in Event Planning and Operations
+  </h2>
+
+  <p>
+    Accessibility shall be considered in the planning and administration of competitions, flagship events and other organised activities for which PHRINUSOMYIS™ holds relevant responsibility.
+  </p>
+
+  <p>
+    Depending on the nature and location of an activity, event planning may address:
+  </p>
+
+  <ul class="viewing-list">
+    <li>Routes to and through designated event areas.</li>
+    <li>Entrances and access points.</li>
+    <li>Movement within event facilities.</li>
+    <li>Accessible sanitary facilities.</li>
+    <li>Directional information and signage.</li>
+    <li>Communication of confirmed accessibility arrangements.</li>
+    <li>Assistance procedures within the authority of the organiser.</li>
+    <li>Coordination with venues and service providers responsible for accessible facilities.</li>
+  </ul>
+
+  <p>
+    The accessibility arrangements for an event shall reflect the venue, physical infrastructure, event design, safety requirements, local conditions and responsibilities of the parties involved.
+  </p>
+
+  <p>
+    Where PHRINUSOMYIS™ does not own or operate a venue, facilities and services under the control of the venue remain subject to the responsibilities of the relevant operator as established by law, contract or other governing arrangements.
+  </p>
+
+  <p>
+    Confirmed event-specific accessibility information should be communicated through the appropriate official event channels before attendance wherever practicable.
+  </p>
+
+</section>
+
+<!-- 04 -->
+
+<section
+  class="content-section content-section-gold"
+  id="sec-04"
+>
+
+  <span class="section-number">
+    04 · Accessible Spectator Experience
+  </span>
+
+  <h2>
+    Attendance, Viewing and Engagement
+  </h2>
+
+  <p>
+    PHRINUSOMYIS™ recognises that spectators may have different requirements when attending, navigating and experiencing a competition or organised event.
+  </p>
+
+  <p>
+    Depending on the event and venue, spectator accessibility arrangements may include:
+  </p>
+
+  <ul class="viewing-list">
+    <li>Wheelchair-accessible spectator positions.</li>
+    <li>Seating with reduced physical access barriers.</li>
+    <li>Companion or support arrangements.</li>
+    <li>Accessible routes connecting entrances, seating and essential facilities.</li>
+    <li>Appropriate viewing arrangements.</li>
+    <li>Assistance arrangements.</li>
+    <li>Consideration of sensory access requirements.</li>
+    <li>Accessible information concerning attendance and venue arrangements.</li>
+  </ul>
+
+  <p>
+    The specific facilities, ticketing arrangements, eligibility requirements and support provisions available at an event shall be determined by the arrangements established for that event and venue.
+  </p>
+
+  <p>
+    Accessibility information should identify confirmed facilities and applicable conditions with sufficient clarity to support informed attendance.
+  </p>
+
+  <p>
+    No facility, service or accommodation shall be represented as available unless its provision has been established or confirmed by the responsible party.
+  </p>
+
+</section>
+
+<!-- 05 -->
+
+<section
+  class="content-section"
+  id="sec-05"
+>
+
+  <span class="section-number">
+    05 · Communication and Information
+  </span>
+
+  <h2>
+    Accessible Organisational Communication
+  </h2>
+
+  <p>
+    PHRINUSOMYIS™ recognises accessible communication as an important part of enabling people to understand and engage with its activities.
+  </p>
+
+  <p>
+    Organisational communication may include official publications, announcements, competition materials, event information, safety information, audiovisual productions and other authorised communications.
+  </p>
+
+  <p>
+    The Organisation shall give appropriate consideration to:
+  </p>
+
+  <ul class="viewing-list">
+    <li>Clear and understandable written information.</li>
+    <li>Consistent presentation of essential information.</li>
+    <li>Accessible presentation of important announcements.</li>
+    <li>Alternative formats where appropriate and available.</li>
+    <li>Appropriate terminology.</li>
+    <li>Different communication requirements among intended audiences.</li>
+    <li>Accurate description of established accessibility arrangements.</li>
+  </ul>
+
+  <p>
+    Information concerning an activity shall distinguish, where necessary, between confirmed provisions, arrangements subject to specific conditions or availability, and facilities that are not provided.
+  </p>
+
+  <p>
+    PHRINUSOMYIS™ shall seek to ensure that official information concerning accessibility accurately reflects the arrangements established for the relevant activity.
   </p>
 
 </section>
@@ -1874,31 +2167,31 @@ html[dir="rtl"] .content-section h2 {
 
 </section>
 
-<!-- REMAINING INFORMATION -->
+<!-- SECTIONS 06 TO 13 & FINAL DECLARATION -->
 
 <article class="app-card" id="details-article">
 
-<!-- 02 -->
+<!-- 06 -->
 
 <section
   class="content-section content-section-dark"
-  id="captions"
+  id="sec-06"
 >
 
   <span class="section-number">
-    02 · Audiovisual Information
+    06 · Audiovisual Accessibility
   </span>
 
   <h2>
-    Closed Captions &amp; Subtitles
+    Captions, Subtitles, Transcripts and Related Access
   </h2>
 
   <p>
-    Captions and subtitles provide a text-based representation
-    of spoken content in audiovisual material. Depending on
-    the format, captions may also identify speakers and
-    describe relevant non-speech sounds, including music and
-    sound effects.
+    PHRINUSOMYIS™ recognises the importance of accessible presentation in audiovisual and audio communications.
+  </p>
+
+  <p>
+    According to the nature of the production, intended audience, distribution arrangements and available resources, accessibility measures may include captions, subtitles, transcripts, translation and other suitable means of presenting spoken or relevant audio information.
   </p>
 
   <div class="spec-grid">
@@ -1906,12 +2199,11 @@ html[dir="rtl"] .content-section h2 {
     <div class="spec-box">
 
       <h3>
-        Closed Captions
+        Captions
       </h3>
 
       <p>
-        Text that can be switched on or off when the media
-        player or platform supports caption controls.
+        Captions provide a written representation of dialogue and may also identify speakers and relevant non-speech sounds, including music and sound effects.
       </p>
 
     </div>
@@ -1923,22 +2215,7 @@ html[dir="rtl"] .content-section h2 {
       </h3>
 
       <p>
-        On-screen text presenting spoken dialogue, including
-        translated dialogue where a translation is available.
-      </p>
-
-    </div>
-
-    <div class="spec-box">
-
-      <h3>
-        Descriptive Captions
-      </h3>
-
-      <p>
-        Captions that can include relevant sound effects,
-        music cues and speaker identification in addition
-        to dialogue.
+        Subtitles present spoken dialogue in written form. They may include translated dialogue where an appropriate translation is available.
       </p>
 
     </div>
@@ -1950,9 +2227,19 @@ html[dir="rtl"] .content-section h2 {
       </h3>
 
       <p>
-        Written versions of spoken content that may be
-        provided where suitable for the particular audio
-        or video material.
+        Transcripts provide a written version of spoken material and may be made available for suitable audio or audiovisual productions.
+      </p>
+
+    </div>
+
+    <div class="spec-box">
+
+      <h3>
+        Language Availability
+      </h3>
+
+      <p>
+        The accessibility features available for an individual production shall be determined by the production and distribution arrangements applicable to that material.
       </p>
 
     </div>
@@ -1962,166 +2249,361 @@ html[dir="rtl"] .content-section h2 {
   <div class="notice">
 
     <h3>
-      Media Availability
+      Third-Party Distribution &amp; Availability
     </h3>
 
     <p>
-      Caption and subtitle availability varies by individual
-      media item. Where caption files or subtitle tracks are
-      provided, viewers can use the controls available in
-      the relevant media player.
+      Where content is distributed through an independent broadcaster, media platform, production partner or other third-party service, accessibility features controlled by that provider remain subject to its facilities, technical capabilities and responsibilities. Information concerning available accessibility features should accurately reflect what has been established for the relevant production.
     </p>
 
   </div>
 
 </section>
 
-<!-- 03 -->
+<!-- 07 -->
 
 <section
   class="content-section"
-  id="languages"
+  id="sec-07"
 >
 
   <span class="section-number">
-    03 · International Communication
+    07 · International and Language Access
   </span>
 
   <h2>
-    Language Access
+    Communication Across Language Communities
   </h2>
 
   <p>
-    PHRINUSOMYIS™ recognises the importance of language accessibility in international sports administration and communication. Its multilingual framework supports access to organisational information across different language communities, with language resources made available according to the requirements of each service and publication.
+    PHRINUSOMYIS™ operates with an international outlook and recognises that its audiences may engage with organisational activities through different languages and communication environments.
+  </p>
+
+  <p>
+    Where relevant to an activity, the Organisation may provide or arrange translated information, multilingual materials, subtitles, interpretation or other language-support measures.
+  </p>
+
+  <p>
+    Language availability shall be determined according to the activity concerned, the intended audience, the nature and importance of the information and the translation or interpretation arrangements established for that activity.
+  </p>
+
+  <p>
+    A translation, subtitle track, multilingual publication or interpretation service shall be represented as available only where it has been provided or confirmed.
+  </p>
+
+  <p>
+    Where translated material concerns official competition rules, legal information, safety instructions or another governing document, the authoritative version shall be identified or determined according to the applicable official arrangement.
   </p>
 
 </section>
 
-<!-- 04 -->
+<!-- 08 -->
 
 <section
   class="content-section content-section-dark"
-  id="viewing"
+  id="sec-08"
 >
 
   <span class="section-number">
-    04 · Media Controls
+    08 · Accessibility in Productions and Publications
   </span>
 
   <h2>
-    Viewing &amp; Display Options
+    Creative and Editorial Consideration
   </h2>
 
   <p>
-    Where supported by the media player or viewing platform,
-    users may be able to adjust caption settings to suit
-    their preferences.
+    Accessibility shall be considered, as appropriate to the format and intended use, in the development and presentation of PHRINUSOMYIS™ publications, films, documentaries, programmes, recordings and other creative works.
+  </p>
+
+  <p>
+    Relevant considerations may include:
   </p>
 
   <ul class="viewing-list">
-    <li>Turn captions or subtitles on or off.</li>
-    <li>Select an available subtitle language.</li>
-    <li>Adjust caption text size or appearance where supported.</li>
-    <li>Use device-level accessibility and display settings.</li>
-    <li>Access transcripts where they are provided.</li>
+    <li>Caption and subtitle provision.</li>
+    <li>Readable presentation of essential information.</li>
+    <li>Appropriate treatment of relevant visual and audio information.</li>
+    <li>Alternative textual information where suitable.</li>
+    <li>Accessibility considerations during production and editorial planning.</li>
+    <li>Accurate communication of available accessibility features.</li>
   </ul>
 
   <p>
-    These controls are provided by the relevant player,
-    browser or device. Their availability may differ across
-    platforms.
+    The measures appropriate to an individual work shall reflect its format, purpose, audience, production requirements and method of distribution.
+  </p>
+
+  <p>
+    Where a production or publication involves independent broadcasters, publishers, distributors, production companies or other rights holders, accessibility responsibilities shall be determined according to the authority of the parties, applicable agreements and governing requirements.
   </p>
 
 </section>
 
-<!-- 05 -->
+<!-- 09 -->
 
 <section
   class="content-section"
-  id="digital-accessibility"
+  id="sec-09"
 >
 
   <span class="section-number">
-    05 · Digital Information
+    09 · Reasonable Adjustments and Individual Requirements
   </span>
 
   <h2>
-    Accessibility of Organisational Information
+    Individual Consideration
   </h2>
 
   <p>
-    PHRINUSOMYIS™ considers the accessibility of its published
-    information through clear content structure, readable text,
-    descriptive image text, accessible navigation and
-    consideration of different screen sizes.
+    PHRINUSOMYIS™ recognises that general accessibility arrangements may not address the circumstances of every individual.
   </p>
 
   <p>
-    Some features or third-party services may not provide the
-    same experience across every browser, assistive technology
-    or device. The organisation welcomes reports identifying
-    barriers that prevent audiences from accessing information
-    or using supported features.
+    Requests for reasonable adjustments relating to an activity within the Organisation's responsibility shall be considered according to the circumstances concerned, the nature of the request, available facilities, operational requirements, safety considerations and applicable law.
   </p>
 
   <p>
-    If you encounter a difficulty, contact the accessibility
-    address below and identify the relevant page, feature or
-    media. Where possible, include the device and browser being
-    used so the issue can be reviewed.
+    A request may concern sporting participation, event attendance, communication, physical access or another matter directly connected with an organisational activity.
+  </p>
+
+  <p>
+    Consideration of an individual request shall take account of both the requirement identified and the authority of PHRINUSOMYIS™ over the activity, facility, service or arrangement concerned.
+  </p>
+
+  <p>
+    Where responsibility rests with a venue operator, broadcaster, ticketing provider, event partner or other independent party, the matter may need to be directed to the party responsible.
+  </p>
+
+  <p>
+    Submission of a request does not, by itself, establish entitlement to a particular arrangement or confirm that the requested measure can be provided. Each request shall be considered according to the applicable circumstances and requirements.
   </p>
 
 </section>
 
-<!-- 06 -->
+<!-- 10 -->
 
 <section
   class="content-section content-section-gold"
-  id="requests"
+  id="sec-10"
 >
 
   <span class="section-number">
-    06 · Audience Correspondence
+    10 · Host Venues and External Partners
   </span>
 
   <h2>
-    Accessibility Requests &amp; Feedback
+    Responsibility and Coordination
   </h2>
 
   <p>
-    Audiences may contact PHRINUSOMYIS™ to report an
-    accessibility issue, request information about available
-    captions or subtitles, or provide feedback about the
-    accessibility of an organisational information or media
-    experience.
+    PHRINUSOMYIS™ recognises that the accessibility of an organisational activity may depend in part on facilities, services and operational arrangements controlled by independent parties.
   </p>
 
   <p>
-    When submitting a request, include the relevant page
-    address or media title and a brief description of the
-    difficulty encountered. Do not include sensitive personal
-    information unless it is necessary for the request.
+    These parties may include host venues, stadium operators, event contractors, transport providers, broadcasters, ticketing providers, production partners and other service providers.
   </p>
 
-  <div class="notice">
+  <p>
+    Each party remains responsible for accessibility matters falling within its authority and for obligations imposed upon it by applicable law, contract or other governing arrangements.
+  </p>
 
-    <h3>
-      Accessibility Support
-    </h3>
+  <p>
+    PHRINUSOMYIS™ shall address accessibility matters falling within its own authority and, where appropriate, coordinate with relevant parties concerning arrangements affecting the delivery of an organisational activity.
+  </p>
 
-    <p>
-      Accessibility enquiries can be sent to the organisation's
-      designated contact address. Requests will be reviewed and
-      addressed where reasonably possible.
-    </p>
+  <p>
+    The involvement of PHRINUSOMYIS™ in an activity does not transfer to the Organisation the independent legal or operational responsibilities of a venue, provider, partner or other third party.
+  </p>
 
-  </div>
+  <p>
+    Equally, the involvement of an external party does not remove responsibilities that properly remain with PHRINUSOMYIS™.
+  </p>
+
+</section>
+
+<!-- 11 -->
+
+<section
+  class="content-section"
+  id="sec-11"
+>
+
+  <span class="section-number">
+    11 · Safety, Emergency and Operational Access
+  </span>
+
+  <h2>
+    Safe and Appropriate Arrangements
+  </h2>
+
+  <p>
+    Accessibility and safety shall be considered together in the planning and administration of organisational activities.
+  </p>
+
+  <p>
+    According to the activity concerned, planning may address:
+  </p>
+
+  <ul class="viewing-list">
+    <li>Accessible emergency information.</li>
+    <li>Emergency routes and evacuation arrangements.</li>
+    <li>Movement through designated areas.</li>
+    <li>Assistance procedures.</li>
+    <li>Clear emergency announcements.</li>
+    <li>Venue-specific requirements.</li>
+    <li>Coordination with responsible venue, safety and emergency personnel.</li>
+  </ul>
+
+  <p>
+    Safety arrangements shall be determined by the nature and location of the activity, applicable requirements, responsible authorities and operational arrangements in force.
+  </p>
+
+  <p>
+    Accessibility measures shall be implemented consistently with legitimate safety requirements.
+  </p>
+
+  <p>
+    No emergency or accessibility arrangement shall be represented as available unless its provision has been established or confirmed by the party responsible for it.
+  </p>
+
+</section>
+
+<!-- 12 -->
+
+<section
+  class="content-section content-section-dark"
+  id="sec-12"
+>
+
+  <span class="section-number">
+    12 · Accessibility Enquiries, Requests and Feedback
+  </span>
+
+  <h2>
+    Organisational Correspondence
+  </h2>
+
+  <p>
+    Accessibility-related enquiries, requests and feedback concerning activities within the responsibility of <strong>PHRINUSOMYIS™</strong> may be directed to the Organisation through its official correspondence channels.
+  </p>
+
+  <p>
+    Correspondence may concern:
+  </p>
+
+  <ul class="viewing-list">
+    <li>Confirmed accessibility arrangements.</li>
+    <li>Event and spectator access.</li>
+    <li>Participation requirements.</li>
+    <li>Captions, subtitles and language resources.</li>
+    <li>Reasonable adjustments.</li>
+    <li>Barriers affecting access or participation.</li>
+    <li>Accessibility arrangements associated with an organisational activity.</li>
+  </ul>
+
+  <p>
+    Correspondence should identify the competition, event, production, publication or other activity concerned and provide sufficient information for the matter to be understood and directed appropriately.
+  </p>
+
+  <p>
+    Where a matter falls within the responsibility of a venue, service provider, broadcaster, platform or other independent party, PHRINUSOMYIS™ may identify or direct the matter to the appropriate responsible party where practicable.
+  </p>
+
+  <p>
+    The Organisation shall consider matters within its authority according to their circumstances, applicable arrangements and legal requirements.
+  </p>
+
+  <p>
+    Feedback concerning accessibility may also inform the Organisation's review of future policies, planning and operational arrangements.
+  </p>
+
+</section>
+
+<!-- 13 -->
+
+<section
+  class="content-section"
+  id="sec-13"
+>
+
+  <span class="section-number">
+    13 · Administration, Application and Review
+  </span>
+
+  <h2>
+    Organisational Responsibility
+  </h2>
+
+  <p>
+    This policy establishes the general institutional position of PHRINUSOMYIS™ concerning accessibility and inclusive participation across its organisational activities.
+  </p>
+
+  <p>
+    Its implementation may be supported by competition regulations, event-specific accessibility arrangements, operational procedures, venue requirements, production agreements and other governing documents.
+  </p>
+
+  <p>
+    Individual activities may require separate or additional accessibility provisions according to their nature, location, scale, facilities, audience and operational requirements.
+  </p>
+
+  <p>
+    Where a specific regulation, agreement or legally controlling instrument establishes particular accessibility responsibilities or requirements, that instrument shall govern the relevant matter.
+  </p>
+
+  <p>
+    PHRINUSOMYIS™ may review, revise or replace this policy as its activities, operations, responsibilities and applicable requirements develop.
+  </p>
+
+  <p>
+    Amendments shall take effect in accordance with the effective date established for the revised policy and any applicable legal requirements.
+  </p>
+
+  <p>
+    The official version in force constitutes the Organisation's current published position on the matters addressed by this policy.
+  </p>
+
+</section>
+
+<!-- FINAL DECLARATION -->
+
+<section
+  class="content-section content-section-gold"
+  id="final-declaration"
+>
+
+  <span class="section-number">
+    Final Declaration
+  </span>
+
+  <h2>
+    Access. Dignity. Equal Consideration. Sporting Participation. Inclusive Events. Responsible Communication.
+  </h2>
+
+  <p>
+    PHRINUSOMYIS™ regards accessibility as an <strong>integral consideration</strong> in the planning, administration and presentation of its sporting, institutional, creative and commercial activities.
+  </p>
+
+  <p>
+    Accessibility extends beyond physical entry. It concerns the ability of individuals to receive information, navigate environments, participate in activities and experience organisational properties with dignity and appropriate consideration.
+  </p>
+
+  <p>
+    The Organisation's approach is guided by respect for individual dignity and independence, recognition of different access requirements, responsible consideration of reasonable adjustments and the reduction of avoidable barriers within its authority.
+  </p>
+
+  <p>
+    Accessibility arrangements shall be administered according to the nature and circumstances of each activity, the responsibilities of the parties involved, applicable safety and operational requirements and governing law.
+  </p>
+
+  <p>
+    PHRINUSOMYIS™ shall continue to consider accessibility as its activities, events, productions and organisational responsibilities develop.
+  </p>
 
 </section>
 
 </article>
 
-<!-- CONTACT -->
+<!-- OFFICIAL ORGANISATIONAL ENQUIRIES -->
 
 <section
   class="app-card contact-card"
@@ -2129,25 +2611,21 @@ html[dir="rtl"] .content-section h2 {
 >
 
   <span class="section-label">
-    <span class="phrinusomyis-spectrum">PHRINUSOMYIS™</span>
-    Audience Support
+    OFFICIAL ORGANISATIONAL ENQUIRIES
   </span>
 
   <h2>
-    Accessibility Support
+    Accessibility and Inclusive Participation
   </h2>
 
   <p>
-    For accessibility enquiries, caption and subtitle
-    questions, or to report a difficulty accessing
-    organisational information or supported media, contact
-    PHRINUSOMYIS™.
+    Matters concerning accessibility arrangements, inclusive participation, event access, spectator requirements, reasonable adjustments, captions, subtitles, language resources and other accessibility matters may be directed to PHRINUSOMYIS™ through its official organisational correspondence channels.
   </p>
 
   <a
     class="app-button"
-    href="mailto:access@phrinusomyis.com?subject=Accessibility%20Support"
-    aria-label="Send an accessibility support enquiry"
+    href="mailto:info@phrinusomyis.com?subject=Accessibility%20and%20Inclusive%20Participation"
+    aria-label="Send an official organisational enquiry regarding Accessibility and Inclusive Participation"
   >
 
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -2155,7 +2633,7 @@ html[dir="rtl"] .content-section h2 {
       <path d="m3 6 9 7 9-7"></path>
     </svg>
 
-    Send Accessibility Enquiry
+    Official Organisational Enquiries
 
   </a>
 
@@ -2170,17 +2648,11 @@ html[dir="rtl"] .content-section h2 {
   </p>
 
   <h2 class="section-heading">
-    Accessible communication across a global organisation.
+    PHRINUSOMYIS™
   </h2>
 
-  <p>
-    Clear information, considered presentation and accessible
-    media support help more people engage with organisational
-    information across different devices and environments.
-  </p>
-
   <span class="app-motto">
-    Commanding the World Stage™
+    COMMANDING THE WORLD STAGE™
   </span>
 
 </section>
@@ -2201,32 +2673,64 @@ html[dir="rtl"] .content-section h2 {
         <span>Overview</span>
         <span class="more-section-chevron">›</span>
       </button>
-      <button type="button" class="more-section-btn" data-drawer-target="accessibility">
-        <span>01 · Commitment</span>
+      <button type="button" class="more-section-btn" data-drawer-target="sec-01">
+        <span>01 · Principles</span>
         <span class="more-section-chevron">›</span>
       </button>
-      <button type="button" class="more-section-btn" data-drawer-target="captions">
-        <span>02 · Captions</span>
+      <button type="button" class="more-section-btn" data-drawer-target="sec-02">
+        <span>02 · Sporting</span>
         <span class="more-section-chevron">›</span>
       </button>
-      <button type="button" class="more-section-btn" data-drawer-target="languages">
-        <span>03 · Languages</span>
+      <button type="button" class="more-section-btn" data-drawer-target="sec-03">
+        <span>03 · Competitions</span>
         <span class="more-section-chevron">›</span>
       </button>
-      <button type="button" class="more-section-btn" data-drawer-target="viewing">
-        <span>04 · Viewing</span>
+      <button type="button" class="more-section-btn" data-drawer-target="sec-04">
+        <span>04 · Spectators</span>
         <span class="more-section-chevron">›</span>
       </button>
-      <button type="button" class="more-section-btn" data-drawer-target="digital-accessibility">
-        <span>05 · Digital Info</span>
+      <button type="button" class="more-section-btn" data-drawer-target="sec-05">
+        <span>05 · Communication</span>
         <span class="more-section-chevron">›</span>
       </button>
-      <button type="button" class="more-section-btn" data-drawer-target="requests">
-        <span>06 · Feedback</span>
+      <button type="button" class="more-section-btn" data-drawer-target="sec-06">
+        <span>06 · Audiovisual</span>
+        <span class="more-section-chevron">›</span>
+      </button>
+      <button type="button" class="more-section-btn" data-drawer-target="sec-07">
+        <span>07 · Languages</span>
+        <span class="more-section-chevron">›</span>
+      </button>
+      <button type="button" class="more-section-btn" data-drawer-target="sec-08">
+        <span>08 · Productions</span>
+        <span class="more-section-chevron">›</span>
+      </button>
+      <button type="button" class="more-section-btn" data-drawer-target="sec-09">
+        <span>09 · Adjustments</span>
+        <span class="more-section-chevron">›</span>
+      </button>
+      <button type="button" class="more-section-btn" data-drawer-target="sec-10">
+        <span>10 · Host Venues</span>
+        <span class="more-section-chevron">›</span>
+      </button>
+      <button type="button" class="more-section-btn" data-drawer-target="sec-11">
+        <span>11 · Safety</span>
+        <span class="more-section-chevron">›</span>
+      </button>
+      <button type="button" class="more-section-btn" data-drawer-target="sec-12">
+        <span>12 · Enquiries</span>
+        <span class="more-section-chevron">›</span>
+      </button>
+      <button type="button" class="more-section-btn" data-drawer-target="sec-13">
+        <span>13 · Administration</span>
+        <span class="more-section-chevron">›</span>
+      </button>
+      <button type="button" class="more-section-btn" data-drawer-target="final-declaration">
+        <span>Final Declaration</span>
         <span class="more-section-chevron">›</span>
       </button>
       <button type="button" class="more-section-btn" data-drawer-target="contact">
-        <span>Support</span>
+        <span>Official Enquiries</span>
         <span class="more-section-chevron">›</span>
       </button>
     </div>
@@ -2249,34 +2753,34 @@ html[dir="rtl"] .content-section h2 {
       <span class="bottom-tab-label">Home</span>
     </button>
 
-    <button type="button" class="bottom-tab-btn" data-tab-target="accessibility" aria-label="Commitment">
+    <button type="button" class="bottom-tab-btn" data-tab-target="sec-01" aria-label="Principles">
       <span class="bottom-tab-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24">
           <path d="M12 3 4 6.5V12c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V6.5L12 3Z"/>
           <path d="m9.5 12 1.8 1.8 3.4-3.6"/>
         </svg>
       </span>
-      <span class="bottom-tab-label">Commitment</span>
+      <span class="bottom-tab-label">Principles</span>
     </button>
 
-    <button type="button" class="bottom-tab-btn" data-tab-target="captions" aria-label="Captions">
+    <button type="button" class="bottom-tab-btn" data-tab-target="sec-06" aria-label="Audiovisual">
       <span class="bottom-tab-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24">
           <rect x="3" y="5" width="18" height="14" rx="2"/>
           <path d="M7 13h4M13 13h4M7 16h10"/>
         </svg>
       </span>
-      <span class="bottom-tab-label">Captions</span>
+      <span class="bottom-tab-label">Audiovisual</span>
     </button>
 
-    <button type="button" class="bottom-tab-btn" data-tab-target="contact" aria-label="Support">
+    <button type="button" class="bottom-tab-btn" data-tab-target="contact" aria-label="Enquiries">
       <span class="bottom-tab-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24">
           <rect x="2.5" y="4.5" width="19" height="15" rx="2"/>
           <path d="m3 6 9 7 9-7"/>
         </svg>
       </span>
-      <span class="bottom-tab-label">Support</span>
+      <span class="bottom-tab-label">Enquiries</span>
     </button>
 
     <button type="button" class="bottom-tab-btn" id="moreTabBtn" data-tab-more="true" aria-label="More" aria-expanded="false">
@@ -2288,6 +2792,16 @@ html[dir="rtl"] .content-section h2 {
         </svg>
       </span>
       <span class="bottom-tab-label" id="moreTabLabel">More</span>
+    </button>
+
+    <button type="button" class="bottom-tab-btn back-tab-btn" id="backTabBtn" aria-label="Back">
+      <span class="bottom-tab-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M19 12H5"/>
+          <path d="m12 19-7-7 7-7"/>
+        </svg>
+      </span>
+      <span class="bottom-tab-label">Back</span>
     </button>
 
   </div>
@@ -2387,10 +2901,22 @@ html[dir="rtl"] .content-section h2 {
   (function initBottomTapMenu() {
     const tabButtons = Array.from(document.querySelectorAll(".bottom-tab-btn[data-tab-target]"));
     const moreBtn = document.getElementById("moreTabBtn");
+    const backBtn = document.getElementById("backTabBtn");
     const backdrop = document.getElementById("moreDrawerBackdrop");
     const drawer = document.getElementById("moreDrawerSheet");
     const closeBtn = document.getElementById("closeMoreDrawer");
     const gridEl = document.getElementById("languageMenuGrid");
+
+    if (backBtn) {
+      backBtn.addEventListener("click", function () {
+        closeMoreDrawer();
+        if (window.history.length > 1) {
+          window.history.back();
+        } else {
+          window.location.href = "https://www.phrinusomyis.com/";
+        }
+      });
+    }
 
     if (gridEl && !gridEl.children.length) {
       TWENTY_ONE_LANGUAGES.forEach(function (lang) {
@@ -2518,7 +3044,7 @@ html[dir="rtl"] .content-section h2 {
       }
     });
 
-    const trackedSections = ["home", "accessibility", "captions", "contact"];
+    const trackedSections = ["home", "sec-01", "sec-06", "contact"];
     if ("IntersectionObserver" in window) {
       const tabObserver = new IntersectionObserver(function (entries) {
         if (drawer && drawer.classList.contains("is-open")) return;
