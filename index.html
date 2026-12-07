@@ -22,6 +22,7 @@
   --surface-soft: #302e28;
   --ivory: #f2eee5;
   --gold: #c5a36b;
+  --gold-bright: #ffd782;
   --bronze: #a9824d;
   --muted: #bcb5a9;
   --line: rgba(197,163,107,.24);
@@ -805,6 +806,40 @@ img {
   transform: none;
 }
 
+/* PERFUME BOX: SHORTENED MOBILE HEIGHT, FULL UNCROPPED IMAGE, ZERO SIDE BLACK SPACE */
+#perfume .media-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 12px;
+  background: var(--background);
+}
+
+#perfume .slideshow-panel {
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: transparent;
+  overflow: hidden;
+}
+
+#perfume .slideshow-panel img.is-active {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  object-position: center;
+  background: transparent;
+}
+
+#perfume .app-caption {
+  width: 100%;
+}
+
 /* MAGAZINE CAPTIONS */
 .magazine-caption {
   min-height: 104px;
@@ -905,22 +940,28 @@ img {
   max-width: var(--content-width);
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   align-items: stretch;
   gap: 4px;
   padding: 6px 8px;
 }
 
+.bottom-tab-inner.is-back-hidden {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
 .bottom-tab-btn {
   position: relative;
   min-width: 0;
+  width: 100%;
+  height: 54px;
   min-height: 54px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  padding: 6px 4px;
+  gap: 3px;
+  padding: 6px 3px;
   border: 1px solid transparent;
   border-radius: 13px;
   background: transparent;
@@ -940,9 +981,41 @@ img {
   color: var(--gold);
 }
 
+/* Integrated Back tab: identical geometry to all other tabs, zero extra box/circle */
+.bottom-tab-btn[data-tab-back="true"] {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--gold-bright);
+}
+
+.bottom-tab-btn[data-tab-back="true"]:active {
+  background: rgba(197, 163, 107, 0.16);
+}
+
+.bottom-tab-btn[data-tab-back="true"] .bottom-tab-label {
+  color: var(--gold-bright);
+  font-size: 11.5px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  text-shadow: 0 0 8px rgba(0, 0, 0, 0.95), 0 0 10px rgba(255, 215, 130, 0.55);
+}
+
+.bottom-tab-btn[data-tab-back="true"].is-disabled,
+.bottom-tab-btn[data-tab-back="true"]:disabled {
+  opacity: 0.38;
+  cursor: default;
+  pointer-events: none;
+}
+
+.bottom-tab-btn[data-tab-back="true"].is-hidden {
+  display: none;
+}
+
 .bottom-tab-icon {
   width: 21px;
   height: 21px;
+  flex: 0 0 21px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1863,33 +1936,33 @@ html[dir="rtl"] .more-drawer-item {
     and press communications from <span class="phrinusomyis-spectrum">PHRINUSOMYIS™</span>.
   </p>
 
-  <a href="https://www.phrinusomyis.com/news/" class="app-button" data-app-link="internal">
+  <a href="https://khyvv.phrinusomyis.com/news" class="app-button" data-app-link="internal">
     Enter News
   </a>
 
   <div class="app-rail" data-app-rail>
 
-    <a class="app-slide" href="https://www.phrinusomyis.com/news/" data-app-link="internal">
+    <a class="app-slide" href="https://khyvv.phrinusomyis.com/news" data-app-link="internal">
       <img src="https://www.phrinusomyis.com/PHRINUSOMYIS-NEWSWIRE01.jpg" alt="News announcements" loading="lazy" decoding="async">
       <div class="app-caption">Announcements</div>
     </a>
 
-    <a class="app-slide" href="https://www.phrinusomyis.com/news/" data-app-link="internal">
+    <a class="app-slide" href="https://khyvv.phrinusomyis.com/news" data-app-link="internal">
       <img src="https://www.phrinusomyis.com/PHRINUSOMYIS-NEWSWIRE02.jpg" alt="News statements" loading="lazy" decoding="async">
       <div class="app-caption">Statements</div>
     </a>
 
-    <a class="app-slide" href="https://www.phrinusomyis.com/news/" data-app-link="internal">
+    <a class="app-slide" href="https://khyvv.phrinusomyis.com/news" data-app-link="internal">
       <img src="https://www.phrinusomyis.com/PHRINUSOMYIS-NEWSWIRE03.jpg" alt="Press releases" loading="lazy" decoding="async">
       <div class="app-caption">Press Releases</div>
     </a>
 
-    <a class="app-slide" href="https://www.phrinusomyis.com/news/" data-app-link="internal">
+    <a class="app-slide" href="https://khyvv.phrinusomyis.com/news" data-app-link="internal">
       <img src="https://www.phrinusomyis.com/PHRINUSOMYIS-NEWSWIRE04.jpg" alt="News updates" loading="lazy" decoding="async">
       <div class="app-caption">Updates</div>
     </a>
 
-    <a class="app-slide" href="https://www.phrinusomyis.com/news/" data-app-link="internal">
+    <a class="app-slide" href="https://khyvv.phrinusomyis.com/news" data-app-link="internal">
       <img src="https://www.phrinusomyis.com/PHRINUSOMYIS-NEWSWIRE05.jpg" alt="News communiqués" loading="lazy" decoding="async">
       <div class="app-caption">Communiqués</div>
     </a>
@@ -2128,7 +2201,7 @@ html[dir="rtl"] .more-drawer-item {
 
 <!-- MOBILE BOTTOM TAP NAVIGATION BAR -->
 <nav class="bottom-tab-bar" aria-label="Mobile app navigation">
-  <div class="bottom-tab-inner">
+  <div class="bottom-tab-inner" id="bottomTabInner">
 
     <button type="button" class="bottom-tab-btn is-active" data-tab-target="home" aria-label="Home">
       <span class="bottom-tab-icon" aria-hidden="true">
@@ -2179,6 +2252,15 @@ html[dir="rtl"] .more-drawer-item {
       <span class="bottom-tab-label" id="moreTabLabel">More</span>
     </button>
 
+    <button type="button" class="bottom-tab-btn" id="backTabBtn" data-tab-back="true" aria-label="Back">
+      <span class="bottom-tab-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M15 18l-6-6 6-6"/>
+        </svg>
+      </span>
+      <span class="bottom-tab-label">Back</span>
+    </button>
+
   </div>
 </nav>
 
@@ -2222,10 +2304,32 @@ html[dir="rtl"] .more-drawer-item {
     }
   }
 
+  function setBackButtonDisabled(disabled) {
+    const backBtn = document.getElementById("backTabBtn");
+    if (!backBtn) return;
+    const isDisabled = Boolean(disabled);
+    backBtn.disabled = isDisabled;
+    backBtn.classList.toggle("is-disabled", isDisabled);
+    backBtn.setAttribute("aria-disabled", isDisabled ? "true" : "false");
+  }
+
+  function setBackButtonVisible(visible) {
+    const backBtn = document.getElementById("backTabBtn");
+    const inner = document.getElementById("bottomTabInner");
+    if (!backBtn) return;
+    const isVisible = Boolean(visible);
+    backBtn.classList.toggle("is-hidden", !isVisible);
+    if (inner) {
+      inner.classList.toggle("is-back-hidden", !isVisible);
+    }
+  }
+
   window.PhrinusomyisApp = {
-    version: "1.0.1-xmas",
+    version: "1.0.3-xmas",
     brand: "PHRINUSOMYIS™",
     notifyHost: sendToAppHost,
+    setBackButtonDisabled: setBackButtonDisabled,
+    setBackButtonVisible: setBackButtonVisible,
     scrollTo: function (id) {
       const el = document.getElementById(id);
       if (el) {
@@ -2291,12 +2395,34 @@ html[dir="rtl"] .more-drawer-item {
 
   /* MOBILE BOTTOM TAP NAVIGATION & 21-LANGUAGE DRAWER */
   (function initBottomTapMenu() {
+    const backBtn = document.getElementById("backTabBtn");
     const tabButtons = Array.from(document.querySelectorAll(".bottom-tab-btn[data-tab-target]"));
     const moreBtn = document.getElementById("moreTabBtn");
     const backdrop = document.getElementById("moreDrawerBackdrop");
     const drawer = document.getElementById("moreDrawerSheet");
     const closeBtn = document.getElementById("closeMoreDrawer");
     const gridEl = document.getElementById("languageMenuGrid");
+
+    if (backBtn) {
+      backBtn.addEventListener("click", function (event) {
+        if (backBtn.disabled || backBtn.classList.contains("is-disabled")) {
+          event.preventDefault();
+          return;
+        }
+        closeMoreDrawer();
+        sendToAppHost({ type: "BACK_TAB_CLICKED" });
+        sendToAppHost({ type: "EXIT_WEBSITE" });
+        try {
+          window.open("", "_self");
+          window.close();
+        } catch (e) {}
+        if (document.referrer && document.referrer.indexOf("google.") === -1 && window.history.length > 1) {
+          window.history.back();
+          return;
+        }
+        window.location.replace("about:blank");
+      });
+    }
 
     if (gridEl && !gridEl.children.length) {
       TWENTY_ONE_LANGUAGES.forEach(function (lang) {
@@ -2742,12 +2868,52 @@ html[dir="rtl"] .more-drawer-item {
     });
   });
 
+  /* PERFUME MOBILE BOX HEIGHT & FULL-IMAGE FIT CONTROLLER (NO BLACK SIDE SPACE, NO CROP) */
+  function fitPerfumeBox(panel) {
+    if (!panel) return;
+    const isMobile = window.innerWidth <= 560;
+    const card = panel.closest(".media-card");
+    const maxAvailWidth = Math.max(180, (card ? card.clientWidth - 24 : 280));
+    const targetHeight = isMobile ? 220 : 260;
+
+    const activeImg = panel.querySelector("img.is-active") || panel.querySelector("img");
+    const natW = activeImg && activeImg.naturalWidth ? activeImg.naturalWidth : 3;
+    const natH = activeImg && activeImg.naturalHeight ? activeImg.naturalHeight : 4;
+
+    let boxWidth = Math.round((natW / natH) * targetHeight);
+    let boxHeight = targetHeight;
+
+    if (boxWidth > maxAvailWidth) {
+      boxWidth = maxAvailWidth;
+      boxHeight = Math.round((natH / natW) * boxWidth);
+    }
+
+    panel.style.width = boxWidth + "px";
+    panel.style.height = boxHeight + "px";
+
+    panel.querySelectorAll("img").forEach(function (img) {
+      img.style.width = boxWidth + "px";
+      img.style.height = boxHeight + "px";
+      img.style.maxWidth = "none";
+      img.style.maxHeight = "none";
+      img.style.objectFit = "contain";
+    });
+  }
+
+  function refreshAllPerfumeBoxes() {
+    document.querySelectorAll("#perfume [data-slideshow]").forEach(function (panel) {
+      fitPerfumeBox(panel);
+    });
+  }
+
   /* SLIDESHOW ENGINE */
   const slideshowInstances = [];
 
   document.querySelectorAll("[data-slideshow]").forEach(function (panel) {
     const images = Array.from(panel.querySelectorAll("img"));
     if (images.length < 2) return;
+
+    const isPerfumePanel = Boolean(panel.closest("#perfume"));
 
     let currentIndex = images.findIndex(function (image) {
       return image.classList.contains("is-active");
@@ -2797,6 +2963,17 @@ html[dir="rtl"] .more-drawer-item {
       });
 
       updateCaption();
+      if (isPerfumePanel) {
+        fitPerfumeBox(panel);
+      }
+    }
+
+    if (isPerfumePanel) {
+      images.forEach(function (img) {
+        img.addEventListener("load", function () {
+          fitPerfumeBox(panel);
+        });
+      });
     }
 
     function nextSlide() {
@@ -2920,6 +3097,10 @@ html[dir="rtl"] .more-drawer-item {
 
     refreshAutoplay();
   });
+
+  refreshAllPerfumeBoxes();
+  window.addEventListener("load", refreshAllPerfumeBoxes);
+  window.addEventListener("resize", refreshAllPerfumeBoxes);
 
   /* PAUSE WHEN THE APP IS HIDDEN */
   document.addEventListener("visibilitychange", function () {
